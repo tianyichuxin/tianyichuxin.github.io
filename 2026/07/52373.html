@@ -1,0 +1,2521 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<!-- 自动将http的不安全请求升级为https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="无后端表单, web3forms, formspree, 静态网站">
+    <meta name="description" content="静态网站无需编写后端即可收集用户留言并推送到邮箱的完整方案手册，对比 Web3Forms、Formspree、FormSubmit 等服务的用法、额度与常见坑点。">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+<script defer src="https://umami.mingxuan.tech/script.js" data-website-id="f826c677-f920-44e7-a682-5a1cd545cc35" data-domains="blog.mingxuan.tech"></script>
+
+
+    <title>无后端表单方案完全手册 | 天弈初心</title>
+    <link rel="icon" type="image/x-icon, image/vnd.microsoft.icon" href="/favicon.ico">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/css/advertisement-space.css">
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+    
+    
+    <link rel="canonical" href="https://blog.mingxuan.tech/2026/07/52373.html">
+    
+    
+
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="天弈初心">
+    <meta property="og:title" content="无后端表单方案完全手册 | 天弈初心">
+    <meta property="og:description" content="静态网站无需编写后端即可收集用户留言并推送到邮箱的完整方案手册，对比 Web3Forms、Formspree、FormSubmit 等服务的用法、额度与常见坑点。">
+    <meta property="og:url" content="https://blog.mingxuan.tech/2026/07/52373.html">
+    <meta property="og:image" content="https://blog.mingxuan.tech/medias/featureimages/33.jpg">
+    <meta property="og:locale" content="zh_CN">
+    
+    <meta property="article:published_time" content="2026-07-24T14:04:48.000Z">
+    <meta property="article:modified_time" content="2026-08-07T03:24:58.918Z">
+    
+    <meta property="article:section" content="web">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="无后端表单方案完全手册 | 天弈初心">
+    <meta name="twitter:description" content="静态网站无需编写后端即可收集用户留言并推送到邮箱的完整方案手册，对比 Web3Forms、Formspree、FormSubmit 等服务的用法、额度与常见坑点。">
+    <meta name="twitter:image" content="https://blog.mingxuan.tech/medias/featureimages/33.jpg">
+
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "无后端表单方案完全手册",
+  "image": "https://blog.mingxuan.tech/medias/featureimages/33.jpg",
+  "datePublished": "2026-07-24T14:04:48.000Z",
+  "dateModified": "2026-08-07T03:24:58.918Z",
+  "author": {
+    "@type": "Person",
+    "name": "弈心"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "天弈初心",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.mingxuan.tech/favicon.ico"
+    }
+  },
+  "description": "静态网站无需编写后端即可收集用户留言并推送到邮箱的完整方案手册，对比 Web3Forms、Formspree、FormSubmit 等服务的用法、额度与常见坑点。",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.mingxuan.tech/2026/07/52373.html"
+  },
+  "keywords": "无后端表单, web3forms, formspree, 静态网站",
+  "inLanguage": "zh-CN"
+}
+    </script>
+    
+
+<meta name="generator" content="Hexo 4.2.1"><link rel="alternate" href="/atom.xml" title="天弈初心" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">天弈初心</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友链</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+    <div id="mobile-nav" class="side-nav sidenav">
+
+        <div class="mobile-head bg-color">
+            
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img circle responsive-img">
+                
+                    <div class="logo-name">
+                        天弈初心
+                    </div>
+                    <div class="logo-desc">
+                        
+                            专注于前端领域开发技术分享，深信任何可以用 JavaScript 来写的应用，最终都将用 JavaScript 来写
+                                
+                    </div>
+        </div>
+
+        
+
+            <ul class="menu-list mobile-menu-list">
+                
+                    <li class="m-nav-item">
+                        
+                            <a href="/" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-home"></i>
+                                    
+                                            首页
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/tags" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-tags"></i>
+                                    
+                                            标签
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/categories" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-bookmark"></i>
+                                    
+                                            分类
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/archives" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-archive"></i>
+                                    
+                                            归档
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/about" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-user-circle"></i>
+                                    
+                                            关于
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/contact" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-comments"></i>
+                                    
+                                            留言板
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/friends" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-address-book"></i>
+                                    
+                                            友链
+                            </a>
+                            
+                    </li>
+                    
+                        
+                            <li>
+                                <div class="divider"></div>
+                            </li>
+                            <li>
+                                <a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="waves-effect waves-light" target="_blank">
+                                    <i class="fab fa-github-square fa-fw"></i>
+                                    Fork Me
+                                </a>
+                            </li>
+                            
+            </ul>
+    </div>
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/33.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">无后端表单方案完全手册</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <!-- 内页 -->
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    /* 广告在PC端显示，移动端不显示 */
+    .advertisement-container {
+        display: block;
+    }
+
+    @media only screen and (max-width: 992px) {
+        .advertisement-container {
+            display: none;
+        }
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E8%A1%A8%E5%8D%95/">
+                                <span class="chip bg-color">表单</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%97%A0%E5%90%8E%E7%AB%AF/">
+                                <span class="chip bg-color">无后端</span>
+                            </a>
+                        
+                            <a href="/tags/web3forms/">
+                                <span class="chip bg-color">web3forms</span>
+                            </a>
+                        
+                            <a href="/tags/formspree/">
+                                <span class="chip bg-color">formspree</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/web/" class="post-category">
+                                web
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-07-24
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-08-07
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>静态网站不用写一行后端代码，把用户留言直接发到你的邮箱。</p>
+</blockquote>
+<h2 id="一、快速决策（30-秒选方案）"><a href="#一、快速决策（30-秒选方案）" class="headerlink" title="一、快速决策（30 秒选方案）"></a>一、快速决策（30 秒选方案）</h2><table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>选这个</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>免费、够用、异步不跳页，接受注册</td>
+<td><strong>Web3Forms</strong> （推荐）</td>
+</tr>
+<tr>
+<td>看重老牌品牌和生态、需要 Dashboard 记录提交历史</td>
+<td><strong>Formspree</strong></td>
+</tr>
+<tr>
+<td>想要”一行 action 零注册”的极简方案</td>
+<td>❌ FormSubmit.co 已永久离线，此路不通（见第四节）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>为什么不再推荐 FormSubmit.co？</strong><br>它曾是最简单的无后端表单服务，但源服务器已不可访问，处于永久离线状态。此外，多个安全平台因其所有权信息不公开将其评为”可疑网站”，信任评分很低，已被多家安全机构列入黑名单，部分浏览器会将其拦截或误报为网络钓鱼。网上的旧教程全部失效， <strong>不要在任何项目中使用</strong> 。</p>
+</blockquote>
+<h2 id="二、方案一：Web3Forms"><a href="#二、方案一：Web3Forms" class="headerlink" title="二、方案一：Web3Forms"></a>二、方案一：Web3Forms</h2><p><strong>官网：</strong> <a href="https://web3forms.com" target="_blank" rel="noopener">https://web3forms.com</a><br><strong>定位：</strong> 面向开发者的无后端表单 API，异步提交不跳页</p>
+<h3 id="核心参数"><a href="#核心参数" class="headerlink" title="核心参数"></a>核心参数</h3><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>免费额度</td>
+<td><strong>250 提交/月</strong></td>
+</tr>
+<tr>
+<td>注册要求</td>
+<td>必须（邮箱注册 → Dashboard 拿 Access Key）</td>
+</tr>
+<tr>
+<td>提交方式</td>
+<td>JS <code>fetch()</code> 异步 POST， <strong>无页面跳转</strong></td>
+</tr>
+<tr>
+<td>JS 依赖</td>
+<td>必须</td>
+</tr>
+<tr>
+<td>反垃圾</td>
+<td>AI botcheck + Honeypot + 速率限制</td>
+</tr>
+<tr>
+<td>自动回复</td>
+<td>✅ <strong>免费自带</strong> （Dashboard 开启 AutoResponder）</td>
+</tr>
+<tr>
+<td>文件上传</td>
+<td>❌ 免费不支持，Pro 支持（≤3MB）</td>
+</tr>
+<tr>
+<td>Pro 价格</td>
+<td>$7/月（无限制 + 自定义域名 + 入站白名单）</td>
+</tr>
+<tr>
+<td>Key 暴露</td>
+<td>⚠️ Access Key 会暴露在前端 HTML 中（无法避免）</td>
+</tr>
+<tr>
+<td>数据保留</td>
+<td>不存储，转发即删</td>
+</tr>
+</tbody></table>
+<h3 id="注册与获取-Key"><a href="#注册与获取-Key" class="headerlink" title="注册与获取 Key"></a>注册与获取 Key</h3><ol>
+<li>打开 <a href="https://web3forms.com" target="_blank" rel="noopener">https://web3forms.com</a> → 输入邮箱注册</li>
+<li>进入 Dashboard，复制 <strong>Access Key</strong></li>
+<li>在项目代码中把 <code>YOUR_ACCESS_KEY</code> 替换为真实 Key</li>
+</ol>
+<h3 id="HTML-表单（原生-POST，会跳页）"><a href="#HTML-表单（原生-POST，会跳页）" class="headerlink" title="HTML 表单（原生 POST，会跳页）"></a>HTML 表单（原生 POST，会跳页）</h3><pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>https://api.web3forms.com/submit<span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>POST<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>hidden<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>access_key<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>YOUR_ACCESS_KEY<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>您的姓名<span class="token punctuation">"</span></span> <span class="token attr-name">required</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>电子邮箱<span class="token punctuation">"</span></span> <span class="token attr-name">required</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>textarea</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>留言内容<span class="token punctuation">"</span></span> <span class="token attr-name">required</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>textarea</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>发送留言<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span></code></pre>
+<blockquote>
+<p><strong>注意：</strong> 这种方式提交后会跳转到 Web3Forms 的成功页，用户体验较差。推荐使用下面的 JS 异步方式。</p>
+</blockquote>
+<h3 id="HTML-表单（配合-JS-异步，无跳页）"><a href="#HTML-表单（配合-JS-异步，无跳页）" class="headerlink" title="HTML 表单（配合 JS 异步，无跳页）"></a>HTML 表单（配合 JS 异步，无跳页）</h3><pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>contactForm<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token comment" spellcheck="true">&lt;!-- 反垃圾 honeypot，必须加，否则被识别为垃圾提交 --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>botcheck<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">display</span><span class="token punctuation">:</span>none<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>您的姓名<span class="token punctuation">"</span></span> <span class="token attr-name">required</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>电子邮箱<span class="token punctuation">"</span></span> <span class="token attr-name">required</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>subject<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>主题<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>textarea</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>留言内容<span class="token punctuation">"</span></span> <span class="token attr-name">required</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>textarea</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>发送留言<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>formMsg<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">display</span><span class="token punctuation">:</span>none<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span></code></pre>
+<blockquote>
+<p><strong>关键：</strong> <code>&lt;input name="botcheck"&gt;</code> 是 Web3Forms 的 Honeypot 字段，不加会被识别为垃圾提交。</p>
+</blockquote>
+<h3 id="JavaScript-异步提交（FormData-方式）"><a href="#JavaScript-异步提交（FormData-方式）" class="headerlink" title="JavaScript 异步提交（FormData 方式）"></a>JavaScript 异步提交（FormData 方式）</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> form <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"contactForm"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> formMsg <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"formMsg"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> submitBtn <span class="token operator">=</span> form<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'button[type="submit"]'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> ACCESS_KEY <span class="token operator">=</span> <span class="token string">"YOUR_ACCESS_KEY"</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// ⚠️ 替换为 Dashboard 中的真实 Key</span>
+
+form<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"submit"</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    e<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> formData <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span>form<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    formData<span class="token punctuation">.</span><span class="token function">append</span><span class="token punctuation">(</span><span class="token string">"access_key"</span><span class="token punctuation">,</span> ACCESS_KEY<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> originalText <span class="token operator">=</span> submitBtn<span class="token punctuation">.</span>textContent<span class="token punctuation">;</span>
+    submitBtn<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送中..."</span><span class="token punctuation">;</span>
+    submitBtn<span class="token punctuation">.</span>disabled <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">try</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">"https://api.web3forms.com/submit"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+            method<span class="token punctuation">:</span> <span class="token string">"POST"</span><span class="token punctuation">,</span>
+            body<span class="token punctuation">:</span> formData<span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token keyword">await</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>data<span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            formMsg<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"留言已发送，我们会尽快回复！"</span><span class="token punctuation">;</span>
+            formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">"#4ade80"</span><span class="token punctuation">;</span>
+            formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>display <span class="token operator">=</span> <span class="token string">"block"</span><span class="token punctuation">;</span>
+            form<span class="token punctuation">.</span><span class="token function">reset</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+            <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span>data<span class="token punctuation">.</span>message <span class="token operator">||</span> <span class="token string">"提交失败"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">err</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        formMsg<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送失败，请稍后重试或直接发送邮件至 your-email@example.com"</span><span class="token punctuation">;</span>
+        formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">"#ef4444"</span><span class="token punctuation">;</span>
+        formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>display <span class="token operator">=</span> <span class="token string">"block"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">finally</span> <span class="token punctuation">{</span>
+        submitBtn<span class="token punctuation">.</span>textContent <span class="token operator">=</span> originalText<span class="token punctuation">;</span>
+        submitBtn<span class="token punctuation">.</span>disabled <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h3 id="JavaScript-异步提交（JSON-方式）"><a href="#JavaScript-异步提交（JSON-方式）" class="headerlink" title="JavaScript 异步提交（JSON 方式）"></a>JavaScript 异步提交（JSON 方式）</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> form <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"contactForm"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> formMsg <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"formMsg"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> ACCESS_KEY <span class="token operator">=</span> <span class="token string">"YOUR_ACCESS_KEY"</span><span class="token punctuation">;</span>
+
+form<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"submit"</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    e<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> btn <span class="token operator">=</span> form<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'button[type="submit"]'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    btn<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送中..."</span><span class="token punctuation">;</span>
+    btn<span class="token punctuation">.</span>disabled <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">try</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">"https://api.web3forms.com/submit"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+            method<span class="token punctuation">:</span> <span class="token string">"POST"</span><span class="token punctuation">,</span>
+            headers<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token string">"Content-Type"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+            body<span class="token punctuation">:</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+                access_key<span class="token punctuation">:</span> ACCESS_KEY<span class="token punctuation">,</span>
+                <span class="token operator">...</span>Object<span class="token punctuation">.</span><span class="token function">fromEntries</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span>form<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token keyword">await</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>data<span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            formMsg<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"留言已发送，我们会尽快回复！"</span><span class="token punctuation">;</span>
+            formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">"#4ade80"</span><span class="token punctuation">;</span>
+            formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>display <span class="token operator">=</span> <span class="token string">"block"</span><span class="token punctuation">;</span>
+            form<span class="token punctuation">.</span><span class="token function">reset</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+            <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span>data<span class="token punctuation">.</span>message <span class="token operator">||</span> <span class="token string">"提交失败"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">err</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        formMsg<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送失败，请稍后重试或直接发送邮件至 your-email@example.com"</span><span class="token punctuation">;</span>
+        formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">"#ef4444"</span><span class="token punctuation">;</span>
+        formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>display <span class="token operator">=</span> <span class="token string">"block"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">finally</span> <span class="token punctuation">{</span>
+        btn<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送留言"</span><span class="token punctuation">;</span>
+        btn<span class="token punctuation">.</span>disabled <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<blockquote>
+<p><strong>FormData vs JSON：</strong> 两种方式都可以，FormData 方式更简洁，JSON 方式可以更灵活地添加额外字段。</p>
+</blockquote>
+<h3 id="React-实现"><a href="#React-实现" class="headerlink" title="React 实现"></a>React 实现</h3><pre class=" language-jsx"><code class="language-jsx"><span class="token keyword">import</span> <span class="token punctuation">{</span> useState <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"react"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">ContactForm</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> <span class="token punctuation">[</span>result<span class="token punctuation">,</span> setResult<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">""</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> <span class="token punctuation">[</span>isSuccess<span class="token punctuation">,</span> setIsSuccess<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 提交结果是否成功：true 绿字 / false 红字，用于结果提示配色</span>
+    <span class="token keyword">const</span> <span class="token punctuation">[</span>isSubmitting<span class="token punctuation">,</span> setIsSubmitting<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 是否正在提交：true 时禁用按钮并显示"发送中..."，防重复提交</span>
+    <span class="token keyword">const</span> ACCESS_KEY <span class="token operator">=</span> <span class="token string">"YOUR_ACCESS_KEY"</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// ⚠️ 替换为 Dashboard 中的真实 Key</span>
+
+    <span class="token keyword">const</span> onSubmit <span class="token operator">=</span> <span class="token keyword">async</span> event <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+        event<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">setIsSubmitting</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">const</span> formData <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span>target<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        formData<span class="token punctuation">.</span><span class="token function">append</span><span class="token punctuation">(</span><span class="token string">"access_key"</span><span class="token punctuation">,</span> ACCESS_KEY<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">try</span> <span class="token punctuation">{</span>
+            <span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">"https://api.web3forms.com/submit"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+                method<span class="token punctuation">:</span> <span class="token string">"POST"</span><span class="token punctuation">,</span>
+                body<span class="token punctuation">:</span> formData<span class="token punctuation">,</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token keyword">await</span> response<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>data<span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token function">setResult</span><span class="token punctuation">(</span><span class="token string">"留言已发送，我们会尽快回复！"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token function">setIsSuccess</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                event<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">reset</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                <span class="token function">setResult</span><span class="token punctuation">(</span><span class="token string">"发送失败，请稍后重试"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token function">setIsSuccess</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">error</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">setResult</span><span class="token punctuation">(</span><span class="token string">"发送失败，请稍后重试"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token function">setIsSuccess</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span> <span class="token keyword">finally</span> <span class="token punctuation">{</span>
+            <span class="token function">setIsSubmitting</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">onSubmit</span><span class="token script language-javascript"><span class="token punctuation">=</span><span class="token punctuation">{</span>onSubmit<span class="token punctuation">}</span></span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+                <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span>
+                <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span>
+                <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>您的姓名<span class="token punctuation">"</span></span>
+                <span class="token attr-name">required</span>
+                <span class="token attr-name">disabled</span><span class="token script language-javascript"><span class="token punctuation">=</span><span class="token punctuation">{</span>isSubmitting<span class="token punctuation">}</span></span>
+            <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+                <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span>
+                <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span>
+                <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>电子邮箱<span class="token punctuation">"</span></span>
+                <span class="token attr-name">required</span>
+                <span class="token attr-name">disabled</span><span class="token script language-javascript"><span class="token punctuation">=</span><span class="token punctuation">{</span>isSubmitting<span class="token punctuation">}</span></span>
+            <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>textarea</span>
+                <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span>
+                <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>留言内容<span class="token punctuation">"</span></span>
+                <span class="token attr-name">required</span>
+                <span class="token attr-name">disabled</span><span class="token script language-javascript"><span class="token punctuation">=</span><span class="token punctuation">{</span>isSubmitting<span class="token punctuation">}</span></span>
+            <span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>textarea</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span> <span class="token attr-name">disabled</span><span class="token script language-javascript"><span class="token punctuation">=</span><span class="token punctuation">{</span>isSubmitting<span class="token punctuation">}</span></span><span class="token punctuation">></span></span>
+                <span class="token punctuation">{</span>isSubmitting <span class="token operator">?</span> <span class="token string">"发送中..."</span> <span class="token punctuation">:</span> <span class="token string">"发送留言"</span><span class="token punctuation">}</span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+            <span class="token punctuation">{</span>result <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">style</span><span class="token script language-javascript"><span class="token punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">{</span> color<span class="token punctuation">:</span> isSuccess <span class="token operator">?</span> <span class="token string">"#4ade80"</span> <span class="token punctuation">:</span> <span class="token string">"#ef4444"</span> <span class="token punctuation">}</span><span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token punctuation">{</span>result<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span><span class="token punctuation">}</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<blockquote>
+<p><strong>三种实现方式对比：</strong></p>
+<ul>
+<li><strong>纯 HTML</strong> ：最简单，但会跳页，用户体验差</li>
+<li><strong>纯 JS</strong> ：异步无跳页，适合传统网页</li>
+<li><strong>React</strong> ：组件化，状态管理清晰，适合现代前端框架项目</li>
+</ul>
+</blockquote>
+<h3 id="高级配置"><a href="#高级配置" class="headerlink" title="高级配置"></a>高级配置</h3><p><strong>自定义邮件主题：</strong> 在 Web3Forms Dashboard → Form Settings 中设置 <code>subject</code>，多个站点可用不同主题区分来源。</p>
+<p><strong>自动回复（免费）：</strong> Dashboard → Form Settings → 开启 AutoResponder，用户提交后收到自动确认邮件。</p>
+<p><strong>自定义成功跳转：</strong> 在 fetch body 中添加 <code>redirect</code> 字段：</p>
+<pre class=" language-js"><code class="language-js">body<span class="token punctuation">:</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    access_key<span class="token punctuation">:</span> ACCESS_KEY<span class="token punctuation">,</span>
+    redirect<span class="token punctuation">:</span> <span class="token string">"https://你的域名/thanks.html"</span><span class="token punctuation">,</span>
+    <span class="token operator">...</span>Object<span class="token punctuation">.</span><span class="token function">fromEntries</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span>form<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<blockquote>
+<p>但更推荐用异步 JS 控制成功提示，比跳页体验更好。</p>
+</blockquote>
+<h2 id="三、方案二：Formspree（备选）"><a href="#三、方案二：Formspree（备选）" class="headerlink" title="三、方案二：Formspree（备选）"></a>三、方案二：Formspree（备选）</h2><p><strong>官网：</strong> <a href="https://formspree.io" target="_blank" rel="noopener">https://formspree.io</a><br><strong>定位：</strong> 最老牌的无后端表单服务，50 万+ 用户，生态最成熟<br><strong>适合：</strong> 需要 Dashboard 管理提交记录、需要集成 Slack / Notion 等工具的场景</p>
+<h3 id="核心参数-1"><a href="#核心参数-1" class="headerlink" title="核心参数"></a>核心参数</h3><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>免费额度</td>
+<td><strong>50 提交/月</strong></td>
+</tr>
+<tr>
+<td>注册要求</td>
+<td>必须（邮箱注册 → 创建表单 → 获取 endpoint）</td>
+</tr>
+<tr>
+<td>提交方式</td>
+<td>JS <code>fetch()</code> 异步 POST（推荐）或原生 form POST</td>
+</tr>
+<tr>
+<td>JS 依赖</td>
+<td>推荐有（不加则会跳页到 Formspree 成功页）</td>
+</tr>
+<tr>
+<td>反垃圾</td>
+<td>Formshield ML 过滤 + reCAPTCHA + 自定义规则</td>
+</tr>
+<tr>
+<td>数据保留</td>
+<td>⚠️ <strong>免费版仅 30 天</strong> （超期自动删除，无法恢复）</td>
+</tr>
+<tr>
+<td>文件上传</td>
+<td>❌ 免费版不支持</td>
+</tr>
+<tr>
+<td>自动回复</td>
+<td>❌ 免费版不支持</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>✅ 丰富：搜索、导出 CSV、查看详情</td>
+</tr>
+<tr>
+<td>第三方集成</td>
+<td>✅ Slack、Notion、Airtable、Google Sheets 等 25+</td>
+</tr>
+<tr>
+<td>付费起步</td>
+<td>$10/月（年付，200 提交/月，无限归档，1GB 上传）</td>
+</tr>
+</tbody></table>
+<h3 id="注册与获取-Endpoint"><a href="#注册与获取-Endpoint" class="headerlink" title="注册与获取 Endpoint"></a>注册与获取 Endpoint</h3><ol>
+<li>打开 <a href="https://formspree.io" target="_blank" rel="noopener">https://formspree.io</a> → 注册</li>
+<li>创建新表单 → 获得类似 <code>https://formspree.io/f/xxxxxxxx</code> 的 endpoint</li>
+<li>验证邮箱（首次收邮件点确认）</li>
+</ol>
+<h3 id="HTML-JS（fetch-方式，无跳页）"><a href="#HTML-JS（fetch-方式，无跳页）" class="headerlink" title="HTML + JS（fetch 方式，无跳页）"></a>HTML + JS（fetch 方式，无跳页）</h3><pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>contactForm<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>您的姓名<span class="token punctuation">"</span></span> <span class="token attr-name">required</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>电子邮箱<span class="token punctuation">"</span></span> <span class="token attr-name">required</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>textarea</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>留言内容<span class="token punctuation">"</span></span> <span class="token attr-name">required</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>textarea</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>发送留言<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>formMsg<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">display</span><span class="token punctuation">:</span>none<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script language-javascript">
+    <span class="token keyword">const</span> form <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"contactForm"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> formMsg <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"formMsg"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    form<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"submit"</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        e<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">const</span> btn <span class="token operator">=</span> form<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        btn<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送中..."</span><span class="token punctuation">;</span>
+        btn<span class="token punctuation">.</span>disabled <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">try</span> <span class="token punctuation">{</span>
+            <span class="token comment" spellcheck="true">// ⚠️ Formspree 用 FormData，不是 JSON；Accept header 必须带</span>
+            <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">"https://formspree.io/f/YOUR_FORM_ID"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+                method<span class="token punctuation">:</span> <span class="token string">"POST"</span><span class="token punctuation">,</span>
+                headers<span class="token punctuation">:</span> <span class="token punctuation">{</span> Accept<span class="token punctuation">:</span> <span class="token string">"application/json"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                body<span class="token punctuation">:</span> <span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span>form<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>res<span class="token punctuation">.</span>ok<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                formMsg<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"留言已发送，我们会尽快回复！"</span><span class="token punctuation">;</span>
+                formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">"#4ade80"</span><span class="token punctuation">;</span>
+                formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>display <span class="token operator">=</span> <span class="token string">"block"</span><span class="token punctuation">;</span>
+                form<span class="token punctuation">.</span><span class="token function">reset</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">"提交失败"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">err</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            formMsg<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送失败，请稍后重试或直接发送邮件至 your-email@example.com"</span><span class="token punctuation">;</span>
+            formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">"#ef4444"</span><span class="token punctuation">;</span>
+            formMsg<span class="token punctuation">.</span>style<span class="token punctuation">.</span>display <span class="token operator">=</span> <span class="token string">"block"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span> <span class="token keyword">finally</span> <span class="token punctuation">{</span>
+            btn<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"发送留言"</span><span class="token punctuation">;</span>
+            btn<span class="token punctuation">.</span>disabled <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+<blockquote>
+<p><strong>与 Web3Forms JS 的关键区别：</strong></p>
+<ul>
+<li>两者都支持 <code>FormData</code> 与 <code>JSON</code> 两种提交方式（本文 Web3Forms 主示例用 FormData，亦可改用 <code>JSON.stringify</code>，见上方 JSON 方式）。</li>
+<li>Formspree 必须带 <code>Accept: application/json</code>，否则返回 HTML 跳页；Web3Forms 两种方式都不需要该头。</li>
+<li>判断成功：Formspree 用 <code>res.ok</code>，Web3Forms 用响应体里的 <code>data.success</code> 字段判断（即使 HTTP 200 也可能 <code>success:false</code>）。</li>
+</ul>
+</blockquote>
+<h3 id="免费版关键限制"><a href="#免费版关键限制" class="headerlink" title="免费版关键限制"></a>免费版关键限制</h3><table>
+<thead>
+<tr>
+<th>限制</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据仅保留 30 天</td>
+<td>超期的提交记录永久丢失，无法恢复</td>
+</tr>
+<tr>
+<td>无文件上传</td>
+<td>用户无法提交附件</td>
+</tr>
+<tr>
+<td>仅 2 个邮箱</td>
+<td>只能关联两个收件邮箱</td>
+</tr>
+<tr>
+<td>无自动回复</td>
+<td>用户提交后不会收到确认邮件</td>
+</tr>
+<tr>
+<td>50 提交/月</td>
+<td>比 Web3Forms 的 250/月 少了 5 倍</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>如果你不会每天登录 Dashboard 导出数据，Formspree 免费版的 30 天归档窗口是个硬伤。</p>
+</blockquote>
+<h2 id="四、已关停-—-FormSubmit-co"><a href="#四、已关停-—-FormSubmit-co" class="headerlink" title="四、已关停 — FormSubmit.co"></a>四、已关停 — FormSubmit.co</h2><p><strong>原域名：</strong> <a href="https://formsubmit.co" target="_blank" rel="noopener">https://formsubmit.co</a><br><strong>状态：</strong> 源服务器已不可访问，处于永久离线状态。</p>
+<p>FormSubmit.co 曾是静态网站表单的”杀手级应用”——无需注册，一行 <code>action="https://formsubmit.co/你的邮箱"</code> 搞定，极低学习成本。其核心机制是通过 HTML 隐藏字段配置行为，所有配置都在 <code>&lt;input type="hidden" name="_xxx" value="..."&gt;</code> 中完成。</p>
+<h3 id="⚠️-安全隐患"><a href="#⚠️-安全隐患" class="headerlink" title="⚠️ 安全隐患"></a>⚠️ 安全隐患</h3><p>除了服务已离线外，FormSubmit.co 还被多个安全平台列为 <strong>可疑网站</strong> ：</p>
+<ul>
+<li><strong>信任评分极低</strong> ：因所有权信息公开不透明，多家安全平台将其评为”不可信”</li>
+<li><strong>已被拉黑</strong> ：多家安全机构将其列入黑名单</li>
+<li><strong>浏览器拦截</strong> ：部分浏览器会拦截其页面或误报为网络钓鱼</li>
+<li><strong>敏感数据风险</strong> ：如果曾有用户在你的表单中输入过邮箱等个人信息，这些数据经过了不受信任的第三方中转</li>
+</ul>
+<blockquote>
+<p><strong>结论：</strong> 即便将来该域名恢复访问，也 <strong>不应再使用</strong> 。它将用户提交的表单数据经由不可信实体转发，存在隐私泄漏风险。</p>
+</blockquote>
+<h3 id="关停教训"><a href="#关停教训" class="headerlink" title="关停教训"></a>关停教训</h3><p><strong>不要依赖无收益商业模式的免费服务，迁移成本在关停那一刻才真正计算清楚。</strong> 网上的旧教程全部失效。</p>
+<h3 id="旧版隐藏字段速查（仅供历史参考，已全部失效）"><a href="#旧版隐藏字段速查（仅供历史参考，已全部失效）" class="headerlink" title="旧版隐藏字段速查（仅供历史参考，已全部失效）"></a>旧版隐藏字段速查（仅供历史参考，已全部失效）</h3><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_captcha</code></td>
+<td><code>false</code></td>
+<td>跳过验证码（默认开启）</td>
+</tr>
+<tr>
+<td><code>_subject</code></td>
+<td>任意字符串</td>
+<td>邮件主题</td>
+</tr>
+<tr>
+<td><code>_template</code></td>
+<td><code>table</code> / <code>plain</code></td>
+<td>邮件格式，推荐 <code>table</code></td>
+</tr>
+<tr>
+<td><code>_next</code></td>
+<td>URL</td>
+<td>提交成功后跳转地址</td>
+</tr>
+<tr>
+<td><code>_cc</code></td>
+<td>邮箱地址</td>
+<td>抄送</td>
+</tr>
+<tr>
+<td><code>_autoresponse</code></td>
+<td>文本</td>
+<td>自动回复（需 Pro）</td>
+</tr>
+<tr>
+<td><code>_honey</code></td>
+<td>任意</td>
+<td>反垃圾蜜罐字段名</td>
+</tr>
+<tr>
+<td><code>_replyto</code></td>
+<td>邮件字段名</td>
+<td>回复时指向提交者邮箱</td>
+</tr>
+<tr>
+<td><code>_webhook</code></td>
+<td>URL</td>
+<td>提交后回调 Webhook（Pro）</td>
+</tr>
+</tbody></table>
+<h3 id="迁移路线：FormSubmit-co-→-Web3Forms"><a href="#迁移路线：FormSubmit-co-→-Web3Forms" class="headerlink" title="迁移路线：FormSubmit.co → Web3Forms"></a>迁移路线：FormSubmit.co → Web3Forms</h3><table>
+<thead>
+<tr>
+<th>旧功能</th>
+<th>Web3Forms 替代方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>零注册</td>
+<td>注册一次 → 拿 Access Key → 再也不需要注册</td>
+</tr>
+<tr>
+<td>一行 action</td>
+<td>注册一次 → Key 填入 JS → 永久使用</td>
+</tr>
+<tr>
+<td>50 免费/月</td>
+<td><strong>250 免费/月</strong> （5 倍于旧版）</td>
+</tr>
+<tr>
+<td><code>_captcha</code></td>
+<td>内置 botcheck（AI 反垃圾），无需手动配置验证码</td>
+</tr>
+<tr>
+<td><code>_subject</code></td>
+<td>Dashboard 配置 或 JSON body 中 <code>subject</code> 字段</td>
+</tr>
+<tr>
+<td><code>_template</code></td>
+<td>Dashboard 可配置 HTML 邮件模板</td>
+</tr>
+<tr>
+<td><code>_next</code> 跳转</td>
+<td>JSON body 中 <code>redirect</code> 字段 或 JS <code>then()</code> 控制（推荐后者）</td>
+</tr>
+<tr>
+<td><code>_cc</code></td>
+<td>Dashboard 配置</td>
+</tr>
+<tr>
+<td><code>_autoresponse</code></td>
+<td><strong>免费自带</strong> （Dashboard 开启 AutoResponder）</td>
+</tr>
+<tr>
+<td><code>_honey</code></td>
+<td>内置 Honeypot（<code>&lt;input name="botcheck"&gt;</code>），不建议额外加</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>核心建议：</strong> 如果你有基于 FormSubmit.co 搭建的存量项目，迁移到 <strong>Web3Forms</strong> 是最平滑的路径——功能覆盖最完整，免费额度更高，且唯一需要改动的是把 HTML 隐藏字段替换为 JS fetch + Dashboard 配置。</p>
+</blockquote>
+<h2 id="五、FormSubmit-site（不推荐）"><a href="#五、FormSubmit-site（不推荐）" class="headerlink" title="五、FormSubmit.site（不推荐）"></a>五、FormSubmit.site（不推荐）</h2><p><strong>官网：</strong> <a href="https://formsubmit.site" target="_blank" rel="noopener">https://formsubmit.site</a></p>
+<p>FormSubmit.site 是一个需要注册的商业化付费表单服务（按提交量付费，$10 起），采用 CLI + Dashboard 双模操作，运营者联系邮箱为 <code>nikunj@formsubmit.site</code>。目前没有公开信息直接表明它与 FormSubmit.co 属于同一实体，从产品形态看两者是独立项目：</p>
+<ul>
+<li><strong>FormSubmit.co</strong> （已离线）：经典免费表单后端，无需注册，HTML action 直接填邮箱</li>
+<li><strong>FormSubmit.site</strong> （商业化）：需要注册账户，按量付费，提供仪表盘和数据管理</li>
+</ul>
+<p>FormSubmit.site <strong>不兼容</strong> 旧版 <code>_xxx</code> 隐藏字段体系（无 <code>_captcha</code>、<code>_next</code>、<code>_cc</code>、<code>_autoresponse</code> 等），反垃圾使用启发式评分而非验证码，是一款从零设计的独立新产品。考虑到它是 CLI 命令行产品、无免费层、且版本仍为 v0.1.1，对于静态网站表单需求来说， <strong>Web3Forms 或 Formspree 是更直接的选择</strong> 。</p>
+<h2 id="六、综合对比"><a href="#六、综合对比" class="headerlink" title="六、综合对比"></a>六、综合对比</h2><h3 id="6-1-核心参数"><a href="#6-1-核心参数" class="headerlink" title="6.1 核心参数"></a>6.1 核心参数</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Web3Forms</th>
+<th>Formspree</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>官网</td>
+<td>web3forms.com</td>
+<td>formspree.io</td>
+</tr>
+<tr>
+<td>免费额度</td>
+<td><strong>250 封/月</strong></td>
+<td>50 封/月</td>
+</tr>
+<tr>
+<td>注册要求</td>
+<td><strong>必须注册</strong> ，获取 Access Key</td>
+<td>必须注册，创建表单 → 获取 endpoint</td>
+</tr>
+<tr>
+<td>入门成本</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>Pro 起步</td>
+<td>$7/月（无限量 + 自定义域名）</td>
+<td>$10/月（年付，200 提交/月）</td>
+</tr>
+<tr>
+<td>提交方式</td>
+<td>JS <code>fetch()</code> 异步 POST（JSON body）</td>
+<td>JS <code>fetch()</code> 异步 POST（FormData body）或原生 form</td>
+</tr>
+<tr>
+<td>JS 依赖</td>
+<td><strong>必须</strong> （fetch + JSON）</td>
+<td>推荐（fetch + FormData）；也可原生 form（会跳页）</td>
+</tr>
+<tr>
+<td>验证码</td>
+<td>内置 botcheck（AI 反垃圾）+ Honeypot</td>
+<td>ML Formshield + reCAPTCHA</td>
+</tr>
+<tr>
+<td>邮件模板</td>
+<td>可自定义 HTML 模板</td>
+<td>基础模板，Dashboard 可配置</td>
+</tr>
+</tbody></table>
+<h3 id="6-2-功能特性"><a href="#6-2-功能特性" class="headerlink" title="6.2 功能特性"></a>6.2 功能特性</h3><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Web3Forms</th>
+<th>Formspree</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件上传</td>
+<td>Pro 支持，免费 ≤3MB</td>
+<td>❌ 免费版不支持</td>
+</tr>
+<tr>
+<td>自动回复（给提交者）</td>
+<td>✅ <strong>免费自带</strong> （Dashboard 开启 AutoResponder）</td>
+<td>❌ 付费功能</td>
+</tr>
+<tr>
+<td>成功回调 / 跳转</td>
+<td>JS <code>then()</code> 自定义；也可 <code>redirect</code> 字段</td>
+<td>JS <code>then()</code> 或原生 form</td>
+</tr>
+<tr>
+<td>抄送（CC）</td>
+<td>Dashboard 配置</td>
+<td>Dashboard 配置</td>
+</tr>
+<tr>
+<td>Honeypot 反垃圾</td>
+<td>不建议额外加（冲突内置 botcheck）</td>
+<td>✅ 支持自定义隐藏字段</td>
+</tr>
+<tr>
+<td>自定义邮件主题</td>
+<td><code>subject</code> 字段或 Dashboard</td>
+<td>Dashboard 配置</td>
+</tr>
+<tr>
+<td>多站点区分</td>
+<td>Access Key 绑定域名</td>
+<td>创建多个表单</td>
+</tr>
+<tr>
+<td>入站白名单</td>
+<td>Pro 功能</td>
+<td>企业版功能</td>
+</tr>
+<tr>
+<td>数据保留（免费）</td>
+<td>不存储（转发即删）</td>
+<td>⚠️ <strong>仅 30 天</strong> ，超期删除</td>
+</tr>
+<tr>
+<td>第三方集成</td>
+<td>基础（Zapier 等）</td>
+<td>25+（Slack、Notion、Airtable、Google Sheets 等）</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>✅ 基础（提交记录、配置）</td>
+<td>✅ 丰富（搜索、导出 CSV、详情）</td>
+</tr>
+<tr>
+<td>CLI / AI 工具链</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+</tbody></table>
+<h3 id="6-3-用户体验"><a href="#6-3-用户体验" class="headerlink" title="6.3 用户体验"></a>6.3 用户体验</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Web3Forms</th>
+<th>Formspree</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提交体验</td>
+<td><strong>异步无刷新</strong> ，停留在当前页</td>
+<td>异步（fetch）无刷新；原生 form 会跳页</td>
+</tr>
+<tr>
+<td>自定义成功页</td>
+<td>✅ JS 完全控制</td>
+<td>✅ JS 控制</td>
+</tr>
+<tr>
+<td>首次启动流程</td>
+<td>注册 → 拿 Key → 写代码</td>
+<td>注册 → 创建表单 → 拿 endpoint → 验证邮箱</td>
+</tr>
+<tr>
+<td>收件箱改动</td>
+<td>无需（转发即达）</td>
+<td>首次需点确认链接</td>
+</tr>
+<tr>
+<td>学习成本</td>
+<td>中等（需了解 fetch API）</td>
+<td>中等（需了解 fetch API）</td>
+</tr>
+<tr>
+<td>调试难度</td>
+<td>浏览器 DevTools Network 面板</td>
+<td>浏览器 DevTools Network 面板</td>
+</tr>
+</tbody></table>
+<h3 id="6-4-安全-amp-隐私"><a href="#6-4-安全-amp-隐私" class="headerlink" title="6.4 安全 &amp; 隐私"></a>6.4 安全 &amp; 隐私</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Web3Forms</th>
+<th>Formspree</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Key / Token 暴露</td>
+<td>⚠️ Access Key 会暴露在前端 HTML 中</td>
+<td>⚠️ Form ID 会暴露在前端</td>
+</tr>
+<tr>
+<td>垃圾邮件防护</td>
+<td>AI botcheck + 速率限制</td>
+<td>ML Formshield + reCAPTCHA + 自定义规则</td>
+</tr>
+<tr>
+<td>可限制提交来源</td>
+<td>Pro 可限制白名单域名</td>
+<td>企业版可限制</td>
+</tr>
+<tr>
+<td>数据存储策略</td>
+<td>不存储（转发即删）</td>
+<td>不存储（转发即删）</td>
+</tr>
+<tr>
+<td>GDPR 合规</td>
+<td>✅ 合规</td>
+<td>✅ 合规</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>成熟</td>
+<td>最老牌（50 万+ 用户）</td>
+</tr>
+</tbody></table>
+<h2 id="七、切换指南"><a href="#七、切换指南" class="headerlink" title="七、切换指南"></a>七、切换指南</h2><h3 id="7-1-迁移到-Web3Forms（从任意方案）"><a href="#7-1-迁移到-Web3Forms（从任意方案）" class="headerlink" title="7.1 迁移到 Web3Forms（从任意方案）"></a>7.1 迁移到 Web3Forms（从任意方案）</h3><ol>
+<li><strong>注册 Web3Forms</strong> → <a href="https://web3forms.com" target="_blank" rel="noopener">https://web3forms.com</a> → 拿 Access Key</li>
+<li><strong>改 HTML 表单</strong> ：<ul>
+<li>删除 <code>action="..."</code> 改为无 action 的 <code>&lt;form id="contactForm"&gt;</code></li>
+<li>删除所有 <code>_xxx</code> 隐藏字段（原 FormSubmit.co 用法）</li>
+<li>添加 <code>&lt;input type="checkbox" name="botcheck" style="display:none;"&gt;</code>（必须）</li>
+</ul>
+</li>
+<li><strong>替换 JS</strong> ：用<a href="#二方案一web3forms">本文第二节的异步代码</a></li>
+<li><strong>填入 Key</strong> ：把 <code>YOUR_ACCESS_KEY</code> 换成真实 Key</li>
+<li><strong>测试</strong> ：提交一条留言，检查目标邮箱是否收到</li>
+</ol>
+<h3 id="7-2-切换到-Formspree（从-Web3Forms）"><a href="#7-2-切换到-Formspree（从-Web3Forms）" class="headerlink" title="7.2 切换到 Formspree（从 Web3Forms）"></a>7.2 切换到 Formspree（从 Web3Forms）</h3><ol>
+<li>注册 Formspree → 创建表单 → 拿到 <code>https://formspree.io/f/xxxxxxxx</code></li>
+<li><strong>改 HTML</strong> ：删除 <code>botcheck</code> 字段，表单无需特殊字段</li>
+<li><strong>替换 JS</strong> ：把 <code>fetch</code> 目标换为 Formspree endpoint；body 改用 <code>new FormData(form)</code>；添加 <code>Accept: application/json</code> header；判断改为 <code>res.ok</code></li>
+<li><strong>验证邮箱</strong> ：首次提交后去收件箱点确认</li>
+<li><strong>测试</strong> ：再提交，确认邮件正常送达</li>
+</ol>
+<h2 id="八、故障排查"><a href="#八、故障排查" class="headerlink" title="八、故障排查"></a>八、故障排查</h2><h3 id="Web3Forms"><a href="#Web3Forms" class="headerlink" title="Web3Forms"></a>Web3Forms</h3><ul>
+<li><input disabled="" type="checkbox"> <strong>Access Key 是否已填？</strong> — 确认 JS 中 <code>YOUR_ACCESS_KEY</code> 已替换为真实 Key</li>
+<li><input disabled="" type="checkbox"> <strong>botcheck 字段是否存在？</strong> — 表单中必须有 <code>&lt;input name="botcheck" style="display:none;"&gt;</code></li>
+<li><input disabled="" type="checkbox"> <strong>Network 面板检查</strong> — 看 <code>api.web3forms.com/submit</code> 返回的 <code>data.success</code> 是否为 <code>true</code></li>
+<li><input disabled="" type="checkbox"> <strong>Dashboard 检查</strong> — 登录 Web3Forms 查看是否有提交记录，或被反垃圾拦截</li>
+<li><input disabled="" type="checkbox"> <strong>垃圾箱</strong> — 首次注册确认邮件是否在邮箱垃圾箱</li>
+</ul>
+<h3 id="Formspree"><a href="#Formspree" class="headerlink" title="Formspree"></a>Formspree</h3><ul>
+<li><input disabled="" type="checkbox"> <strong>表单 ID 是否正确？</strong> — endpoint 中 <code>/f/xxxxxxxx</code> 与 Dashboard 一致</li>
+<li><input disabled="" type="checkbox"> <strong>邮箱是否已验证？</strong> — 首次收到激活邮件需点击确认</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>Accept header</strong> — fetch 是否带 <code>'Accept': 'application/json'</code>（不带会跳页）</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>body 格式</strong> — 是否用 <code>new FormData(form)</code> 而非 JSON.stringify</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>Dashboard 检查</strong> — 登录 Formspree 查看提交记录</li>
+</ul>
+<h3 id="通用排查"><a href="#通用排查" class="headerlink" title="通用排查"></a>通用排查</h3><ul>
+<li><input checked="" disabled="" type="checkbox"> <strong>name 属性</strong> — 所有 <code>&lt;input&gt;</code>、<code>&lt;textarea&gt;</code> 都必须有 <code>name</code> 属性</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>垃圾箱</strong> — 首次邮件经常被误判为垃圾邮件</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>网络问题</strong> — 检查浏览器控制台有无 CORS 或网络错误</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>服务冲突</strong> — 确保没有 Netlify Forms 等其他服务拦截表单提交</li>
+</ul>
+<h2 id="九、速查卡片"><a href="#九、速查卡片" class="headerlink" title="九、速查卡片"></a>九、速查卡片</h2><h3 id="Web3Forms-1"><a href="#Web3Forms-1" class="headerlink" title="Web3Forms"></a>Web3Forms</h3><pre><code>注册 → 拿 Access Key → JS fetch('https://api.web3forms.com/submit', {JSON body})
+必须加 &lt;input name="botcheck" style="display:none;"&gt;（Honeypot，防垃圾）
+免费 250/月 | Pro $7/月
+优势：异步不跳页 | 自动回复免费 | 250/月够用 | 配置简单
+劣势：Key 暴露在前端 | 必须 JS</code></pre><h3 id="Formspree（备选）"><a href="#Formspree（备选）" class="headerlink" title="Formspree（备选）"></a>Formspree（备选）</h3><pre class=" language-txt"><code class="language-txt">注册 → 创建表单 → fetch('https://formspree.io/f/ID', {FormData + Accept:json})
+免费 50/月（数据仅保留 30 天）| Pro $10/月
+优势：最老牌 | Dashboard 丰富 | 25+ 集成
+劣势：免费版 30 天删数据 | 无自动回复 | 无文件上传 | 额度少</code></pre>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">弈心</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://blog.mingxuan.tech/2026/07/52373.html">https://blog.mingxuan.tech/2026/07/52373.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">弈心</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E8%A1%A8%E5%8D%95/">
+                                    <span class="chip bg-color">表单</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%97%A0%E5%90%8E%E7%AB%AF/">
+                                    <span class="chip bg-color">无后端</span>
+                                </a>
+                            
+                                <a href="/tags/web3forms/">
+                                    <span class="chip bg-color">web3forms</span>
+                                </a>
+                            
+                                <a href="/tags/formspree/">
+                                    <span class="chip bg-color">formspree</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="/libs/valine/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'Pz2erXCl206N7RaqUeABaxY5-gzGzoHsz',
+        appKey: 'jK6ogq40WtwTaW0p3l097QhN',
+        notify: 'false' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'mm',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '说点什么再走吧'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/07/60817.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/12.jpg" class="responsive-img" alt="前端 JavaScript 实现与外接设备之间的串口通信（Electron + Vue + serialport）">
+                        
+                        <span class="card-title">前端 JavaScript 实现与外接设备之间的串口通信（Electron + Vue + serialport）</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            在 Electron + Vue 项目中使用 serialport 与外接设备（单片机、仪表、工业设备）进行串口通信：原生模块编译、打包 externals、主/渲染进程调用方式、解析器，以及一个通用生产示例。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-07-28
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/electron/" class="post-category">
+                                    electron
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/electron/">
+                        <span class="chip bg-color">electron</span>
+                    </a>
+                    
+                    <a href="/tags/serialport/">
+                        <span class="chip bg-color">serialport</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/">
+                        <span class="chip bg-color">串口通信</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/07/1670.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/21.jpg" class="responsive-img" alt="静态网站表单推送到微信：现成服务与自建方案完全指南">
+                        
+                        <span class="card-title">静态网站表单推送到微信：现成服务与自建方案完全指南</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            梳理静态网站（Hexo/VitePress/Docsify）表单提交后实时推送到微信的免费与自建方案，对比 Server酱、pushplus、Wecom酱、Go-WXPush 等渠道的额度、特点与适用场景。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-07-24
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/web/" class="post-category">
+                                    web
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E8%A1%A8%E5%8D%95/">
+                        <span class="chip bg-color">表单</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%BE%AE%E4%BF%A1%E6%8E%A8%E9%80%81/">
+                        <span class="chip bg-color">微信推送</span>
+                    </a>
+                    
+                    <a href="/tags/server%E9%85%B1/">
+                        <span class="chip bg-color">server酱</span>
+                    </a>
+                    
+                    <a href="/tags/pushplus/">
+                        <span class="chip bg-color">pushplus</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 天弈初心<br />'
+            + '文章作者: 弈心<br />'
+            + '文章链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () {bodyElement.removeChild(newdiv);}, 200);
+    });
+</script>
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+<!-- 广告容器 -->
+
+    <div class="advertisement-container">
+        <div class="_fogwnirvpfw" id="_fogwnirvpfw"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938726",
+                container: "_fogwnirvpfw",
+                async: true
+            });
+        </script>
+        <div class="_s210mav3xgf" id="_s210mav3xgf"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938735",
+                container: "_s210mav3xgf",
+                async: true
+            });
+        </script>
+
+        <!-- 多条广告如下脚本只需引入一次 -->
+        <script type="text/javascript" src="//cpro.baidustatic.com/cpro/ui/cm.js" async="async" defer="defer" >
+        </script>
+    </div>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+        <link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
+<style>
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #42b983;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#42b983'
+                   loop='all'
+                   order='random'
+                   preload='auto'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+    </div>
+</div>
+
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<!-- <script src="https://fastly.jsdelivr.net/npm/meting@2/dist/Meting.min.js"></script> -->
+<script src="https://static.mingxuan.tech/assets/npm/Meting.min.js"></script>
+
+    
+    <div class="container row center-align" style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2018</span>
+            <a href="/about" target="_blank">弈心</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">576.7k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <span id="sitetime">载入运行时间...</span>
+            <script>
+                function siteTime() {
+                    var seconds = 1000;
+                    var minutes = seconds * 60;
+                    var hours = minutes * 60;
+                    var days = hours * 24;
+                    var years = days * 365;
+                    var today = new Date();
+                    var startYear = "2018";
+                    var startMonth = "1";
+                    var startDate = "1";
+                    var startHour = "0";
+                    var startMinute = "0";
+                    var startSecond = "0";
+                    var todayYear = today.getFullYear();
+                    var todayMonth = today.getMonth() + 1;
+                    var todayDate = today.getDate();
+                    var todayHour = today.getHours();
+                    var todayMinute = today.getMinutes();
+                    var todaySecond = today.getSeconds();
+                    var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                    var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                    var diff = t2 - t1;
+                    var diffYears = Math.floor(diff / years);
+                    var diffDays = Math.floor((diff / days) - diffYears * 365);
+                    var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+                    var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) /
+                        minutes);
+                    var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours -
+                        diffMinutes * minutes) / seconds);
+                    if (startYear == todayYear) {
+                        document.getElementById("year").innerHTML = todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffDays + " 天 " + diffHours +
+                            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    } else {
+                        document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffYears + " 年 " + diffDays +
+                            " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    }
+                }
+                setInterval(siteTime, 1000);
+            </script>
+            
+            <br>
+            
+            <span id="icp">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/icp.png" style="vertical-align: text-bottom;" />
+                <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502008744" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;margin-right: 10px;">鄂公网安备 42018502008744号</a>
+                <a href="https://beian.miit.gov.cn" target="_blank">鄂ICP备19020385号</a>
+            </span>
+            <script>
+                // 获取当前访问的域名
+                var currentDomain = window.location.hostname;
+                // 配置的域名
+                var configDomain = 'https://blog.mingxuan.tech'.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                // 只有当前域名包含配置的域名或 localhost 才显示 ICP 信息
+                if (!currentDomain.includes(configDomain) && !currentDomain.includes('localhost')) {
+                    document.getElementById('icp').style.display = 'none';
+                }
+            </script>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/tianyichuxin" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:535399046@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=535399046" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 535399046" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+    <a href="" class="tooltipped" target="_blank" data-tooltip="关注我的微信公众号: tianyichuxin2025" data-position="top" data-delay="50">
+        <i class="fab fa-weixin"></i>
+    </a>
+
+
+
+
+
+
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/search.xml", 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/waifu.css" />
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/flat-ui.min.css" />
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        // 统一使用zz.bdstatic.com的地址，避免push.zhanzhang.baidu.com的证书问题
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            // bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+            bp.src = 'http://zz.bdstatic.com/linksubmit/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+        
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/sakura.js"><\/script>');
+            }
+        </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon-refresh.min.js" async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+	<div class="waifu">
+		<!-- 提示框 -->
+		<!-- <div class="waifu-tips"></div> -->
+
+		<!-- 看板娘画布 -->
+		<!-- <canvas id="live2d" class="live2d" width="280" height="250"></canvas> -->
+
+		<!-- 工具栏 -->
+		<!-- <div class="waifu-tool">
+			<span class="fui-home"></span>
+			<span class="fui-chat"></span>
+			<span class="fui-eye"></span>
+			<span class="fui-user"></span>
+			<span class="fui-photo"></span>
+			<span class="fui-info-circle"></span>
+			<span class="fui-cross"></span>
+		</div> -->
+	</div>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body>
+</html>
+<!-- 右下角人物和鼠标点击 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/waifu--tips.js"></script> -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/live2d.js"></script> -->
+<!-- 小姐姐 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/L2Dwidget.min.js"></script> -->
+<!-- <script src="https://eqcn.ajz.miesnfu.com/wp-content/plugins/wp-3d-pony/live2dw/lib/L2Dwidget.min.js"></script> -->
+<!-- 鼠标点击 -->
+<script src="http://static.mingxuan.tech/assets/live2D/js/mouse.js"></script>
+<script type="text/javascript">
+    // /* 可直接修改部分参数 */
+    // live2d_settings['modelId'] = 5; // 默认模型 ID
+    // live2d_settings['modelTexturesId'] = 1; // 默认材质 ID
+    // /* 在 initModel 前添加 */
+    // initModel("http://static.mingxuan.tech/assets/live2D/js/waifu-tips.json")
+</script>

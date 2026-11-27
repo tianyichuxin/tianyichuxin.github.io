@@ -1,0 +1,688 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>天弈初心</title>
+  
+  <subtitle>与天对弈，不忘初心</subtitle>
+  <link href="/atom.xml" rel="self"/>
+  
+  <link href="https://blog.mingxuan.tech/"/>
+  <updated>2026-11-27T10:08:56.225Z</updated>
+  <id>https://blog.mingxuan.tech/</id>
+  
+  <author>
+    <name>弈心</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>12 GB 显存跑通一集 AI 漫剧：我们在性能上踩过的坑</title>
+    <link href="https://blog.mingxuan.tech/2026/11/13579.html"/>
+    <id>https://blog.mingxuan.tech/2026/11/13579.html</id>
+    <published>2026-11-27T08:36:00.000Z</published>
+    <updated>2026-11-27T10:08:56.225Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;「你们支持什么显卡？」&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;这个问题我们回答过无数次。最诚实的答案是：&lt;strong&gt;12 GB 显存，是把一集 AI 漫剧跑下来的实测下限&lt;/strong&gt;——不是我们拍脑袋定的 marketing
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="ai" scheme="https://blog.mingxuan.tech/tags/ai/"/>
+    
+      <category term="性能优化" scheme="https://blog.mingxuan.tech/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AI 漫剧最难的不是生成，是「不崩」</title>
+    <link href="https://blog.mingxuan.tech/2026/11/24680.html"/>
+    <id>https://blog.mingxuan.tech/2026/11/24680.html</id>
+    <published>2026-11-27T08:35:00.000Z</published>
+    <updated>2026-11-27T10:08:56.226Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;做 AI
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="ffmpeg" scheme="https://blog.mingxuan.tech/tags/ffmpeg/"/>
+    
+      <category term="稳定性" scheme="https://blog.mingxuan.tech/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>我们把 AI 漫剧工作站的主进程「掏空」了：一个 Electron 应用的插槽化重构</title>
+    <link href="https://blog.mingxuan.tech/2026/11/90817.html"/>
+    <id>https://blog.mingxuan.tech/2026/11/90817.html</id>
+    <published>2026-11-27T08:35:00.000Z</published>
+    <updated>2026-11-27T10:08:56.230Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;我们做的是一个有点特别的产品：&lt;strong&gt;弈境 AI 创作工作站&lt;/strong&gt;——一个纯本地、零内置模型的 AI 漫剧 / 短剧创作桌面应用。你接入自己的模型端点（BYOK），它负责把「小说 → 故事 → 分集 → 剧本 → 分镜 → 生成 → 审片 →
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="架构" scheme="https://blog.mingxuan.tech/tags/%E6%9E%B6%E6%9E%84/"/>
+    
+      <category term="worker_threads" scheme="https://blog.mingxuan.tech/tags/worker-threads/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>一个本地优先的 AI 影漫工作站，是怎么搭起来的</title>
+    <link href="https://blog.mingxuan.tech/2026/11/31415.html"/>
+    <id>https://blog.mingxuan.tech/2026/11/31415.html</id>
+    <published>2026-11-27T08:34:00.000Z</published>
+    <updated>2026-11-27T10:08:56.229Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;不聊模型效果，聊几个工程问题：桌面端为什么用 Electron、主进程怎么不被 IO 拖死、BYOK 怎么做得既自由又不乱。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;做 AI
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="byok" scheme="https://blog.mingxuan.tech/tags/byok/"/>
+    
+      <category term="本地优先" scheme="https://blog.mingxuan.tech/tags/%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>为什么我们做了一个「没有后端」的 AI 创作软件</title>
+    <link href="https://blog.mingxuan.tech/2026/11/57182.html"/>
+    <id>https://blog.mingxuan.tech/2026/11/57182.html</id>
+    <published>2026-11-27T08:30:00.000Z</published>
+    <updated>2026-11-27T10:08:56.230Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;每次有人问我们：「你们的服务器在哪？」&lt;/p&gt;
+&lt;p&gt;我们的回答是：没有服务器。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;不是省成本省掉了，是&lt;strong&gt;从第一天就没打算有&lt;/strong&gt;。弈境 AI 创作工作站（Yijing AI
+        
+      
+    
+    </summary>
+    
+    
+      <category term="frontend" scheme="https://blog.mingxuan.tech/categories/frontend/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="byok" scheme="https://blog.mingxuan.tech/tags/byok/"/>
+    
+      <category term="架构" scheme="https://blog.mingxuan.tech/tags/%E6%9E%B6%E6%9E%84/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Electron + Vue 3 + Vite 通用 AI Agent 功能调用架构</title>
+    <link href="https://blog.mingxuan.tech/2026/09/11962.html"/>
+    <id>https://blog.mingxuan.tech/2026/09/11962.html</id>
+    <published>2026-09-19T15:06:00.000Z</published>
+    <updated>2026-11-27T10:06:53.070Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;h1 id=&quot;Electron-Vue-3-Vite-通用-AI-Agent-功能调用架构&quot;&gt;&lt;a href=&quot;#Electron-Vue-3-Vite-通用-AI-Agent-功能调用架构&quot; class=&quot;headerlink&quot; title=&quot;Electron + Vue
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="vue" scheme="https://blog.mingxuan.tech/tags/vue/"/>
+    
+      <category term="ai-agent" scheme="https://blog.mingxuan.tech/tags/ai-agent/"/>
+    
+      <category term="ipc" scheme="https://blog.mingxuan.tech/tags/ipc/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Vite 迁移 Sass：从 @import 升级到 @use 的那些坑</title>
+    <link href="https://blog.mingxuan.tech/2026/09/65192.html"/>
+    <id>https://blog.mingxuan.tech/2026/09/65192.html</id>
+    <published>2026-09-19T01:00:00.000Z</published>
+    <updated>2026-11-27T10:06:53.076Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;h1 id=&quot;Vite-迁移-Sass：从-import-升级到-use-的那些坑&quot;&gt;&lt;a href=&quot;#Vite-迁移-Sass：从-import-升级到-use-的那些坑&quot; class=&quot;headerlink&quot; title=&quot;Vite 迁移 Sass：从 @import
+        
+      
+    
+    </summary>
+    
+    
+      <category term="css" scheme="https://blog.mingxuan.tech/categories/css/"/>
+    
+    
+      <category term="vite" scheme="https://blog.mingxuan.tech/tags/vite/"/>
+    
+      <category term="scss" scheme="https://blog.mingxuan.tech/tags/scss/"/>
+    
+      <category term="sass" scheme="https://blog.mingxuan.tech/tags/sass/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Vite 环境变量前缀与密钥边界：为什么 `VITE_` 不是加密</title>
+    <link href="https://blog.mingxuan.tech/2026/09/12281.html"/>
+    <id>https://blog.mingxuan.tech/2026/09/12281.html</id>
+    <published>2026-09-19T01:00:00.000Z</published>
+    <updated>2026-11-27T10:06:53.074Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;h1 id=&quot;Vite-环境变量前缀与密钥边界：为什么-VITE-不是加密&quot;&gt;&lt;a href=&quot;#Vite-环境变量前缀与密钥边界：为什么-VITE-不是加密&quot; class=&quot;headerlink&quot; title=&quot;Vite 环境变量前缀与密钥边界：为什么 VITE_
+        
+      
+    
+    </summary>
+    
+    
+      <category term="frontend" scheme="https://blog.mingxuan.tech/categories/frontend/"/>
+    
+    
+      <category term="security" scheme="https://blog.mingxuan.tech/tags/security/"/>
+    
+      <category term="vite" scheme="https://blog.mingxuan.tech/tags/vite/"/>
+    
+      <category term="env" scheme="https://blog.mingxuan.tech/tags/env/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Vite+Electron 必看：process 与 globalThis.process 到底是不是同一个？（彻底理清环境差异）</title>
+    <link href="https://blog.mingxuan.tech/2026/09/10732.html"/>
+    <id>https://blog.mingxuan.tech/2026/09/10732.html</id>
+    <published>2026-09-19T01:00:00.000Z</published>
+    <updated>2026-11-27T10:06:53.079Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;h1 id=&quot;Vite-Electron：process-与-globalThis-process-到底是不是同一个？&quot;&gt;&lt;a href=&quot;#Vite-Electron：process-与-globalThis-process-到底是不是同一个？&quot;
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="vite" scheme="https://blog.mingxuan.tech/tags/vite/"/>
+    
+      <category term="process" scheme="https://blog.mingxuan.tech/tags/process/"/>
+    
+      <category term="globalThis" scheme="https://blog.mingxuan.tech/tags/globalThis/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Electron 打包模式对比分析：base-electron vs electron-build</title>
+    <link href="https://blog.mingxuan.tech/2026/08/27728.html"/>
+    <id>https://blog.mingxuan.tech/2026/08/27728.html</id>
+    <published>2026-08-22T01:00:00.000Z</published>
+    <updated>2026-11-27T10:08:56.229Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;h1 id=&quot;Electron-打包模式对比分析：base-electron-vs-electron-build&quot;&gt;&lt;a href=&quot;#Electron-打包模式对比分析：base-electron-vs-electron-build&quot; class=&quot;headerlink&quot;
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="electron-builder" scheme="https://blog.mingxuan.tech/tags/electron-builder/"/>
+    
+      <category term="electron-build" scheme="https://blog.mingxuan.tech/tags/electron-build/"/>
+    
+      <category term="base-electron" scheme="https://blog.mingxuan.tech/tags/base-electron/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>acme.sh 自动续签证书的部署模式与巡检方法（Docker + Nginx）</title>
+    <link href="https://blog.mingxuan.tech/2026/08/1157.html"/>
+    <id>https://blog.mingxuan.tech/2026/08/1157.html</id>
+    <published>2026-08-07T13:35:00.000Z</published>
+    <updated>2026-09-19T16:13:05.958Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;很多人把证书装上就以为万事大吉，结果半年后访问网站突然报 &lt;code&gt;NET::ERR_CERT_DATE_INVALID&lt;/code&gt;——一看，证书早过期了，自动续签压根没生效。本文基于一套已经稳定运行的 Docker + Nginx 部署模式，讲清 acme.sh
+        
+      
+    
+    </summary>
+    
+    
+      <category term="https" scheme="https://blog.mingxuan.tech/categories/https/"/>
+    
+    
+      <category term="nginx" scheme="https://blog.mingxuan.tech/tags/nginx/"/>
+    
+      <category term="https" scheme="https://blog.mingxuan.tech/tags/https/"/>
+    
+      <category term="acme.sh" scheme="https://blog.mingxuan.tech/tags/acme-sh/"/>
+    
+      <category term="证书" scheme="https://blog.mingxuan.tech/tags/%E8%AF%81%E4%B9%A6/"/>
+    
+      <category term="docker" scheme="https://blog.mingxuan.tech/tags/docker/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Nuxt3 三种渲染模式的优缺点分析</title>
+    <link href="https://blog.mingxuan.tech/2026/08/38192.html"/>
+    <id>https://blog.mingxuan.tech/2026/08/38192.html</id>
+    <published>2026-08-07T12:00:00.000Z</published>
+    <updated>2026-08-07T14:08:03.619Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;选型看三件事：&lt;strong&gt;SEO、首屏速度、动态内容&lt;/strong&gt;。下面先分别看三种模式的优缺点，再给「博客 + 后台」这套常见组合的落地建议。&lt;/p&gt;
+&lt;h2 id=&quot;1-SSR（服务端渲染，Server-Side-Rendering）&quot;&gt;&lt;a
+        
+      
+    
+    </summary>
+    
+    
+      <category term="nuxt" scheme="https://blog.mingxuan.tech/categories/nuxt/"/>
+    
+    
+      <category term="nuxt3" scheme="https://blog.mingxuan.tech/tags/nuxt3/"/>
+    
+      <category term="SSR" scheme="https://blog.mingxuan.tech/tags/SSR/"/>
+    
+      <category term="SSG" scheme="https://blog.mingxuan.tech/tags/SSG/"/>
+    
+      <category term="SPA" scheme="https://blog.mingxuan.tech/tags/SPA/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>TypeORM关系映射与事务管理详解</title>
+    <link href="https://blog.mingxuan.tech/2026/08/43531.html"/>
+    <id>https://blog.mingxuan.tech/2026/08/43531.html</id>
+    <published>2026-08-02T15:01:00.000Z</published>
+    <updated>2026-08-07T03:11:43.983Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;h2 id=&quot;前言&quot;&gt;&lt;a href=&quot;#前言&quot; class=&quot;headerlink&quot; title=&quot;前言&quot;&gt;&lt;/a&gt;前言&lt;/h2&gt;&lt;p&gt;在使用 NestJS + TypeORM
+        
+      
+    
+    </summary>
+    
+    
+      <category term="node" scheme="https://blog.mingxuan.tech/categories/node/"/>
+    
+    
+      <category term="node" scheme="https://blog.mingxuan.tech/tags/node/"/>
+    
+      <category term="nest.js" scheme="https://blog.mingxuan.tech/tags/nest-js/"/>
+    
+      <category term="TypeORM" scheme="https://blog.mingxuan.tech/tags/TypeORM/"/>
+    
+      <category term="MySQL" scheme="https://blog.mingxuan.tech/tags/MySQL/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>前端视频缓冲技术</title>
+    <link href="https://blog.mingxuan.tech/2026/07/45123.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/45123.html</id>
+    <published>2026-07-29T02:32:00.000Z</published>
+    <updated>2026-08-07T03:24:58.335Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;浏览器 &lt;code&gt;&amp;lt;video&amp;gt;&lt;/code&gt; 标签自带缓冲，你一行代码都不用写。你要做的是读懂它的状态，画给用户看。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;一、缓冲到底是谁在干活&quot;&gt;&lt;a
+        
+      
+    
+    </summary>
+    
+    
+      <category term="web" scheme="https://blog.mingxuan.tech/categories/web/"/>
+    
+    
+      <category term="前端" scheme="https://blog.mingxuan.tech/tags/%E5%89%8D%E7%AB%AF/"/>
+    
+      <category term="视频" scheme="https://blog.mingxuan.tech/tags/%E8%A7%86%E9%A2%91/"/>
+    
+      <category term="HTML5" scheme="https://blog.mingxuan.tech/tags/HTML5/"/>
+    
+      <category term="浏览器" scheme="https://blog.mingxuan.tech/tags/%E6%B5%8F%E8%A7%88%E5%99%A8/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>serialport 本地编译失败怎么办：从环境到 electron-rebuild 全流程</title>
+    <link href="https://blog.mingxuan.tech/2026/07/60818.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/60818.html</id>
+    <published>2026-07-28T09:19:00.000Z</published>
+    <updated>2026-08-07T03:25:02.214Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;serialport&lt;/code&gt; 模块有一部分是用 C/C++
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="serialport" scheme="https://blog.mingxuan.tech/tags/serialport/"/>
+    
+      <category term="原生模块编译" scheme="https://blog.mingxuan.tech/tags/%E5%8E%9F%E7%94%9F%E6%A8%A1%E5%9D%97%E7%BC%96%E8%AF%91/"/>
+    
+      <category term="node-gyp" scheme="https://blog.mingxuan.tech/tags/node-gyp/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>前端 JavaScript 实现与外接设备之间的串口通信（Electron + Vue + serialport）</title>
+    <link href="https://blog.mingxuan.tech/2026/07/60817.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/60817.html</id>
+    <published>2026-07-28T07:24:00.000Z</published>
+    <updated>2026-08-07T03:24:57.854Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;本文基于一个 Electron + Vue 项目的实战经验整理而成。核心难点不在「怎么收发数据」，而在于 &lt;strong&gt;serialport 是带原生 C++ 插件的 npm 包&lt;/strong&gt; ，在 Electron 里直接
+        
+      
+    
+    </summary>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/categories/electron/"/>
+    
+    
+      <category term="electron" scheme="https://blog.mingxuan.tech/tags/electron/"/>
+    
+      <category term="serialport" scheme="https://blog.mingxuan.tech/tags/serialport/"/>
+    
+      <category term="串口通信" scheme="https://blog.mingxuan.tech/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>无后端表单方案完全手册</title>
+    <link href="https://blog.mingxuan.tech/2026/07/52373.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/52373.html</id>
+    <published>2026-07-24T14:04:48.000Z</published>
+    <updated>2026-08-07T03:24:58.918Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;静态网站不用写一行后端代码，把用户留言直接发到你的邮箱。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;一、快速决策（30-秒选方案）&quot;&gt;&lt;a href=&quot;#一、快速决策（30-秒选方案）&quot; class=&quot;headerlink&quot;
+        
+      
+    
+    </summary>
+    
+    
+      <category term="web" scheme="https://blog.mingxuan.tech/categories/web/"/>
+    
+    
+      <category term="表单" scheme="https://blog.mingxuan.tech/tags/%E8%A1%A8%E5%8D%95/"/>
+    
+      <category term="无后端" scheme="https://blog.mingxuan.tech/tags/%E6%97%A0%E5%90%8E%E7%AB%AF/"/>
+    
+      <category term="web3forms" scheme="https://blog.mingxuan.tech/tags/web3forms/"/>
+    
+      <category term="formspree" scheme="https://blog.mingxuan.tech/tags/formspree/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>静态网站表单推送到微信：现成服务与自建方案完全指南</title>
+    <link href="https://blog.mingxuan.tech/2026/07/1670.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/1670.html</id>
+    <published>2026-07-24T13:04:48.000Z</published>
+    <updated>2026-08-07T03:24:57.791Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;blockquote&gt;
+&lt;p&gt;如果你有一个没有后端的静态网站（如 Hexo、VitePress、Docsify），并且希望用户提交表单后能 &lt;strong&gt;实时推送到你的微信&lt;/strong&gt;
+        
+      
+    
+    </summary>
+    
+    
+      <category term="web" scheme="https://blog.mingxuan.tech/categories/web/"/>
+    
+    
+      <category term="表单" scheme="https://blog.mingxuan.tech/tags/%E8%A1%A8%E5%8D%95/"/>
+    
+      <category term="微信推送" scheme="https://blog.mingxuan.tech/tags/%E5%BE%AE%E4%BF%A1%E6%8E%A8%E9%80%81/"/>
+    
+      <category term="server酱" scheme="https://blog.mingxuan.tech/tags/server%E9%85%B1/"/>
+    
+      <category term="pushplus" scheme="https://blog.mingxuan.tech/tags/pushplus/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Git 踩坑汇总（持续更新中）</title>
+    <link href="https://blog.mingxuan.tech/2026/07/715.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/715.html</id>
+    <published>2026-07-19T15:30:00.000Z</published>
+    <updated>2026-08-07T03:24:59.564Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;日常开发中 Git 遇到的几个让人头大的坑，记录一下排错过程和解决方案。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;一、Git-本地远程引用损坏&quot;&gt;&lt;a href=&quot;#一、Git-本地远程引用损坏&quot; class=&quot;headerlink&quot; title=&quot;一、Git
+        
+      
+    
+    </summary>
+    
+    
+      <category term="git" scheme="https://blog.mingxuan.tech/categories/git/"/>
+    
+    
+      <category term="git" scheme="https://blog.mingxuan.tech/tags/git/"/>
+    
+      <category term="踩坑" scheme="https://blog.mingxuan.tech/tags/%E8%B8%A9%E5%9D%91/"/>
+    
+      <category term="排错" scheme="https://blog.mingxuan.tech/tags/%E6%8E%92%E9%94%99/"/>
+    
+      <category term="pre-commit" scheme="https://blog.mingxuan.tech/tags/pre-commit/"/>
+    
+      <category term="husky" scheme="https://blog.mingxuan.tech/tags/husky/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>OpenClaw 启用 Ollama 指南</title>
+    <link href="https://blog.mingxuan.tech/2026/07/14561.html"/>
+    <id>https://blog.mingxuan.tech/2026/07/14561.html</id>
+    <published>2026-07-19T15:30:00.000Z</published>
+    <updated>2026-08-07T03:11:43.896Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;在已安装 Ollama 并可通过 UI 界面访问的前提下，下面是在 OpenClaw 中启用 Ollama 的详细步骤。&lt;/p&gt;
+&lt;h2 id=&quot;步骤-1：确保-Ollama-服务正在运行&quot;&gt;&lt;a href=&quot;#步骤-1：确保-Ollama-服务正在运行&quot;
+        
+      
+    
+    </summary>
+    
+    
+      <category term="openclaw" scheme="https://blog.mingxuan.tech/categories/openclaw/"/>
+    
+    
+      <category term="openclaw" scheme="https://blog.mingxuan.tech/tags/openclaw/"/>
+    
+      <category term="ollama" scheme="https://blog.mingxuan.tech/tags/ollama/"/>
+    
+      <category term="本地模型" scheme="https://blog.mingxuan.tech/tags/%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+</feed>

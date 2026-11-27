@@ -1,0 +1,2271 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<!-- 自动将http的不安全请求升级为https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="网络安全,HTTP,跨域,XSS,CSRF,HTTPS">
+    <meta name="description" content="网络安全与HTTP协议核心知识点，涵盖网络基础、HTTP协议、安全攻击及跨域通信，包括七层协议、TCP/UDP区别、HTTPS、三次握手四次挥手、HTTP版本对比、状态码、XSS/CSRF/DDoS、同源策略、跨域方案等">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+<script defer src="https://umami.mingxuan.tech/script.js" data-website-id="f826c677-f920-44e7-a682-5a1cd545cc35" data-domains="blog.mingxuan.tech"></script>
+
+
+    <title>前端面试准备指南八之网络安全篇 | 天弈初心</title>
+    <link rel="icon" type="image/x-icon, image/vnd.microsoft.icon" href="/favicon.ico">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/css/advertisement-space.css">
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+    
+    
+    <link rel="canonical" href="https://blog.mingxuan.tech/2026/05/37781.html">
+    
+    
+
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="天弈初心">
+    <meta property="og:title" content="前端面试准备指南八之网络安全篇 | 天弈初心">
+    <meta property="og:description" content="网络安全与HTTP协议核心知识点，涵盖网络基础、HTTP协议、安全攻击及跨域通信，包括七层协议、TCP/UDP区别、HTTPS、三次握手四次挥手、HTTP版本对比、状态码、XSS/CSRF/DDoS、同源策略、跨域方案等">
+    <meta property="og:url" content="https://blog.mingxuan.tech/2026/05/37781.html">
+    <meta property="og:image" content="https://blog.mingxuan.tech/medias/featureimages/15.jpg">
+    <meta property="og:locale" content="zh_CN">
+    
+    <meta property="article:published_time" content="2026-05-03T15:28:00.000Z">
+    <meta property="article:modified_time" content="2026-08-07T03:11:44.261Z">
+    
+    <meta property="article:section" content="前端">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="前端面试准备指南八之网络安全篇 | 天弈初心">
+    <meta name="twitter:description" content="网络安全与HTTP协议核心知识点，涵盖网络基础、HTTP协议、安全攻击及跨域通信，包括七层协议、TCP/UDP区别、HTTPS、三次握手四次挥手、HTTP版本对比、状态码、XSS/CSRF/DDoS、同源策略、跨域方案等">
+    <meta name="twitter:image" content="https://blog.mingxuan.tech/medias/featureimages/15.jpg">
+
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "前端面试准备指南八之网络安全篇",
+  "image": "https://blog.mingxuan.tech/medias/featureimages/15.jpg",
+  "datePublished": "2026-05-03T15:28:00.000Z",
+  "dateModified": "2026-08-07T03:11:44.261Z",
+  "author": {
+    "@type": "Person",
+    "name": "弈心"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "天弈初心",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.mingxuan.tech/favicon.ico"
+    }
+  },
+  "description": "网络安全与HTTP协议核心知识点，涵盖网络基础、HTTP协议、安全攻击及跨域通信，包括七层协议、TCP/UDP区别、HTTPS、三次握手四次挥手、HTTP版本对比、状态码、XSS/CSRF/DDoS、同源策略、跨域方案等",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.mingxuan.tech/2026/05/37781.html"
+  },
+  "keywords": "网络安全,HTTP,跨域,XSS,CSRF,HTTPS",
+  "inLanguage": "zh-CN"
+}
+    </script>
+    
+
+<meta name="generator" content="Hexo 4.2.1"><link rel="alternate" href="/atom.xml" title="天弈初心" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">天弈初心</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友链</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+    <div id="mobile-nav" class="side-nav sidenav">
+
+        <div class="mobile-head bg-color">
+            
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img circle responsive-img">
+                
+                    <div class="logo-name">
+                        天弈初心
+                    </div>
+                    <div class="logo-desc">
+                        
+                            专注于前端领域开发技术分享，深信任何可以用 JavaScript 来写的应用，最终都将用 JavaScript 来写
+                                
+                    </div>
+        </div>
+
+        
+
+            <ul class="menu-list mobile-menu-list">
+                
+                    <li class="m-nav-item">
+                        
+                            <a href="/" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-home"></i>
+                                    
+                                            首页
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/tags" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-tags"></i>
+                                    
+                                            标签
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/categories" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-bookmark"></i>
+                                    
+                                            分类
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/archives" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-archive"></i>
+                                    
+                                            归档
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/about" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-user-circle"></i>
+                                    
+                                            关于
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/contact" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-comments"></i>
+                                    
+                                            留言板
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/friends" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-address-book"></i>
+                                    
+                                            友链
+                            </a>
+                            
+                    </li>
+                    
+                        
+                            <li>
+                                <div class="divider"></div>
+                            </li>
+                            <li>
+                                <a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="waves-effect waves-light" target="_blank">
+                                    <i class="fab fa-github-square fa-fw"></i>
+                                    Fork Me
+                                </a>
+                            </li>
+                            
+            </ul>
+    </div>
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/15.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">前端面试准备指南八之网络安全篇</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <!-- 内页 -->
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    /* 广告在PC端显示，移动端不显示 */
+    .advertisement-container {
+        display: block;
+    }
+
+    @media only screen and (max-width: 992px) {
+        .advertisement-container {
+            display: none;
+        }
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+                                <span class="chip bg-color">网络安全</span>
+                            </a>
+                        
+                            <a href="/tags/HTTP/">
+                                <span class="chip bg-color">HTTP</span>
+                            </a>
+                        
+                            <a href="/tags/%E8%B7%A8%E5%9F%9F/">
+                                <span class="chip bg-color">跨域</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/" class="post-category">
+                                前端
+                            </a>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/" class="post-category">
+                                面试
+                            </a>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" class="post-category">
+                                技术总结
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-05-03
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-08-07
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    14 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="一、网络分层架构（七-四层协议）"><a href="#一、网络分层架构（七-四层协议）" class="headerlink" title="一、网络分层架构（七/四层协议）"></a>一、网络分层架构（七/四层协议）</h2><h3 id="1-1-分层模型概述"><a href="#1-1-分层模型概述" class="headerlink" title="1.1 分层模型概述"></a>1.1 分层模型概述</h3><p>业内普遍的分层方式有两种： <strong>OSI七层模型</strong> 和 <strong>TCP/IP四层模型</strong> 。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>分层</th>
+<th>记忆口诀</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OSI七层模型</td>
+<td>物理层、数据链路层、网络层、传输层、会话层、表示层、应用层</td>
+<td>物、数、网、传、会、表、应</td>
+</tr>
+<tr>
+<td>TCP/IP四层模型</td>
+<td>网络接口层、网络层、传输层、应用层</td>
+<td>链、网、传、应</td>
+</tr>
+</tbody></table>
+<p><strong>对应关系</strong> ：</p>
+<ul>
+<li>TCP/IP 的网络接口层 ≈ OSI 的物理层 + 数据链路层</li>
+<li>TCP/IP 的应用层 ≈ OSI 的会话层 + 表示层 + 应用层</li>
+</ul>
+<h3 id="1-2-各层详解"><a href="#1-2-各层详解" class="headerlink" title="1.2 各层详解"></a>1.2 各层详解</h3><h4 id="1-2-1-物理层"><a href="#1-2-1-物理层" class="headerlink" title="1.2.1 物理层"></a>1.2.1 物理层</h4><p>主要定义物理设备标准，如网线的接口类型、光纤的接口类型、各种传输介质的传输速率等。它的主要作用是传输比特流（就是由1、0转化为电流强弱来进行传输，到达目的地后再转化为1、0，也就是我们常说的数模转换与模数转换）。这一层的数据叫做比特。</p>
+<h4 id="1-2-2-数据链路层"><a href="#1-2-2-数据链路层" class="headerlink" title="1.2.2 数据链路层"></a>1.2.2 数据链路层</h4><p>定义了如何让格式化数据以帧为单位进行传输，以及如何让控制对物理介质的访问。这一层通常还提供错误检测和纠正，以确保数据的可靠传输。如：串口通信中使用到的115200、8、N、1</p>
+<h4 id="1-2-3-网络层"><a href="#1-2-3-网络层" class="headerlink" title="1.2.3 网络层"></a>1.2.3 网络层</h4><p>在位于不同地理位置的网络中的两个主机系统之间提供连接和路径选择。Internet的发展使得从世界各站点访问信息的用户数大大增加，而网络层正是管理这种连接的层。</p>
+<h4 id="1-2-4-传输层"><a href="#1-2-4-传输层" class="headerlink" title="1.2.4 传输层"></a>1.2.4 传输层</h4><p>定义了一些传输数据的协议和端口号（WWW端口80等），如：TCP（传输控制协议，传输效率低，可靠性强，用于传输可靠性要求高，数据量大的数据），UDP（用户数据报协议，与TCP特性恰恰相反，用于传输可靠性要求不高，数据量小的数据，如QQ聊天数据就是通过这种方式传输的）。 主要是将从下层接收的数据进行分段和传输，到达目的地址后再进行重组。常常把这一层数据叫做段。</p>
+<h4 id="1-2-5-会话层"><a href="#1-2-5-会话层" class="headerlink" title="1.2.5 会话层"></a>1.2.5 会话层</h4><p>通过传输层(端口号：传输端口接收端口)建立数据传输的通路。主要在你的系统之间发起会话或者接受会话请求（设备之间需要互相认识可以是IP也可以是MAC或者是主机名）。</p>
+<h4 id="1-2-6-表示层"><a href="#1-2-6-表示层" class="headerlink" title="1.2.6 表示层"></a>1.2.6 表示层</h4><p>可确保一个系统的应用层所发送的信息可以被另一个系统的应用层读取。例如，PC程序与另一台计算机进行通信，其中一台计算机使用扩展二一十进制交换码(EBCDIC)，而另一台则使用美国信息交换标准码（ASCII）来表示相同的字符。如有必要，表示层会通过使用一种通格式来实现多种数据格式之间的转换。</p>
+<h4 id="1-2-7-应用层"><a href="#1-2-7-应用层" class="headerlink" title="1.2.7 应用层"></a>1.2.7 应用层</h4><p>是最靠近用户的OSI层。这一层为用户的应用程序（例如电子邮件、文件传输和终端仿真）提供网络服务。</p>
+<h2 id="二、TCP-UDP-区别"><a href="#二、TCP-UDP-区别" class="headerlink" title="二、TCP UDP 区别"></a>二、TCP UDP 区别</h2><table>
+<thead>
+<tr>
+<th>区别</th>
+<th>UDP</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>是否连接</td>
+<td>无连接</td>
+<td>面向连接</td>
+</tr>
+<tr>
+<td>是否可靠</td>
+<td>不可靠传输，不使用流量控制和拥塞控制</td>
+<td>可靠传输，使用流量控制和拥塞控制</td>
+</tr>
+<tr>
+<td>连接对象个数</td>
+<td>支持一对一，一对多，多对一和多对多交互通信</td>
+<td>只能是一对一通信</td>
+</tr>
+<tr>
+<td>传输方式</td>
+<td>面向报文</td>
+<td>面向字节流</td>
+</tr>
+<tr>
+<td>首部开销</td>
+<td>首部开销小，仅8字节</td>
+<td>首部最小20字节，最大60字节</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>适用于实时应用（IP电话、视频会议、直播等）</td>
+<td>适用于要求可靠传输的应用，例如文件传输</td>
+</tr>
+</tbody></table>
+<h2 id="三、HTTP-和-HTTPS-区别"><a href="#三、HTTP-和-HTTPS-区别" class="headerlink" title="三、HTTP 和 HTTPS 区别"></a>三、HTTP 和 HTTPS 区别</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>HTTP</th>
+<th>HTTPS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>URL 开头</strong></td>
+<td><code>http://</code></td>
+<td><code>https://</code></td>
+</tr>
+<tr>
+<td><strong>安全性</strong></td>
+<td>不安全</td>
+<td>安全（加密传输）</td>
+</tr>
+<tr>
+<td><strong>标准端口</strong></td>
+<td>80</td>
+<td>443</td>
+</tr>
+<tr>
+<td><strong>工作层级</strong></td>
+<td>应用层</td>
+<td>应用层（TLS/SSL 在传输层）</td>
+</tr>
+<tr>
+<td><strong>数据加密</strong></td>
+<td>不加密</td>
+<td>TLS/SSL 加密</td>
+</tr>
+<tr>
+<td><strong>证书要求</strong></td>
+<td>无需证书</td>
+<td>需要 CA 机构颁发的 SSL/TLS 证书</td>
+</tr>
+<tr>
+<td><strong>性能</strong></td>
+<td>较快</td>
+<td>略慢（需加密解密）</td>
+</tr>
+</tbody></table>
+<h2 id="四、HTTP-请求方法"><a href="#四、HTTP-请求方法" class="headerlink" title="四、HTTP 请求方法"></a>四、HTTP 请求方法</h2><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>描述</th>
+<th>是否安全</th>
+<th>是否幂等</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GET</strong></td>
+<td>请求指定资源，用于查询</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>提交数据到服务器，用于创建或更新</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>同GET，但只返回响应头，不返回响应体</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>更新指定资源（全量更新）</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>删除指定资源</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>OPTIONS</strong></td>
+<td>询问服务器支持哪些方法</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td>部分更新指定资源</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<p><strong>安全方法</strong> ：不会改变服务器状态的方法（GET、HEAD、OPTIONS）<br><strong>幂等方法</strong> ：多次请求产生相同效果的方法（GET、HEAD、PUT、DELETE、OPTIONS）</p>
+<h2 id="五、GET-和-POST-区别"><a href="#五、GET-和-POST-区别" class="headerlink" title="五、GET 和 POST 区别"></a>五、GET 和 POST 区别</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>GET</th>
+<th>POST</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>浏览器后退/刷新</strong></td>
+<td>不会再次请求</td>
+<td>会再次提交请求</td>
+</tr>
+<tr>
+<td><strong>缓存</strong></td>
+<td>浏览器主动缓存</td>
+<td>需手动设置缓存</td>
+</tr>
+<tr>
+<td><strong>历史记录</strong></td>
+<td>参数保留在历史记录</td>
+<td>参数不保留</td>
+</tr>
+<tr>
+<td><strong>长度限制</strong></td>
+<td>URL 长度有限制（浏览器限制）</td>
+<td>无限制</td>
+</tr>
+<tr>
+<td><strong>参数位置</strong></td>
+<td>URL 查询字符串</td>
+<td>请求体（Request Body）</td>
+</tr>
+<tr>
+<td><strong>安全性</strong></td>
+<td>参数暴露在地址栏，相对不安全</td>
+<td>参数在请求体中，相对安全</td>
+</tr>
+<tr>
+<td><strong>主要用途</strong></td>
+<td>查询/获取资源</td>
+<td>创建/更新资源</td>
+</tr>
+<tr>
+<td><strong>编码类型</strong></td>
+<td>application/x-www-form-urlencoded</td>
+<td>application/x-www-form-urlencoded 或 multipart/form-data</td>
+</tr>
+<tr>
+<td><strong>幂等性</strong></td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td><strong>TCP 数据包</strong></td>
+<td>通常一个（请求头+数据一起发送）</td>
+<td>通常一个（现代浏览器优化后）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>注意</strong> ：”POST 产生两个 TCP 数据包”的说法不准确，现代浏览器通常会合并请求头和请求体一起发送。</p>
+</blockquote>
+<h2 id="六、TCP-三次握手"><a href="#六、TCP-三次握手" class="headerlink" title="六、TCP 三次握手"></a>六、TCP 三次握手</h2><p><strong>三次握手的目的</strong> ：确保双方都具备发送和接收数据的能力。</p>
+<ol>
+<li><strong>第一次握手</strong> ：客户端发送 <code>SYN</code>（同步）报文到服务端，客户端进入 <code>SYN_SENT</code> 状态</li>
+<li><strong>第二次握手</strong> ：服务端收到 <code>SYN</code> 后，回复 <code>SYN + ACK</code>（同步+确认）报文，服务端进入 <code>SYN_RCVD</code> 状态</li>
+<li><strong>第三次握手</strong> ：客户端收到 <code>SYN + ACK</code> 后，发送 <code>ACK</code>（确认）报文，客户端进入 <code>ESTABLISHED</code> 状态；服务端收到 <code>ACK</code> 后也进入 <code>ESTABLISHED</code> 状态，连接建立完成</li>
+</ol>
+<p><strong>状态转换</strong> ：</p>
+<pre class=" language-txt"><code class="language-txt">客户端：CLOSED → SYN_SENT → ESTABLISHED
+服务端：CLOSED → LISTEN → SYN_RCVD → ESTABLISHED</code></pre>
+<h2 id="七、TCP-四次挥手"><a href="#七、TCP-四次挥手" class="headerlink" title="七、TCP 四次挥手"></a>七、TCP 四次挥手</h2><p><strong>四次挥手的目的</strong> ：关闭 TCP 连接，确保双方数据都已传输完毕。</p>
+<p>刚开始双方都处于 <code>ESTABLISHED</code> 状态，假设客户端先发起关闭请求：</p>
+<ol>
+<li><strong>第一次挥手</strong> ：客户端发送 <code>FIN</code>（结束）报文，客户端进入 <code>FIN_WAIT1</code> 状态</li>
+<li><strong>第二次挥手</strong> ：服务端收到 <code>FIN</code> 后，发送 <code>ACK</code>（确认）报文，服务端进入 <code>CLOSE_WAIT</code> 状态；客户端收到 <code>ACK</code> 后进入 <code>FIN_WAIT2</code> 状态</li>
+<li><strong>第三次挥手</strong> ：服务端准备好关闭时，发送 <code>FIN</code> 报文，服务端进入 <code>LAST_ACK</code> 状态</li>
+<li><strong>第四次挥手</strong> ：客户端收到 <code>FIN</code> 后，发送 <code>ACK</code> 报文，客户端进入 <code>TIME_WAIT</code> 状态；服务端收到 <code>ACK</code> 后进入 <code>CLOSED</code> 状态；客户端等待 2MSL（最大报文段生存时间）后进入 <code>CLOSED</code> 状态</li>
+</ol>
+<p><strong>状态转换</strong> ：</p>
+<pre><code>客户端：ESTABLISHED → FIN_WAIT1 → FIN_WAIT2 → TIME_WAIT → CLOSED
+服务端：ESTABLISHED → CLOSE_WAIT → LAST_ACK → CLOSED</code></pre><p><strong>TIME_WAIT 作用</strong> ：</p>
+<ul>
+<li>确保最后一个 ACK 能被服务端收到</li>
+<li>等待网络中残留的报文过期</li>
+</ul>
+<h2 id="八、HTTP1-0、1-1、2-0、3-0的区别"><a href="#八、HTTP1-0、1-1、2-0、3-0的区别" class="headerlink" title="八、HTTP1.0、1.1、2.0、3.0的区别"></a>八、HTTP1.0、1.1、2.0、3.0的区别</h2><h3 id="8-1-HTTP-1-1-相比-1-0"><a href="#8-1-HTTP-1-1-相比-1-0" class="headerlink" title="8.1 HTTP 1.1 相比 1.0"></a>8.1 HTTP 1.1 相比 1.0</h3><ul>
+<li>支持持久连接</li>
+<li>支持断点续传</li>
+<li>支持 Host 头</li>
+<li>支持管道化请求</li>
+</ul>
+<h3 id="8-2-HTTP-2-0-相比-1-1"><a href="#8-2-HTTP-2-0-相比-1-1" class="headerlink" title="8.2 HTTP 2.0 相比 1.1"></a>8.2 HTTP 2.0 相比 1.1</h3><ul>
+<li>采用二进制格式</li>
+<li>支持多路复用</li>
+<li>支持头部压缩</li>
+<li>支持服务器推送</li>
+</ul>
+<h3 id="8-3-HTTP-3-0-相比-2-0"><a href="#8-3-HTTP-3-0-相比-2-0" class="headerlink" title="8.3 HTTP 3.0 相比 2.0"></a>8.3 HTTP 3.0 相比 2.0</h3><ul>
+<li>基于 QUIC 协议（基于 UDP）</li>
+<li>更快的连接建立（0-RTT 或 1-RTT）</li>
+<li>更好的拥塞控制</li>
+<li>连接迁移（支持网络切换）</li>
+<li>更可靠的传输（解决队头阻塞问题）</li>
+</ul>
+<h2 id="九、HTTP-状态码"><a href="#九、HTTP-状态码" class="headerlink" title="九、HTTP 状态码"></a>九、HTTP 状态码</h2><h3 id="9-1-状态码分类"><a href="#9-1-状态码分类" class="headerlink" title="9.1 状态码分类"></a>9.1 状态码分类</h3><pre><code>1xx    Informational（信息状态码）     接受请求正在处理
+2xx    Success（成功状态码）            请求正常处理完毕
+3xx    Redirection（重定向状态码）         需要附加操作已完成请求
+4xx    Client Error（客户端错误状态码）    服务器无法处理请求
+5xx    Server Error（服务器错误状态码）    服务器处理请求出错</code></pre><h3 id="9-2-2xx-成功"><a href="#9-2-2xx-成功" class="headerlink" title="9.2 2xx 成功"></a>9.2 2xx 成功</h3><ul>
+<li>200 OK：请求成功，服务器返回请求的资源</li>
+<li>201 Created：请求成功并创建了新资源</li>
+<li>202 Accepted：请求已接受，但尚未处理完成</li>
+<li>204 No Content：请求成功，但没有返回内容</li>
+</ul>
+<h3 id="9-3-3xx-重定向"><a href="#9-3-3xx-重定向" class="headerlink" title="9.3 3xx 重定向"></a>9.3 3xx 重定向</h3><ul>
+<li>301 Moved Permanently：永久重定向，资源已移动到新位置</li>
+<li>302 Found：临时重定向，资源暂时移动到新位置</li>
+<li>303 See Other：重定向到另一个资源</li>
+<li>304 Not Modified：资源未修改，使用缓存</li>
+<li>307 Temporary Redirect：临时重定向，保持请求方法不变</li>
+</ul>
+<h3 id="9-4-4xx-客户端错误"><a href="#9-4-4xx-客户端错误" class="headerlink" title="9.4 4xx 客户端错误"></a>9.4 4xx 客户端错误</h3><ul>
+<li>400 Bad Request：请求参数错误或格式不正确</li>
+<li>401 Unauthorized：未授权，需要身份验证</li>
+<li>403 Forbidden：服务器拒绝访问</li>
+<li>404 Not Found：资源未找到</li>
+<li>405 Method Not Allowed：请求方法不允许</li>
+<li>406 Not Acceptable：服务器无法返回请求的内容类型</li>
+<li>408 Request Timeout：请求超时</li>
+<li>429 Too Many Requests：请求过于频繁，超出限制</li>
+</ul>
+<h3 id="9-5-5xx-服务器错误"><a href="#9-5-5xx-服务器错误" class="headerlink" title="9.5 5xx 服务器错误"></a>9.5 5xx 服务器错误</h3><ul>
+<li>500 Internal Server Error：服务器内部错误</li>
+<li>501 Not Implemented：服务器不支持请求的功能</li>
+<li>502 Bad Gateway：网关错误，上游服务器响应无效</li>
+<li>503 Service Unavailable：服务不可用，通常是临时的</li>
+<li>504 Gateway Timeout：网关超时，上游服务器未及时响应</li>
+<li>505 HTTP Version Not Supported：不支持请求的HTTP版本</li>
+</ul>
+<h2 id="十、XSS、CSRF、DDoS攻击原理及避免方式"><a href="#十、XSS、CSRF、DDoS攻击原理及避免方式" class="headerlink" title="十、XSS、CSRF、DDoS攻击原理及避免方式"></a>十、XSS、CSRF、DDoS攻击原理及避免方式</h2><h3 id="10-1-XSS攻击"><a href="#10-1-XSS攻击" class="headerlink" title="10.1 XSS攻击"></a>10.1 XSS攻击</h3><h4 id="10-1-1-XSS定义"><a href="#10-1-1-XSS定义" class="headerlink" title="10.1.1 XSS定义"></a>10.1.1 XSS定义</h4><p>XSS（<code>Cross-Site Scripting</code>， <strong>跨站脚本攻击</strong> ）是一种代码注入攻击。攻击者在目标网站上注入恶意代码，当被攻击者登录网站时就会执行这些恶意代码，这些脚本可以读取 <code>cookie</code>、<code>session tokens</code>，或者其它敏感的网站信息，对用户进行钓鱼欺诈，甚至发起蠕虫攻击等。</p>
+<h4 id="10-1-2-XSS避免方式"><a href="#10-1-2-XSS避免方式" class="headerlink" title="10.1.2 XSS避免方式"></a>10.1.2 XSS避免方式</h4><ol>
+<li><strong>输入验证</strong> ：对所有用户输入进行严格验证和过滤</li>
+<li><strong>输出编码</strong> ：<ul>
+<li><code>url</code> 参数使用 <code>encodeURIComponent</code> 方法转义</li>
+<li>对 HTML 内容使用 <code>innerHTML</code> 时要谨慎，优先使用 <code>textContent</code></li>
+<li>使用特殊字符转义，如 <code>&amp;</code> → <code>&amp;amp;</code>、<code>&lt;</code> → <code>&amp;lt;</code>、<code>&gt;</code> → <code>&amp;gt;</code></li>
+</ul>
+</li>
+<li><strong>内容安全策略（CSP）</strong> ：设置 <code>Content-Security-Policy</code> 头部，限制脚本来源</li>
+<li><strong>使用现代框架</strong> ：React、Vue 等框架默认会对输入进行转义</li>
+<li><strong>HttpOnly Cookie</strong> ：设置 <code>HttpOnly</code> 属性，防止 JavaScript 读取 cookie</li>
+</ol>
+<h3 id="10-2-CSRF攻击"><a href="#10-2-CSRF攻击" class="headerlink" title="10.2 CSRF攻击"></a>10.2 CSRF攻击</h3><h4 id="10-2-1-CSRF定义"><a href="#10-2-1-CSRF定义" class="headerlink" title="10.2.1 CSRF定义"></a>10.2.1 CSRF定义</h4><p>CSRF（<code>Cross-site Request Forgery</code>， <strong>跨站请求伪造</strong> ）：攻击者诱导受害者进入第三方网站，在第三方网站中，向被攻击网站发送跨站请求。利用受害者在被攻击网站已经获取的注册凭证，绕过后台的用户验证，达到冒充用户对被攻击的网站执行某项操作的目的。</p>
+<h4 id="10-2-2-CSRF避免方式"><a href="#10-2-2-CSRF避免方式" class="headerlink" title="10.2.2 CSRF避免方式"></a>10.2.2 CSRF避免方式</h4><ol>
+<li><strong>使用 CSRF Token</strong> ：<ul>
+<li>服务端给用户生成一个 token，加密后传递给用户</li>
+<li>用户在提交请求时，需要携带这个 token</li>
+<li>服务端验证 token 是否正确</li>
+</ul>
+</li>
+<li><strong>验证码</strong> ：重要操作添加验证码，增加攻击难度</li>
+<li><strong>检查 Referer 头</strong> ：验证请求来源是否合法</li>
+<li><strong>SameSite Cookie</strong> ：设置 <code>SameSite</code> 属性，限制跨站 cookie 发送</li>
+<li><strong>双重提交 Cookie</strong> ：将 CSRF token 同时放在 cookie 和请求体中</li>
+<li><strong>使用 POST 请求</strong> ：对于修改操作，避免使用 GET 请求</li>
+</ol>
+<h3 id="10-3-DDoS攻击"><a href="#10-3-DDoS攻击" class="headerlink" title="10.3 DDoS攻击"></a>10.3 DDoS攻击</h3><h4 id="10-3-1-DDoS定义"><a href="#10-3-1-DDoS定义" class="headerlink" title="10.3.1 DDoS定义"></a>10.3.1 DDoS定义</h4><p>DDoS（<code>Distributed Denial of Service</code>， <strong>分布式拒绝服务攻击</strong> ）：攻击者控制大量僵尸主机（肉鸡），向目标服务器发送海量请求，导致服务器资源耗尽，无法正常处理合法请求，从而导致服务不可用。</p>
+<blockquote>
+<p><strong>与DoS的区别</strong> ：DoS（Denial of Service）是单点攻击，DDoS是分布式攻击，威力更大。</p>
+</blockquote>
+<h4 id="10-3-2-DDoS避免方式"><a href="#10-3-2-DDoS避免方式" class="headerlink" title="10.3.2 DDoS避免方式"></a>10.3.2 DDoS避免方式</h4><ol>
+<li><strong>流量限制</strong> ：限制单 IP 请求频率</li>
+<li><strong>CDN 防护</strong> ：使用 CDN 分散流量</li>
+<li><strong>WAF 防护</strong> ：配置 Web 应用防火墙</li>
+<li><strong>服务器集群</strong> ：使用多台服务器分担负载</li>
+<li><strong>流量清洗</strong> ：识别并过滤恶意流量</li>
+<li><strong>优化代码</strong> ：减少服务器处理时间，提高并发能力</li>
+</ol>
+<h2 id="十一、同源策略"><a href="#十一、同源策略" class="headerlink" title="十一、同源策略"></a>十一、同源策略</h2><h3 id="11-1-同源策略定义"><a href="#11-1-同源策略定义" class="headerlink" title="11.1 同源策略定义"></a>11.1 同源策略定义</h3><p><strong>同源策略</strong> 是浏览器的安全机制，限制一个域下的 JavaScript 脚本未经允许不能访问另一个域下的资源。</p>
+<p>同源策略是对 <code>JS</code> 脚本的一种限制，并不是对浏览器的限制，像 img、script 脚本请求不会有跨域限制。</p>
+<p><strong>同源判断标准</strong> （三个都相同才是同源）：</p>
+<ul>
+<li><strong>协议</strong> ：http://、https://</li>
+<li><strong>域名</strong> ：<a href="http://www.example.com、api.example.com" target="_blank" rel="noopener">www.example.com、api.example.com</a></li>
+<li><strong>端口</strong> ：80、443、3000</li>
+</ul>
+<p><strong>示例</strong> ：</p>
+<table>
+<thead>
+<tr>
+<th>页面URL</th>
+<th>请求目标</th>
+<th>是否同源</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>http://www.example.com</code></td>
+<td><code>http://www.example.com/api</code></td>
+<td>是</td>
+<td>协议、域名、端口都相同</td>
+</tr>
+<tr>
+<td><code>http://www.example.com</code></td>
+<td><code>https://www.example.com/api</code></td>
+<td>否</td>
+<td>协议不同</td>
+</tr>
+<tr>
+<td><code>http://www.example.com</code></td>
+<td><code>http://api.example.com</code></td>
+<td>否</td>
+<td>子域名不同</td>
+</tr>
+<tr>
+<td><code>http://www.example.com:8080</code></td>
+<td><code>http://www.example.com:3000</code></td>
+<td>否</td>
+<td>端口不同</td>
+</tr>
+</tbody></table>
+<p><strong>不受同源策略限制的资源</strong> ：</p>
+<ul>
+<li><code>&lt;img&gt;</code>、<code>&lt;script&gt;</code>、<code>&lt;link&gt;</code>、<code>&lt;iframe&gt;</code> 等标签的资源加载</li>
+<li>表单提交（POST 请求）</li>
+</ul>
+<p><strong>受同源策略限制的操作</strong> ：</p>
+<ul>
+<li><code>XMLHttpRequest</code> 和 <code>fetch</code> 请求</li>
+<li>读取非同源页面的 DOM</li>
+<li>访问非同源的 Cookie、LocalStorage</li>
+</ul>
+<h2 id="十二、前后端通信方式"><a href="#十二、前后端通信方式" class="headerlink" title="十二、前后端通信方式"></a>十二、前后端通信方式</h2><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>类型</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ajax</strong></td>
+<td>短连接，单向</td>
+<td>通过 <code>XMLHttpRequest</code> 或 <code>fetch()</code> 发起请求，服务器响应后连接断开</td>
+<td>常规数据请求、表单提交</td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td>长连接，双向</td>
+<td>建立持久连接，服务器可主动推送数据</td>
+<td>实时聊天、实时通知、在线游戏</td>
+</tr>
+<tr>
+<td><strong>Server-Sent Events (SSE)</strong></td>
+<td>长连接，单向（服务端→客户端）</td>
+<td>服务器主动向客户端推送事件</td>
+<td>实时日志、股票行情、新闻推送</td>
+</tr>
+<tr>
+<td><strong>Form 表单</strong></td>
+<td>短连接，单向</td>
+<td>传统表单提交，会刷新页面</td>
+<td>简单表单提交、文件上传</td>
+</tr>
+<tr>
+<td><strong>GraphQL</strong></td>
+<td>短连接，单向</td>
+<td>按需获取数据，减少请求次数</td>
+<td>API 数据查询</td>
+</tr>
+</tbody></table>
+<p><strong>对比</strong> ：</p>
+<ul>
+<li><strong>Ajax</strong> ：请求-响应模式，适合常规数据交互</li>
+<li><strong>WebSocket</strong> ：全双工通信，适合实时场景</li>
+<li><strong>SSE</strong> ：服务器单向推送，实现简单，兼容性好</li>
+<li><strong>GraphQL</strong> ：灵活查询，减少冗余数据</li>
+</ul>
+<h2 id="十三、跨域通信的几种方式"><a href="#十三、跨域通信的几种方式" class="headerlink" title="十三、跨域通信的几种方式"></a>十三、跨域通信的几种方式</h2><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>原理</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>JSONP</strong></td>
+<td>利用 <code>&lt;script&gt;</code> 标签无跨域限制</td>
+<td>兼容性好（支持IE）</td>
+<td>仅支持 GET 请求，存在XSS风险</td>
+<td>旧项目兼容、简单数据获取</td>
+</tr>
+<tr>
+<td><strong>CORS</strong></td>
+<td>设置 HTTP 响应头 <code>Access-Control-Allow-Origin</code></td>
+<td>支持所有 HTTP 方法，安全可靠</td>
+<td>需要服务端配置</td>
+<td>现代项目首选</td>
+</tr>
+<tr>
+<td><strong>postMessage</strong></td>
+<td>HTML5 API，跨窗口/iframe通信</td>
+<td>支持双向通信</td>
+<td>需要双方页面配合</td>
+<td>多窗口/iframe通信</td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td>建立持久连接，不受同源限制</td>
+<td>双向实时通信</td>
+<td>协议复杂度较高</td>
+<td>实时通信场景</td>
+</tr>
+<tr>
+<td><strong>Node 中间件代理</strong></td>
+<td>前端请求代理服务器，代理转发到目标服务器</td>
+<td>灵活可控</td>
+<td>需要额外服务器资源</td>
+<td>开发环境调试</td>
+</tr>
+<tr>
+<td><strong>Nginx 反向代理</strong></td>
+<td>配置 Nginx 转发请求</td>
+<td>性能好，稳定可靠</td>
+<td>需要运维配置</td>
+<td>生产环境常用</td>
+</tr>
+</tbody></table>
+<p><strong>日常工作中最常用的跨域方案</strong> ：</p>
+<ol>
+<li><strong>开发环境</strong> ：Node 中间件代理（如 webpack-dev-server）</li>
+<li><strong>生产环境</strong> ：CORS + Nginx 反向代理</li>
+</ol>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">弈心</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://blog.mingxuan.tech/2026/05/37781.html">https://blog.mingxuan.tech/2026/05/37781.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">弈心</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+                                    <span class="chip bg-color">网络安全</span>
+                                </a>
+                            
+                                <a href="/tags/HTTP/">
+                                    <span class="chip bg-color">HTTP</span>
+                                </a>
+                            
+                                <a href="/tags/%E8%B7%A8%E5%9F%9F/">
+                                    <span class="chip bg-color">跨域</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="/libs/valine/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'Pz2erXCl206N7RaqUeABaxY5-gzGzoHsz',
+        appKey: 'jK6ogq40WtwTaW0p3l097QhN',
+        notify: 'false' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'mm',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '说点什么再走吧'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/05/61435.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/15.jpg" class="responsive-img" alt="前端面试准备指南二之JavaScript核心篇">
+                        
+                        <span class="card-title">前端面试准备指南二之JavaScript核心篇</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            JavaScript核心知识点,包括数据类型、闭包、原型链、ES6新特性、异步编程等
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-05-03
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/" class="post-category">
+                                    前端
+                                </a>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    面试
+                                </a>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" class="post-category">
+                                    技术总结
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/ES6/">
+                        <span class="chip bg-color">ES6</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%BC%82%E6%AD%A5%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">异步编程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/05/5865.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/15.jpg" class="responsive-img" alt="前端面试准备指南六之前端工程化篇">
+                        
+                        <span class="card-title">前端面试准备指南六之前端工程化篇</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            前端工程化核心知识点，涵盖模块化规范、Webpack构建工具、构建优化及工程化最佳实践，包括CommonJS/AMD/CMD/ES Module、Webpack配置/Loader/Plugin、代码分割、Tree Shaking、CI/CD等
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-05-03
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/" class="post-category">
+                                    前端
+                                </a>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    面试
+                                </a>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" class="post-category">
+                                    技术总结
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">前端工程化</span>
+                    </a>
+                    
+                    <a href="/tags/Webpack/">
+                        <span class="chip bg-color">Webpack</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%A8%A1%E5%9D%97%E5%8C%96/">
+                        <span class="chip bg-color">模块化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 天弈初心<br />'
+            + '文章作者: 弈心<br />'
+            + '文章链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () {bodyElement.removeChild(newdiv);}, 200);
+    });
+</script>
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+<!-- 广告容器 -->
+
+    <div class="advertisement-container">
+        <div class="_fogwnirvpfw" id="_fogwnirvpfw"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938726",
+                container: "_fogwnirvpfw",
+                async: true
+            });
+        </script>
+        <div class="_s210mav3xgf" id="_s210mav3xgf"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938735",
+                container: "_s210mav3xgf",
+                async: true
+            });
+        </script>
+
+        <!-- 多条广告如下脚本只需引入一次 -->
+        <script type="text/javascript" src="//cpro.baidustatic.com/cpro/ui/cm.js" async="async" defer="defer" >
+        </script>
+    </div>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+        <link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
+<style>
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #42b983;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#42b983'
+                   loop='all'
+                   order='random'
+                   preload='auto'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+    </div>
+</div>
+
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<!-- <script src="https://fastly.jsdelivr.net/npm/meting@2/dist/Meting.min.js"></script> -->
+<script src="https://static.mingxuan.tech/assets/npm/Meting.min.js"></script>
+
+    
+    <div class="container row center-align" style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2018</span>
+            <a href="/about" target="_blank">弈心</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">576.7k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <span id="sitetime">载入运行时间...</span>
+            <script>
+                function siteTime() {
+                    var seconds = 1000;
+                    var minutes = seconds * 60;
+                    var hours = minutes * 60;
+                    var days = hours * 24;
+                    var years = days * 365;
+                    var today = new Date();
+                    var startYear = "2018";
+                    var startMonth = "1";
+                    var startDate = "1";
+                    var startHour = "0";
+                    var startMinute = "0";
+                    var startSecond = "0";
+                    var todayYear = today.getFullYear();
+                    var todayMonth = today.getMonth() + 1;
+                    var todayDate = today.getDate();
+                    var todayHour = today.getHours();
+                    var todayMinute = today.getMinutes();
+                    var todaySecond = today.getSeconds();
+                    var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                    var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                    var diff = t2 - t1;
+                    var diffYears = Math.floor(diff / years);
+                    var diffDays = Math.floor((diff / days) - diffYears * 365);
+                    var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+                    var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) /
+                        minutes);
+                    var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours -
+                        diffMinutes * minutes) / seconds);
+                    if (startYear == todayYear) {
+                        document.getElementById("year").innerHTML = todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffDays + " 天 " + diffHours +
+                            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    } else {
+                        document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffYears + " 年 " + diffDays +
+                            " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    }
+                }
+                setInterval(siteTime, 1000);
+            </script>
+            
+            <br>
+            
+            <span id="icp">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/icp.png" style="vertical-align: text-bottom;" />
+                <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502008744" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;margin-right: 10px;">鄂公网安备 42018502008744号</a>
+                <a href="https://beian.miit.gov.cn" target="_blank">鄂ICP备19020385号</a>
+            </span>
+            <script>
+                // 获取当前访问的域名
+                var currentDomain = window.location.hostname;
+                // 配置的域名
+                var configDomain = 'https://blog.mingxuan.tech'.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                // 只有当前域名包含配置的域名或 localhost 才显示 ICP 信息
+                if (!currentDomain.includes(configDomain) && !currentDomain.includes('localhost')) {
+                    document.getElementById('icp').style.display = 'none';
+                }
+            </script>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/tianyichuxin" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:535399046@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=535399046" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 535399046" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+    <a href="" class="tooltipped" target="_blank" data-tooltip="关注我的微信公众号: tianyichuxin2025" data-position="top" data-delay="50">
+        <i class="fab fa-weixin"></i>
+    </a>
+
+
+
+
+
+
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/search.xml", 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/waifu.css" />
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/flat-ui.min.css" />
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        // 统一使用zz.bdstatic.com的地址，避免push.zhanzhang.baidu.com的证书问题
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            // bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+            bp.src = 'http://zz.bdstatic.com/linksubmit/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+        
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/sakura.js"><\/script>');
+            }
+        </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon-refresh.min.js" async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+	<div class="waifu">
+		<!-- 提示框 -->
+		<!-- <div class="waifu-tips"></div> -->
+
+		<!-- 看板娘画布 -->
+		<!-- <canvas id="live2d" class="live2d" width="280" height="250"></canvas> -->
+
+		<!-- 工具栏 -->
+		<!-- <div class="waifu-tool">
+			<span class="fui-home"></span>
+			<span class="fui-chat"></span>
+			<span class="fui-eye"></span>
+			<span class="fui-user"></span>
+			<span class="fui-photo"></span>
+			<span class="fui-info-circle"></span>
+			<span class="fui-cross"></span>
+		</div> -->
+	</div>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body>
+</html>
+<!-- 右下角人物和鼠标点击 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/waifu--tips.js"></script> -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/live2d.js"></script> -->
+<!-- 小姐姐 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/L2Dwidget.min.js"></script> -->
+<!-- <script src="https://eqcn.ajz.miesnfu.com/wp-content/plugins/wp-3d-pony/live2dw/lib/L2Dwidget.min.js"></script> -->
+<!-- 鼠标点击 -->
+<script src="http://static.mingxuan.tech/assets/live2D/js/mouse.js"></script>
+<script type="text/javascript">
+    // /* 可直接修改部分参数 */
+    // live2d_settings['modelId'] = 5; // 默认模型 ID
+    // live2d_settings['modelTexturesId'] = 1; // 默认材质 ID
+    // /* 在 initModel 前添加 */
+    // initModel("http://static.mingxuan.tech/assets/live2D/js/waifu-tips.json")
+</script>

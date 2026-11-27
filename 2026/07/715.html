@@ -1,0 +1,2031 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<!-- 自动将http的不安全请求升级为https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="git,踩坑,排错,pre-commit,husky,refs,HEAD,clone">
+    <meta name="description" content="Git 常见踩坑记录：远程引用损坏修复、fetch 报 bad object / did not send all necessary objects（远端历史改写导致跟踪引用过期）、HEAD 引用失效、clone 体积过大原因与轻量化方案、pre-commit hook 故障排错与配置。">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+<script defer src="https://umami.mingxuan.tech/script.js" data-website-id="f826c677-f920-44e7-a682-5a1cd545cc35" data-domains="blog.mingxuan.tech"></script>
+
+
+    <title>Git 踩坑汇总（持续更新中） | 天弈初心</title>
+    <link rel="icon" type="image/x-icon, image/vnd.microsoft.icon" href="/favicon.ico">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/css/advertisement-space.css">
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+    
+    
+    <link rel="canonical" href="https://blog.mingxuan.tech/2026/07/715.html">
+    
+    
+
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="天弈初心">
+    <meta property="og:title" content="Git 踩坑汇总（持续更新中） | 天弈初心">
+    <meta property="og:description" content="Git 常见踩坑记录：远程引用损坏修复、fetch 报 bad object / did not send all necessary objects（远端历史改写导致跟踪引用过期）、HEAD 引用失效、clone 体积过大原因与轻量化方案、pre-commit hook 故障排错与配置。">
+    <meta property="og:url" content="https://blog.mingxuan.tech/2026/07/715.html">
+    <meta property="og:image" content="https://blog.mingxuan.tech/medias/featureimages/0.jpg">
+    <meta property="og:locale" content="zh_CN">
+    
+    <meta property="article:published_time" content="2026-07-19T15:30:00.000Z">
+    <meta property="article:modified_time" content="2026-08-07T03:24:59.564Z">
+    
+    <meta property="article:section" content="git">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Git 踩坑汇总（持续更新中） | 天弈初心">
+    <meta name="twitter:description" content="Git 常见踩坑记录：远程引用损坏修复、fetch 报 bad object / did not send all necessary objects（远端历史改写导致跟踪引用过期）、HEAD 引用失效、clone 体积过大原因与轻量化方案、pre-commit hook 故障排错与配置。">
+    <meta name="twitter:image" content="https://blog.mingxuan.tech/medias/featureimages/0.jpg">
+
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Git 踩坑汇总（持续更新中）",
+  "image": "https://blog.mingxuan.tech/medias/featureimages/0.jpg",
+  "datePublished": "2026-07-19T15:30:00.000Z",
+  "dateModified": "2026-08-07T03:24:59.564Z",
+  "author": {
+    "@type": "Person",
+    "name": "弈心"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "天弈初心",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.mingxuan.tech/favicon.ico"
+    }
+  },
+  "description": "Git 常见踩坑记录：远程引用损坏修复、fetch 报 bad object / did not send all necessary objects（远端历史改写导致跟踪引用过期）、HEAD 引用失效、clone 体积过大原因与轻量化方案、pre-commit hook 故障排错与配置。",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.mingxuan.tech/2026/07/715.html"
+  },
+  "keywords": "git,踩坑,排错,pre-commit,husky,refs,HEAD,clone",
+  "inLanguage": "zh-CN"
+}
+    </script>
+    
+
+<meta name="generator" content="Hexo 4.2.1"><link rel="alternate" href="/atom.xml" title="天弈初心" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">天弈初心</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友链</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+    <div id="mobile-nav" class="side-nav sidenav">
+
+        <div class="mobile-head bg-color">
+            
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img circle responsive-img">
+                
+                    <div class="logo-name">
+                        天弈初心
+                    </div>
+                    <div class="logo-desc">
+                        
+                            专注于前端领域开发技术分享，深信任何可以用 JavaScript 来写的应用，最终都将用 JavaScript 来写
+                                
+                    </div>
+        </div>
+
+        
+
+            <ul class="menu-list mobile-menu-list">
+                
+                    <li class="m-nav-item">
+                        
+                            <a href="/" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-home"></i>
+                                    
+                                            首页
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/tags" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-tags"></i>
+                                    
+                                            标签
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/categories" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-bookmark"></i>
+                                    
+                                            分类
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/archives" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-archive"></i>
+                                    
+                                            归档
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/about" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-user-circle"></i>
+                                    
+                                            关于
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/contact" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-comments"></i>
+                                    
+                                            留言板
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/friends" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-address-book"></i>
+                                    
+                                            友链
+                            </a>
+                            
+                    </li>
+                    
+                        
+                            <li>
+                                <div class="divider"></div>
+                            </li>
+                            <li>
+                                <a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="waves-effect waves-light" target="_blank">
+                                    <i class="fab fa-github-square fa-fw"></i>
+                                    Fork Me
+                                </a>
+                            </li>
+                            
+            </ul>
+    </div>
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/0.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">Git 踩坑汇总（持续更新中）</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <!-- 内页 -->
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    /* 广告在PC端显示，移动端不显示 */
+    .advertisement-container {
+        display: block;
+    }
+
+    @media only screen and (max-width: 992px) {
+        .advertisement-container {
+            display: none;
+        }
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/git/">
+                                <span class="chip bg-color">git</span>
+                            </a>
+                        
+                            <a href="/tags/%E8%B8%A9%E5%9D%91/">
+                                <span class="chip bg-color">踩坑</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%8E%92%E9%94%99/">
+                                <span class="chip bg-color">排错</span>
+                            </a>
+                        
+                            <a href="/tags/pre-commit/">
+                                <span class="chip bg-color">pre-commit</span>
+                            </a>
+                        
+                            <a href="/tags/husky/">
+                                <span class="chip bg-color">husky</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/git/" class="post-category">
+                                git
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-07-19
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-08-07
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    13 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>日常开发中 Git 遇到的几个让人头大的坑，记录一下排错过程和解决方案。</p>
+<hr>
+<h2 id="一、Git-本地远程引用损坏"><a href="#一、Git-本地远程引用损坏" class="headerlink" title="一、Git 本地远程引用损坏"></a>一、Git 本地远程引用损坏</h2><h3 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h3><p>执行 <code>git checkout -b xxx origin/xxx</code> 报错：</p>
+<pre class=" language-bash"><code class="language-bash">warning: 忽略损坏的引用 refs/remotes/origin/xxx
+fatal: <span class="token string">'origin/xxx'</span> 不是一个提交，不能基于它创建分支</code></pre>
+<p>执行 <code>git fetch origin</code> 批量抛出：</p>
+<pre class=" language-bash"><code class="language-bash">error: cannot lock ref <span class="token string">'refs/remotes/origin/xxx'</span><span class="token keyword">:</span> unable to resolve reference <span class="token punctuation">..</span>. reference broken
+<span class="token operator">!</span> <span class="token punctuation">[</span>新分支<span class="token punctuation">]</span> xxx -<span class="token operator">></span> origin/xxx <span class="token punctuation">(</span>不能更新本地引用<span class="token punctuation">)</span></code></pre>
+<h3 id="根因"><a href="#根因" class="headerlink" title="根因"></a>根因</h3><p>终端强制关闭、磁盘异常、拉取代码中途中断，导致本地 <code>.git/refs/remotes/origin/</code>、<code>.git/refs/tags/</code> 下远程分支/标签缓存文件损坏、指针失效，Git 无法识别远程分支提交记录。</p>
+<h3 id="踩坑点汇总"><a href="#踩坑点汇总" class="headerlink" title="踩坑点汇总"></a>踩坑点汇总</h3><ol>
+<li>命令空格笔误：<code>origin/ release-tracker</code>（斜杠后带空格）直接触发路径冲突报错；</li>
+<li>远程引用缓存损坏：单分支损坏只报单条警告，多分支损坏会批量 <code>reference broken</code>；</li>
+<li>单纯 <code>git fetch</code> 无法自动修复损坏的本地引用文件，必须手动清理失效缓存；</li>
+<li>损坏仅影响本地远程分支缓存， <strong>不会改动本地代码、本地提交、本地分支</strong> ，可放心清理。</li>
+</ol>
+<h3 id="一键修复流程"><a href="#一键修复流程" class="headerlink" title="一键修复流程"></a>一键修复流程</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 1. 清空全部损坏远程/标签缓存</span>
+<span class="token function">rm</span> -rf .git/refs/remotes/origin/*
+<span class="token function">rm</span> -rf .git/refs/tags/*
+
+<span class="token comment" spellcheck="true"># 2. 清理无效追踪与垃圾回收</span>
+<span class="token function">git</span> gc --prune<span class="token operator">=</span>now
+<span class="token function">git</span> remote prune origin
+
+<span class="token comment" spellcheck="true"># 3. 重新拉取完整远程分支+标签</span>
+<span class="token function">git</span> fetch origin --tags
+
+<span class="token comment" spellcheck="true"># 4. 验证并创建分支</span>
+<span class="token function">git</span> branch -r
+<span class="token comment" spellcheck="true"># 新建本地分支并切换</span>
+<span class="token function">git</span> checkout -b release-tracker origin/release-tracker
+<span class="token comment" spellcheck="true"># Git2.23+ 新版写法</span>
+<span class="token comment" spellcheck="true"># git switch -c release-tracker origin/release-tracker</span></code></pre>
+<h3 id="兜底方案（清理后仍锁报错）"><a href="#兜底方案（清理后仍锁报错）" class="headerlink" title="兜底方案（清理后仍锁报错）"></a>兜底方案（清理后仍锁报错）</h3><p>关闭 VSCode、Git 可视化工具、其他终端等占用仓库的进程，再重新执行清理。若无效直接重置远程目录：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token function">cp</span> -r .git/refs/remotes .git/refs/remotes.bak
+<span class="token function">rm</span> -rf .git/refs/remotes/origin
+<span class="token function">mkdir</span> -p .git/refs/remotes/origin
+<span class="token function">git</span> fetch origin --tags</code></pre>
+<h3 id="预防方案"><a href="#预防方案" class="headerlink" title="预防方案"></a>预防方案</h3><ul>
+<li>拉取/推送代码时不要强制关闭终端、断开磁盘</li>
+<li>长期未操作仓库先执行 <code>git fetch origin</code> 同步远程缓存</li>
+<li>分支命名避免手误加多余空格</li>
+</ul>
+<h2 id="二、fatal-无法将-HEAD-解析为有效引用"><a href="#二、fatal-无法将-HEAD-解析为有效引用" class="headerlink" title="二、fatal: 无法将 HEAD 解析为有效引用"></a>二、fatal: 无法将 HEAD 解析为有效引用</h2><h3 id="现象-1"><a href="#现象-1" class="headerlink" title="现象"></a>现象</h3><p>任意 git 命令（<code>git branch</code> / <code>git status</code> / <code>git checkout</code>）报错：</p>
+<pre class=" language-bash"><code class="language-bash">fatal: 无法将 HEAD 解析为有效引用。</code></pre>
+<h3 id="根因-1"><a href="#根因-1" class="headerlink" title="根因"></a>根因</h3><ol>
+<li>仓库初始化中断、磁盘异常、强制关机导致 <code>.git/HEAD</code> 文件损坏/丢失</li>
+<li>之前批量删除 refs 缓存操作误破坏 HEAD 指针</li>
+<li>仓库无任何提交记录，空仓库也会触发该报错</li>
+</ol>
+<h3 id="修复方案"><a href="#修复方案" class="headerlink" title="修复方案"></a>修复方案</h3><p><strong>情况1：仓库有提交记录（你项目已有代码）</strong></p>
+<ol>
+<li>重建HEAD指向当前默认分支（一般main/master）</li>
+</ol>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查看远程默认分支名</span>
+<span class="token function">git</span> remote show origin
+
+<span class="token comment" spellcheck="true"># 修复 HEAD（示例默认分支为 master）</span>
+<span class="token keyword">echo</span> <span class="token string">"ref: refs/heads/master"</span> <span class="token operator">></span> .git/HEAD
+<span class="token comment" spellcheck="true"># 如果是main分支</span>
+<span class="token comment" spellcheck="true"># echo "ref: refs/heads/main" > .git/HEAD</span>
+
+<span class="token comment" spellcheck="true"># 校验</span>
+<span class="token function">git</span> status
+<span class="token function">git</span> branch</code></pre>
+<p><strong>情况2：空仓库，从未提交过</strong></p>
+<p>无任何提交时HEAD天然失效，直接创建初始提交即可：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token function">git</span> add <span class="token keyword">.</span>
+<span class="token function">git</span> commit -m <span class="token string">"init repo"</span></code></pre>
+<p><strong>兜底：refs 全部损坏 + HEAD 同时崩</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 1. 重建HEAD</span>
+<span class="token keyword">echo</span> <span class="token string">"ref: refs/heads/master"</span> <span class="token operator">></span> .git/HEAD
+<span class="token comment" spellcheck="true"># 2. 重置所有远程引用缓存（你之前的损坏问题一并修复）</span>
+<span class="token function">rm</span> -rf .git/refs/remotes/origin/*
+<span class="token function">rm</span> -rf .git/refs/tags/*
+<span class="token function">git</span> gc --prune<span class="token operator">=</span>now
+<span class="token function">git</span> remote prune origin
+<span class="token comment" spellcheck="true"># 3. 重新拉取远程全量数据</span>
+<span class="token function">git</span> fetch origin --tags</code></pre>
+<blockquote>
+<p>注意：批量删 refs 缓存时不要操作 <code>.git/HEAD</code> 文件，一旦 HEAD 丢失所有 git 基础命令直接失效。</p>
+</blockquote>
+<h2 id="三、Clone-体积过大"><a href="#三、Clone-体积过大" class="headerlink" title="三、Clone 体积过大"></a>三、Clone 体积过大</h2><h3 id="现象-2"><a href="#现象-2" class="headerlink" title="现象"></a>现象</h3><p><code>main</code> 分支工作区几乎是空的，但 <code>git clone</code> 拉下来 3 个 G。</p>
+<h3 id="根因-2"><a href="#根因-2" class="headerlink" title="根因"></a>根因</h3><p><code>git clone</code> 默认拉取仓库 <strong>全历史 + 所有分支 + 全部大文件</strong> ，不是只拉 <code>main</code> 分支。工作区只检出当前分支，但 <code>.git</code> 隐藏目录里存了全仓库所有版本数据。</p>
+<h3 id="clone-默认行为（关键）"><a href="#clone-默认行为（关键）" class="headerlink" title="clone 默认行为（关键）"></a>clone 默认行为（关键）</h3><p><code>git clone 仓库地址</code> 等价：</p>
+<ol>
+<li>下载整个仓库完整对象库（所有分支、所有提交历史、所有文件快照）</li>
+<li>只检出（checkout）main/master 分支到本地工作区</li>
+</ol>
+<p>你看到main目录是空的，只是 <strong>工作区当前分支文件少</strong> ，但<code>.git</code>隐藏目录里存了全仓库所有版本数据，其他分支大文件全部下载下来了，所以占用3G。</p>
+<h3 id="为什么其他分支会把仓库撑到3G的常见原因"><a href="#为什么其他分支会把仓库撑到3G的常见原因" class="headerlink" title="为什么其他分支会把仓库撑到3G的常见原因"></a>为什么其他分支会把仓库撑到3G的常见原因</h3><ol>
+<li><strong>历史提交塞了二进制大文件</strong> ：安装包、模型、视频、数据集、exe、固件、图片压缩包，一旦提交进git，哪怕后来删了，历史快照永久存在，clone必下载</li>
+<li><strong>多分支并行存大资源</strong> ：release等业务分支各自存放大体积资源，每个分支快照独立占用空间</li>
+<li><strong>未使用 Git LFS</strong> ：大文件没走LFS托管，全部塞进git对象库，没有轻量化</li>
+<li><strong>多次打包产物提交</strong> ：每次版本打包文件都提交，历史累积体积爆炸</li>
+</ol>
+<h3 id="轻量化方案"><a href="#轻量化方案" class="headerlink" title="轻量化方案"></a>轻量化方案</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 方案1：只克隆指定分支，忽略其余所有分支（不下载其他分支历史）</span>
+<span class="token function">git</span> clone -b release --single-branch <span class="token operator">&lt;</span>仓库地址<span class="token operator">></span>
+
+<span class="token comment" spellcheck="true"># 方案2：浅克隆，只拉最新提交，丢弃久远历史（体积大幅缩减）</span>
+<span class="token comment" spellcheck="true"># 单分支 + 只拉最近 1 层提交</span>
+<span class="token function">git</span> clone -b release --single-branch --depth 1 <span class="token operator">&lt;</span>仓库地址<span class="token operator">></span>
+
+<span class="token comment" spellcheck="true"># 方案3：已有仓库，清理本地冗余对象</span>
+<span class="token comment" spellcheck="true"># 垃圾回收，清理悬空失效对象</span>
+<span class="token function">git</span> gc --prune<span class="token operator">=</span>now
+<span class="token comment" spellcheck="true"># 查看仓库总大小</span>
+<span class="token function">du</span> -sh .git</code></pre>
+<h3 id="根治仓库体积过大的长期方案"><a href="#根治仓库体积过大的长期方案" class="headerlink" title="根治仓库体积过大的长期方案"></a>根治仓库体积过大的长期方案</h3><ol>
+<li>二进制大文件全部接入Git LFS，禁止直接提交到git；</li>
+<li>历史里无用大文件用 <code>git filter-repo</code> 彻底删除历史快照；</li>
+<li>规范：打包产物、数据集、安装包一律加入<code>.gitignore</code>，不提交仓库；</li>
+<li>日常开发使用 <code>--single-branch</code> 克隆，不需要全仓库历史。</li>
+</ol>
+<h2 id="四、Pre-commit-Hook-故障"><a href="#四、Pre-commit-Hook-故障" class="headerlink" title="四、Pre-commit Hook 故障"></a>四、Pre-commit Hook 故障</h2><p>在项目开发过程中，遇到了两个与 Git pre-commit hook 相关的错误，导致无法正常提交代码。</p>
+<h3 id="4-1-问题一：lint-staged-“git-add”-命令错误"><a href="#4-1-问题一：lint-staged-“git-add”-命令错误" class="headerlink" title="4.1 问题一：lint-staged “git add” 命令错误"></a>4.1 问题一：lint-staged “git add” 命令错误</h3><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="//static.mingxuan.tech/images/715/1.png" alt="lint-staged git add 报错"></p>
+<p><strong>错误信息</strong> ：</p>
+<pre class=" language-bash"><code class="language-bash">fatal: this update must be run <span class="token keyword">in</span> a work tree</code></pre>
+<p>这个错误提示说明 Git 配置中使用了 <code>git add</code> 命令，但新版 Git 已经自动将所有修改添加到暂存区，不需要手动执行 <code>git add</code> 了。</p>
+<p><strong>原因</strong> ：新版 Git 在运行 <code>pre-commit</code> hook 时会自动将修改的文件添加到暂存区（staged），所以不需要再手动执行 <code>git add</code> 命令。如果配置中仍然包含 <code>"git add"</code>，就会出现 <code>fatal: this update must be run in a work tree</code> 错误。</p>
+<p>在 <code>package.json</code> 的 <code>lint-staged</code> 配置中，包含了 <code>"git add"</code> 命令：</p>
+<pre class=" language-json"><code class="language-json"><span class="token property">"lint-staged"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"src/**/*.{js,vue,ts}"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"prettier --write"</span><span class="token punctuation">,</span>
+    <span class="token string">"git add"</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>解决</strong> ：从 <code>lint-staged</code> 配置中移除 <code>"git add"</code>：</p>
+<pre class=" language-json"><code class="language-json"><span class="token property">"lint-staged"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"src/**/*.{js,vue,ts}"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"prettier --write"</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>说明</strong> ：移除 <code>git add</code> 后，lint-staged 仍然会自动格式化修改的文件，只是不会自动将格式化后的文件添加到暂存区。开发者需要手动添加文件（或使用 <code>git commit -a</code>）。</p>
+<h3 id="4-2-问题二：ESLint-解析错误"><a href="#4-2-问题二：ESLint-解析错误" class="headerlink" title="4.2 问题二：ESLint 解析错误"></a>4.2 问题二：ESLint 解析错误</h3><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="//static.mingxuan.tech/images/715/2.png" alt="ESLint 解析错误"></p>
+<p><strong>错误信息</strong> ：</p>
+<pre class=" language-bash"><code class="language-bash">Parsing error: Unexpected token <span class="token punctuation">..</span>.</code></pre>
+<p><strong>错误原因</strong> ：</p>
+<ol>
+<li>项目中的 <code>.vue</code> 文件包含 TypeScript 语法</li>
+<li>ESLint 配置未正确设置 TypeScript 解析器</li>
+<li><code>lint-staged</code> 配置中对 <code>.vue</code> 文件执行了 <code>eslint --fix</code>，导致解析失败</li>
+</ol>
+<p><strong>解决</strong> ：简化 <code>lint-staged</code>，仅保留 <code>prettier</code> 进行代码格式化，移除 ESLint 自动修复：</p>
+<pre class=" language-json"><code class="language-json"><span class="token property">"lint-staged"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"src/**/*.{js,vue,ts}"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"prettier --write"</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>说明</strong> ：</p>
+<ul>
+<li>Prettier 可以同时处理 JS、Vue 和 TS 文件的格式化</li>
+<li>如果需要 ESLint 检查，建议在开发环境中使用编辑器插件或 CI/CD 流程中执行</li>
+<li>对于 <code>.vue</code> 文件中的 TS 支持，可以单独配置 ESLint 的 parser 和 parserOptions</li>
+</ul>
+<h3 id="最终配置"><a href="#最终配置" class="headerlink" title="最终配置"></a>最终配置</h3><p><strong>package.json</strong> ：</p>
+<pre class=" language-json"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"prepare"</span><span class="token operator">:</span> <span class="token string">"husky install"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token property">"gitHooks"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"pre-commit"</span><span class="token operator">:</span> <span class="token string">"lint-staged"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token property">"lint-staged"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"src/**/*.{js,vue,ts}"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"prettier --write"</span><span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>Husky Pre-commit Hook</strong></p>
+<p><code>.husky/pre-commit</code>：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/sh</span>
+<span class="token keyword">.</span> <span class="token string">"$(dirname "</span><span class="token variable">$0</span><span class="token string">")/_/husky.sh"</span>
+npx lint-staged</code></pre>
+<p><strong>Commitlint Hook</strong></p>
+<p><code>.husky/commit-msg</code>：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/sh</span>
+<span class="token keyword">.</span> <span class="token string">"$(dirname "</span><span class="token variable">$0</span><span class="token string">")/_/husky.sh"</span>
+npx --no-install commitlint --edit <span class="token variable">$1</span></code></pre>
+<h3 id="4-3-故障排查速查"><a href="#4-3-故障排查速查" class="headerlink" title="4.3 故障排查速查"></a>4.3 故障排查速查</h3><h4 id="问题：pre-commit-hook-未执行"><a href="#问题：pre-commit-hook-未执行" class="headerlink" title="问题：pre-commit hook 未执行"></a>问题：pre-commit hook 未执行</h4><p><strong>检查项</strong> ：</p>
+<ol>
+<li>Husky 是否正确安装：<pre class=" language-bash"><code class="language-bash"> <span class="token function">npm</span> run prepare</code></pre>
+</li>
+<li><code>.husky/pre-commit</code> 文件是否存在且有执行权限</li>
+<li>Git hooks 路径是否正确：<pre class=" language-bash"><code class="language-bash"> <span class="token function">git</span> config core.hooksPath</code></pre>
+</li>
+</ol>
+<h4 id="问题：lint-staged-格式化未生效"><a href="#问题：lint-staged-格式化未生效" class="headerlink" title="问题：lint-staged 格式化未生效"></a>问题：lint-staged 格式化未生效</h4><p><strong>检查项</strong> ：</p>
+<ol>
+<li><code>prettier</code> 是否正确安装</li>
+<li><code>.prettierrc</code> 配置文件是否存在</li>
+<li>文件路径匹配是否正确（<code>src/**/*.{js,vue,ts}</code>）</li>
+</ol>
+<h4 id="问题：commitlint-报错"><a href="#问题：commitlint-报错" class="headerlink" title="问题：commitlint 报错"></a>问题：commitlint 报错</h4><p><strong>检查项</strong> ：</p>
+<ol>
+<li>提交信息格式是否符合 Conventional Commits 规范</li>
+<li><code>.commitlintrc.js</code> 或 <code>.commitlintrc.json</code> 配置是否正确</li>
+</ol>
+<h2 id="五、fetch-报-bad-object-did-not-send-all-necessary-objects（远端历史被改写，本地跟踪引用过期）"><a href="#五、fetch-报-bad-object-did-not-send-all-necessary-objects（远端历史被改写，本地跟踪引用过期）" class="headerlink" title="五、fetch 报 bad object / did not send all necessary objects（远端历史被改写，本地跟踪引用过期）"></a>五、fetch 报 bad object / did not send all necessary objects（远端历史被改写，本地跟踪引用过期）</h2><h3 id="现象-3"><a href="#现象-3" class="headerlink" title="现象"></a>现象</h3><p><code>git pull</code>、<code>git fetch</code>、<code>git remote update origin -p</code> 全部失败，且报错完全一致：</p>
+<pre class=" language-bash"><code class="language-bash">fatal: bad object refs/remotes/origin/develop
+error: https://gitee.com/xxx/yyy.git did not send all necessary objects
+error: could not fetch origin</code></pre>
+<h3 id="根因-3"><a href="#根因-3" class="headerlink" title="根因"></a>根因</h3><p>远端分支（如 <code>develop</code>）在服务器上被 <strong>force-push / 历史改写</strong> ，本地远程跟踪引用 <code>origin/develop</code> 还停留在改写前的旧 tip（孤儿 commit）。由于默认 fetch refspec 是 <code>+refs/heads/*:refs/remotes/origin/*</code>（全分支），每次 fetch 都会带着这条过期引用：</p>
+<ol>
+<li>协商阶段，客户端把旧 tip 当 <code>have</code> 发给服务端；</li>
+<li>但服务端当前 <code>develop</code> 历史里该 commit 已不在（被改写掉）；</li>
+<li>服务端据此生成的精简包（thin pack）缺了必要的基对象 → <code>did not send all necessary objects</code>；</li>
+<li>连通性校验失败 → <code>fatal: bad object refs/remotes/origin/develop</code>。</li>
+</ol>
+<h3 id="与第一节「本地远程引用损坏」的区别"><a href="#与第一节「本地远程引用损坏」的区别" class="headerlink" title="与第一节「本地远程引用损坏」的区别"></a>与第一节「本地远程引用损坏」的区别</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>第一节</th>
+<th>本节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>引用文件</td>
+<td>损坏/无法解析（本地磁盘、中断导致）</td>
+<td>完好，能正常读出</td>
+</tr>
+<tr>
+<td>本地对象</td>
+<td>可能缺失/损坏</td>
+<td><strong>有效、存在</strong> （只是远端已无此历史）</td>
+</tr>
+<tr>
+<td>根因</td>
+<td>本地缓存失效</td>
+<td><strong>远端历史被改写</strong> ，本地跟踪引用没跟上</td>
+</tr>
+<tr>
+<td>报错</td>
+<td><code>reference broken</code> / <code>忽略损坏的引用</code></td>
+<td><code>bad object</code> + <code>did not send all necessary objects</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>一句话：第一节是「引用文件坏了」，本节是「引用没坏、但指向的 commit 在远端已经不存在了」。</p>
+</blockquote>
+<h3 id="诊断（确认是不是这个坑）"><a href="#诊断（确认是不是这个坑）" class="headerlink" title="诊断（确认是不是这个坑）"></a>诊断（确认是不是这个坑）</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 1. 看跟踪引用指向哪个 SHA，对象在本地是否完好</span>
+<span class="token function">git</span> show-ref refs/remotes/origin/develop
+<span class="token function">git</span> cat-file -t <span class="token operator">&lt;</span>上面输出的SHA<span class="token operator">></span>      <span class="token comment" spellcheck="true"># 返回 commit = 本地对象没问题（排除第一节的损坏）</span>
+
+<span class="token comment" spellcheck="true"># 2. 比对服务端当前 tip，若不一致 = 远端被改写</span>
+<span class="token function">git</span> ls-remote origin refs/heads/develop</code></pre>
+<h3 id="一键修复"><a href="#一键修复" class="headerlink" title="一键修复"></a>一键修复</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 精准删除这条过期跟踪引用（同时覆盖 loose 和 packed-refs 两种存储）</span>
+<span class="token function">git</span> update-ref -d refs/remotes/origin/develop
+
+<span class="token comment" spellcheck="true"># 先不带 prune 拉一次，确认能通</span>
+<span class="token function">git</span> fetch origin
+<span class="token comment" spellcheck="true"># 通了再正常拉取</span>
+<span class="token function">git</span> pull</code></pre>
+<blockquote>
+<p>比第一节 <code>rm -rf .git/refs/remotes/origin/*</code> 更稳：<code>rm</code> 只删 loose 引用，若引用已 pack 进 <code>packed-refs</code> 就删不干净；<code>git update-ref -d</code> 两种都清。</p>
+<p>删的是 <strong>远程跟踪引用</strong> ，不是你的本地分支 / 提交 / 代码，零风险，放心清。</p>
+</blockquote>
+<h3 id="踩坑补充：update-ref-d-对-broken-引用无效时怎么办"><a href="#踩坑补充：update-ref-d-对-broken-引用无效时怎么办" class="headerlink" title="踩坑补充：update-ref -d 对 broken 引用无效时怎么办"></a>踩坑补充：update-ref -d 对 broken 引用无效时怎么办</h3><p>如果 <code>git update-ref -d</code> 反而报错：</p>
+<pre class=" language-bash"><code class="language-bash">error: cannot lock ref <span class="token string">'refs/remotes/origin/develop'</span><span class="token keyword">:</span> unable to resolve reference <span class="token string">'refs/remotes/origin/develop'</span><span class="token keyword">:</span> reference broken</code></pre>
+<p>说明这条引用已经处于 <strong>无法解析</strong> 的状态（典型表现：<code>git show-ref</code> 报 <code>bad ref ... (0000000000000000000000000000000000000000)</code>，即指向全零空 SHA）。此时 <code>update-ref -d</code> 要先解析旧值才能加锁，旧值坏了就锁不了，命令必然失败。</p>
+<p>原因通常是前面几次失败的 <code>git fetch</code> / <code>git pull</code> / <code>git remote update origin -p</code> 把引用写成了空值（或留下锁竞争），引用从「有效但孤儿」退化成了「broken」。</p>
+<p>修复（绕过 update-ref，直接删 loose 文件）：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 引用是 loose 存储时，直接用文件系统删除（绕过 git 的加锁/解析）</span>
+<span class="token function">rm</span> -f .git/refs/remotes/origin/develop
+<span class="token comment" spellcheck="true"># 若引用已被 pack 进 packed-refs（不在 refs/remotes/origin/ 下），则改编辑 .git/packed-refs，删掉含该行的内容：</span>
+<span class="token comment" spellcheck="true">#   cp .git/packed-refs .git/packed-refs.bak</span>
+<span class="token comment" spellcheck="true">#   sed -i '/refs\/remotes\/origin\/develop/d' .git/packed-refs</span>
+
+<span class="token comment" spellcheck="true"># 然后重新拉取</span>
+<span class="token function">git</span> fetch origin
+<span class="token function">git</span> pull</code></pre>
+<blockquote>
+<p>这一步其实就是第一节「一键修复」里 <code>rm -rf .git/refs/remotes/origin/*</code> 的精准版。结论： <strong>引用只是「过期 / 孤儿」时用 <code>git update-ref -d</code> 最干净；引用已经「broken（指向 0000）」时，<code>update-ref -d</code> 失效，必须直接删 loose 文件或改 packed-refs。</strong></p>
+</blockquote>
+<h3 id="为什么-git-pull-和-git-remote-update-origin-p-报一样的错"><a href="#为什么-git-pull-和-git-remote-update-origin-p-报一样的错" class="headerlink" title="为什么 git pull 和 git remote update origin -p 报一样的错"></a>为什么 git pull 和 git remote update origin -p 报一样的错</h3><p><code>git pull = git fetch + merge</code>，<code>git remote update origin -p = git fetch --prune</code>，两者共用 <code>git fetch</code> 内核。死因都在 fetch 本身，与带不带 <code>-p</code>（prune）无关——prune 只负责 fetch 成功后清理已删分支，不参与对象协商。所以两个命令表现完全一致。</p>
+<h3 id="预防方案-1"><a href="#预防方案-1" class="headerlink" title="预防方案"></a>预防方案</h3><ul>
+<li>远端对 <code>develop</code> / <code>main</code> 等共享分支执行 force-push 后，本地第一时间 <code>git fetch</code> 同步，避免跟踪引用长期过期；</li>
+<li>团队规范：共享分支尽量别强推；必须强推时用 <code>git push --force-with-lease</code> 降低误伤；</li>
+<li>长期不动的仓库，定期 <code>git fetch</code> 让跟踪引用跟上远端。</li>
+</ul>
+<hr>
+<h2 id="相关资源"><a href="#相关资源" class="headerlink" title="相关资源"></a>相关资源</h2><ul>
+<li><a href="https://typicode.github.io/husky/" target="_blank" rel="noopener">Husky 官方文档</a></li>
+<li><a href="https://github.com/okonet/lint-staged" target="_blank" rel="noopener">lint-staged 官方文档</a></li>
+<li><a href="https://prettier.io/" target="_blank" rel="noopener">Prettier 官方文档</a></li>
+<li><a href="https://commitlint.js.org/" target="_blank" rel="noopener">Commitlint 官方文档</a></li>
+<li><a href="https://www.conventionalcommits.org/" target="_blank" rel="noopener">Conventional Commits 规范</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">弈心</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://blog.mingxuan.tech/2026/07/715.html">https://blog.mingxuan.tech/2026/07/715.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">弈心</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/git/">
+                                    <span class="chip bg-color">git</span>
+                                </a>
+                            
+                                <a href="/tags/%E8%B8%A9%E5%9D%91/">
+                                    <span class="chip bg-color">踩坑</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%8E%92%E9%94%99/">
+                                    <span class="chip bg-color">排错</span>
+                                </a>
+                            
+                                <a href="/tags/pre-commit/">
+                                    <span class="chip bg-color">pre-commit</span>
+                                </a>
+                            
+                                <a href="/tags/husky/">
+                                    <span class="chip bg-color">husky</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="/libs/valine/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'Pz2erXCl206N7RaqUeABaxY5-gzGzoHsz',
+        appKey: 'jK6ogq40WtwTaW0p3l097QhN',
+        notify: 'false' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'mm',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '说点什么再走吧'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/07/1670.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/21.jpg" class="responsive-img" alt="静态网站表单推送到微信：现成服务与自建方案完全指南">
+                        
+                        <span class="card-title">静态网站表单推送到微信：现成服务与自建方案完全指南</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            梳理静态网站（Hexo/VitePress/Docsify）表单提交后实时推送到微信的免费与自建方案，对比 Server酱、pushplus、Wecom酱、Go-WXPush 等渠道的额度、特点与适用场景。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-07-24
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/web/" class="post-category">
+                                    web
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E8%A1%A8%E5%8D%95/">
+                        <span class="chip bg-color">表单</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%BE%AE%E4%BF%A1%E6%8E%A8%E9%80%81/">
+                        <span class="chip bg-color">微信推送</span>
+                    </a>
+                    
+                    <a href="/tags/server%E9%85%B1/">
+                        <span class="chip bg-color">server酱</span>
+                    </a>
+                    
+                    <a href="/tags/pushplus/">
+                        <span class="chip bg-color">pushplus</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/07/14561.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/44.jpg" class="responsive-img" alt="OpenClaw 启用 Ollama 指南">
+                        
+                        <span class="card-title">OpenClaw 启用 Ollama 指南</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            在已安装 Ollama 的前提下，配置 OpenClaw 使用本地 Ollama 模型的完整步骤：服务验证、环境变量、模型配置、测试验证、常见问题及高级配置。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-07-19
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/openclaw/" class="post-category">
+                                    openclaw
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/openclaw/">
+                        <span class="chip bg-color">openclaw</span>
+                    </a>
+                    
+                    <a href="/tags/ollama/">
+                        <span class="chip bg-color">ollama</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B/">
+                        <span class="chip bg-color">本地模型</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 天弈初心<br />'
+            + '文章作者: 弈心<br />'
+            + '文章链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () {bodyElement.removeChild(newdiv);}, 200);
+    });
+</script>
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+<!-- 广告容器 -->
+
+    <div class="advertisement-container">
+        <div class="_fogwnirvpfw" id="_fogwnirvpfw"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938726",
+                container: "_fogwnirvpfw",
+                async: true
+            });
+        </script>
+        <div class="_s210mav3xgf" id="_s210mav3xgf"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938735",
+                container: "_s210mav3xgf",
+                async: true
+            });
+        </script>
+
+        <!-- 多条广告如下脚本只需引入一次 -->
+        <script type="text/javascript" src="//cpro.baidustatic.com/cpro/ui/cm.js" async="async" defer="defer" >
+        </script>
+    </div>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+        <link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
+<style>
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #42b983;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#42b983'
+                   loop='all'
+                   order='random'
+                   preload='auto'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+    </div>
+</div>
+
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<!-- <script src="https://fastly.jsdelivr.net/npm/meting@2/dist/Meting.min.js"></script> -->
+<script src="https://static.mingxuan.tech/assets/npm/Meting.min.js"></script>
+
+    
+    <div class="container row center-align" style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2018</span>
+            <a href="/about" target="_blank">弈心</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">576.7k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <span id="sitetime">载入运行时间...</span>
+            <script>
+                function siteTime() {
+                    var seconds = 1000;
+                    var minutes = seconds * 60;
+                    var hours = minutes * 60;
+                    var days = hours * 24;
+                    var years = days * 365;
+                    var today = new Date();
+                    var startYear = "2018";
+                    var startMonth = "1";
+                    var startDate = "1";
+                    var startHour = "0";
+                    var startMinute = "0";
+                    var startSecond = "0";
+                    var todayYear = today.getFullYear();
+                    var todayMonth = today.getMonth() + 1;
+                    var todayDate = today.getDate();
+                    var todayHour = today.getHours();
+                    var todayMinute = today.getMinutes();
+                    var todaySecond = today.getSeconds();
+                    var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                    var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                    var diff = t2 - t1;
+                    var diffYears = Math.floor(diff / years);
+                    var diffDays = Math.floor((diff / days) - diffYears * 365);
+                    var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+                    var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) /
+                        minutes);
+                    var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours -
+                        diffMinutes * minutes) / seconds);
+                    if (startYear == todayYear) {
+                        document.getElementById("year").innerHTML = todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffDays + " 天 " + diffHours +
+                            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    } else {
+                        document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffYears + " 年 " + diffDays +
+                            " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    }
+                }
+                setInterval(siteTime, 1000);
+            </script>
+            
+            <br>
+            
+            <span id="icp">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/icp.png" style="vertical-align: text-bottom;" />
+                <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502008744" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;margin-right: 10px;">鄂公网安备 42018502008744号</a>
+                <a href="https://beian.miit.gov.cn" target="_blank">鄂ICP备19020385号</a>
+            </span>
+            <script>
+                // 获取当前访问的域名
+                var currentDomain = window.location.hostname;
+                // 配置的域名
+                var configDomain = 'https://blog.mingxuan.tech'.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                // 只有当前域名包含配置的域名或 localhost 才显示 ICP 信息
+                if (!currentDomain.includes(configDomain) && !currentDomain.includes('localhost')) {
+                    document.getElementById('icp').style.display = 'none';
+                }
+            </script>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/tianyichuxin" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:535399046@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=535399046" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 535399046" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+    <a href="" class="tooltipped" target="_blank" data-tooltip="关注我的微信公众号: tianyichuxin2025" data-position="top" data-delay="50">
+        <i class="fab fa-weixin"></i>
+    </a>
+
+
+
+
+
+
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/search.xml", 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/waifu.css" />
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/flat-ui.min.css" />
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        // 统一使用zz.bdstatic.com的地址，避免push.zhanzhang.baidu.com的证书问题
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            // bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+            bp.src = 'http://zz.bdstatic.com/linksubmit/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+        
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/sakura.js"><\/script>');
+            }
+        </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon-refresh.min.js" async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+	<div class="waifu">
+		<!-- 提示框 -->
+		<!-- <div class="waifu-tips"></div> -->
+
+		<!-- 看板娘画布 -->
+		<!-- <canvas id="live2d" class="live2d" width="280" height="250"></canvas> -->
+
+		<!-- 工具栏 -->
+		<!-- <div class="waifu-tool">
+			<span class="fui-home"></span>
+			<span class="fui-chat"></span>
+			<span class="fui-eye"></span>
+			<span class="fui-user"></span>
+			<span class="fui-photo"></span>
+			<span class="fui-info-circle"></span>
+			<span class="fui-cross"></span>
+		</div> -->
+	</div>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body>
+</html>
+<!-- 右下角人物和鼠标点击 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/waifu--tips.js"></script> -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/live2d.js"></script> -->
+<!-- 小姐姐 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/L2Dwidget.min.js"></script> -->
+<!-- <script src="https://eqcn.ajz.miesnfu.com/wp-content/plugins/wp-3d-pony/live2dw/lib/L2Dwidget.min.js"></script> -->
+<!-- 鼠标点击 -->
+<script src="http://static.mingxuan.tech/assets/live2D/js/mouse.js"></script>
+<script type="text/javascript">
+    // /* 可直接修改部分参数 */
+    // live2d_settings['modelId'] = 5; // 默认模型 ID
+    // live2d_settings['modelTexturesId'] = 1; // 默认材质 ID
+    // /* 在 initModel 前添加 */
+    // initModel("http://static.mingxuan.tech/assets/live2D/js/waifu-tips.json")
+</script>

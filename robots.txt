@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blog.mingxuan.tech/sitemap.xml
+Sitemap: https://blog.mingxuan.tech/baidusitemap.xml
+
+Sitemap: https://blog.tianyichuxin.com/sitemap.xml
+Sitemap: https://blog.tianyichuxin.com/baidusitemap.xml

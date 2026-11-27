@@ -1,0 +1,2901 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<!-- 自动将http的不安全请求升级为https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="ffmpeg,音视频处理,命令行,格式转换,视频录制,直播推流">
+    <meta name="description" content="全面的FFmpeg音视频处理命令合集，包含格式转换、提取、录制、推流等常用操作">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+<script defer src="https://umami.mingxuan.tech/script.js" data-website-id="f826c677-f920-44e7-a682-5a1cd545cc35" data-domains="blog.mingxuan.tech"></script>
+
+
+    <title>音视频ffmpeg命令大全 | 天弈初心</title>
+    <link rel="icon" type="image/x-icon, image/vnd.microsoft.icon" href="/favicon.ico">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/css/advertisement-space.css">
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+    
+    
+    <link rel="canonical" href="https://blog.mingxuan.tech/2026/05/4867.html">
+    
+    
+
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="天弈初心">
+    <meta property="og:title" content="音视频ffmpeg命令大全 | 天弈初心">
+    <meta property="og:description" content="全面的FFmpeg音视频处理命令合集，包含格式转换、提取、录制、推流等常用操作">
+    <meta property="og:url" content="https://blog.mingxuan.tech/2026/05/4867.html">
+    <meta property="og:image" content="https://blog.mingxuan.tech/medias/featureimages/25.jpg">
+    <meta property="og:locale" content="zh_CN">
+    
+    <meta property="article:published_time" content="2026-05-03T15:28:00.000Z">
+    <meta property="article:modified_time" content="2026-08-07T03:11:44.486Z">
+    
+    <meta property="article:section" content="音视频">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="音视频ffmpeg命令大全 | 天弈初心">
+    <meta name="twitter:description" content="全面的FFmpeg音视频处理命令合集，包含格式转换、提取、录制、推流等常用操作">
+    <meta name="twitter:image" content="https://blog.mingxuan.tech/medias/featureimages/25.jpg">
+
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "音视频ffmpeg命令大全",
+  "image": "https://blog.mingxuan.tech/medias/featureimages/25.jpg",
+  "datePublished": "2026-05-03T15:28:00.000Z",
+  "dateModified": "2026-08-07T03:11:44.486Z",
+  "author": {
+    "@type": "Person",
+    "name": "弈心"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "天弈初心",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.mingxuan.tech/favicon.ico"
+    }
+  },
+  "description": "全面的FFmpeg音视频处理命令合集，包含格式转换、提取、录制、推流等常用操作",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.mingxuan.tech/2026/05/4867.html"
+  },
+  "keywords": "ffmpeg,音视频处理,命令行,格式转换,视频录制,直播推流",
+  "inLanguage": "zh-CN"
+}
+    </script>
+    
+
+<meta name="generator" content="Hexo 4.2.1"><link rel="alternate" href="/atom.xml" title="天弈初心" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">天弈初心</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友链</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+    <div id="mobile-nav" class="side-nav sidenav">
+
+        <div class="mobile-head bg-color">
+            
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/logo.png" class="logo-img circle responsive-img">
+                
+                    <div class="logo-name">
+                        天弈初心
+                    </div>
+                    <div class="logo-desc">
+                        
+                            专注于前端领域开发技术分享，深信任何可以用 JavaScript 来写的应用，最终都将用 JavaScript 来写
+                                
+                    </div>
+        </div>
+
+        
+
+            <ul class="menu-list mobile-menu-list">
+                
+                    <li class="m-nav-item">
+                        
+                            <a href="/" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-home"></i>
+                                    
+                                            首页
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/tags" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-tags"></i>
+                                    
+                                            标签
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/categories" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-bookmark"></i>
+                                    
+                                            分类
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/archives" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-archive"></i>
+                                    
+                                            归档
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/about" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-user-circle"></i>
+                                    
+                                            关于
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/contact" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-comments"></i>
+                                    
+                                            留言板
+                            </a>
+                            
+                    </li>
+                    
+                    <li class="m-nav-item">
+                        
+                            <a href="/friends" class="waves-effect waves-light">
+                                
+                                    <i class="fa-fw fas fa-address-book"></i>
+                                    
+                                            友链
+                            </a>
+                            
+                    </li>
+                    
+                        
+                            <li>
+                                <div class="divider"></div>
+                            </li>
+                            <li>
+                                <a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="waves-effect waves-light" target="_blank">
+                                    <i class="fab fa-github-square fa-fw"></i>
+                                    Fork Me
+                                </a>
+                            </li>
+                            
+            </ul>
+    </div>
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/tianyichuxin/tianyichuxin.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/25.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">音视频ffmpeg命令大全</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <!-- 内页 -->
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    /* 广告在PC端显示，移动端不显示 */
+    .advertisement-container {
+        display: block;
+    }
+
+    @media only screen and (max-width: 992px) {
+        .advertisement-container {
+            display: none;
+        }
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/ffmpeg/">
+                                <span class="chip bg-color">ffmpeg</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%A4%84%E7%90%86/">
+                                <span class="chip bg-color">音视频处理</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7/">
+                                <span class="chip bg-color">命令行工具</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E9%9F%B3%E8%A7%86%E9%A2%91/" class="post-category">
+                                音视频
+                            </a>
+                        
+                            <a href="/categories/%E9%9F%B3%E8%A7%86%E9%A2%91/%E5%B7%A5%E5%85%B7/" class="post-category">
+                                工具
+                            </a>
+                        
+                            <a href="/categories/%E9%9F%B3%E8%A7%86%E9%A2%91/%E5%B7%A5%E5%85%B7/%E5%91%BD%E4%BB%A4%E8%A1%8C/" class="post-category">
+                                命令行
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-05-03
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-08-07
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    8.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    41 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="一、什么是FFmpeg"><a href="#一、什么是FFmpeg" class="headerlink" title="一、什么是FFmpeg"></a>一、什么是FFmpeg</h2><p>FFmpeg是一个强大的开源音视频处理工具，它可以用于录制、转换和流式传输音频和视频。它支持多种格式，提供了丰富的命令行选项，是音视频处理领域的瑞士军刀。</p>
+<h2 id="二、基础信息查询命令"><a href="#二、基础信息查询命令" class="headerlink" title="二、基础信息查询命令"></a>二、基础信息查询命令</h2><table>
+<thead>
+<tr>
+<th>命令参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-version</code></td>
+<td>显示FFmpeg版本信息</td>
+</tr>
+<tr>
+<td><code>-buildconf</code></td>
+<td>显示编译配置信息</td>
+</tr>
+<tr>
+<td><code>-formats</code></td>
+<td>显示可用的文件格式（muxers+demuxers）</td>
+</tr>
+<tr>
+<td><code>-muxers</code></td>
+<td>显示可用的复用器</td>
+</tr>
+<tr>
+<td><code>-demuxers</code></td>
+<td>显示可用的解复用器</td>
+</tr>
+<tr>
+<td><code>-codecs</code></td>
+<td>显示可用的编解码器（decoders+encoders）</td>
+</tr>
+<tr>
+<td><code>-decoders</code></td>
+<td>显示可用的解码器</td>
+</tr>
+<tr>
+<td><code>-encoders</code></td>
+<td>显示可用的编码器</td>
+</tr>
+<tr>
+<td><code>-bsfs</code></td>
+<td>显示可用的比特率过滤器</td>
+</tr>
+<tr>
+<td><code>-protocols</code></td>
+<td>显示可用的协议</td>
+</tr>
+<tr>
+<td><code>-filters</code></td>
+<td>显示可用的过滤器</td>
+</tr>
+<tr>
+<td><code>-pix_fmts</code></td>
+<td>显示可用的像素格式</td>
+</tr>
+<tr>
+<td><code>-layouts</code></td>
+<td>显示标准声道名称</td>
+</tr>
+<tr>
+<td><code>-sample_fmts</code></td>
+<td>显示可用的音频采样格式</td>
+</tr>
+<tr>
+<td><code>-colors</code></td>
+<td>显示可用的颜色名称</td>
+</tr>
+</tbody></table>
+<h2 id="三、核心参数说明"><a href="#三、核心参数说明" class="headerlink" title="三、核心参数说明"></a>三、核心参数说明</h2><h3 id="3-1-主要参数"><a href="#3-1-主要参数" class="headerlink" title="3.1 主要参数"></a>3.1 主要参数</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-i</code></td>
+<td>设定输入文件/流</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td>设定输出格式</td>
+</tr>
+<tr>
+<td><code>-ss</code></td>
+<td>开始时间（格式：HH:MM:SS）</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>持续时间（格式：HH:MM:SS）</td>
+</tr>
+<tr>
+<td><code>-y</code></td>
+<td>覆盖输出文件</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>不覆盖输出文件</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td>设定编解码器（如 <code>-c:v</code> 视频编解码器，<code>-c:a</code> 音频编解码器）</td>
+</tr>
+<tr>
+<td><code>-copy</code></td>
+<td>直接复制流，不重新编码</td>
+</tr>
+</tbody></table>
+<h3 id="3-2-音频参数"><a href="#3-2-音频参数" class="headerlink" title="3.2 音频参数"></a>3.2 音频参数</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-aframes</code></td>
+<td>设置要输出的音频帧数</td>
+</tr>
+<tr>
+<td><code>-b:a</code></td>
+<td>音频码率（如 <code>128k</code>）</td>
+</tr>
+<tr>
+<td><code>-ar</code></td>
+<td>音频采样率（如 <code>44100</code>）</td>
+</tr>
+<tr>
+<td><code>-ac</code></td>
+<td>音频声道数（如 <code>2</code> 表示立体声）</td>
+</tr>
+<tr>
+<td><code>-acodec</code></td>
+<td>音频编解码器</td>
+</tr>
+<tr>
+<td><code>-an</code></td>
+<td>不处理音频</td>
+</tr>
+<tr>
+<td><code>-af</code></td>
+<td>音频过滤器</td>
+</tr>
+</tbody></table>
+<h3 id="3-3-视频参数"><a href="#3-3-视频参数" class="headerlink" title="3.3 视频参数"></a>3.3 视频参数</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-vframes</code></td>
+<td>设置要输出的视频帧数</td>
+</tr>
+<tr>
+<td><code>-b</code></td>
+<td>视频码率</td>
+</tr>
+<tr>
+<td><code>-b:v</code></td>
+<td>视频码率（更明确的写法）</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td>视频帧率</td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>视频分辨率（如 <code>1920x1080</code>）</td>
+</tr>
+<tr>
+<td><code>-vn</code></td>
+<td>不处理视频</td>
+</tr>
+<tr>
+<td><code>-aspect</code></td>
+<td>视频宽高比（如 <code>16:9</code> 或 <code>1.7777</code>）</td>
+</tr>
+<tr>
+<td><code>-vcodec</code></td>
+<td>视频编解码器</td>
+</tr>
+<tr>
+<td><code>-vf</code></td>
+<td>视频过滤器</td>
+</tr>
+<tr>
+<td><code>-pix_fmt</code></td>
+<td>像素格式（如 <code>yuv420p</code>）</td>
+</tr>
+</tbody></table>
+<h2 id="四、常用操作命令"><a href="#四、常用操作命令" class="headerlink" title="四、常用操作命令"></a>四、常用操作命令</h2><h3 id="4-1-格式转换"><a href="#4-1-格式转换" class="headerlink" title="4.1 格式转换"></a>4.1 格式转换</h3><h4 id="4-1-1-视频格式转换"><a href="#4-1-1-视频格式转换" class="headerlink" title="4.1.1 视频格式转换"></a>4.1.1 视频格式转换</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 基本转换</span>
+ffmpeg -i input.mp4 output.avi
+
+<span class="token comment" spellcheck="true"># 指定编解码器</span>
+ffmpeg -i input.mp4 -c:v libx264 -c:a aac output.mp4
+
+<span class="token comment" spellcheck="true"># 保持原始编码</span>
+ffmpeg -i input.mp4 -c copy output.mkv
+
+<span class="token comment" spellcheck="true"># 批量转换（使用shell脚本）</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c copy <span class="token string">"<span class="token variable">${file%.mp4}</span>.mkv"</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="4-1-2-音频格式转换"><a href="#4-1-2-音频格式转换" class="headerlink" title="4.1.2 音频格式转换"></a>4.1.2 音频格式转换</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># MP3转WAV</span>
+ffmpeg -i input.mp3 output.wav
+
+<span class="token comment" spellcheck="true"># WAV转MP3</span>
+ffmpeg -i input.wav -c:a libmp3lame -b:a 128k output.mp3
+
+<span class="token comment" spellcheck="true"># FLAC转MP3</span>
+ffmpeg -i input.flac -c:a libmp3lame -b:a 192k output.mp3
+
+<span class="token comment" spellcheck="true"># 批量转换</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.wav<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:a libmp3lame -b:a 128k <span class="token string">"<span class="token variable">${file%.wav}</span>.mp3"</span>
+<span class="token keyword">done</span></code></pre>
+<h3 id="4-2-音视频提取"><a href="#4-2-音视频提取" class="headerlink" title="4.2 音视频提取"></a>4.2 音视频提取</h3><h4 id="4-2-1-提取音频"><a href="#4-2-1-提取音频" class="headerlink" title="4.2.1 提取音频"></a>4.2.1 提取音频</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 提取音频（保持原始格式）</span>
+ffmpeg -i input.mp4 -c:a copy -vn output.aac
+
+<span class="token comment" spellcheck="true"># 提取音频并转换格式</span>
+ffmpeg -i input.mp4 -c:a libmp3lame -b:a 128k -vn output.mp3
+
+<span class="token comment" spellcheck="true"># 提取音频为WAV</span>
+ffmpeg -i input.mp4 -c:a pcm_s16le -vn output.wav</code></pre>
+<h4 id="4-2-2-提取视频"><a href="#4-2-2-提取视频" class="headerlink" title="4.2.2 提取视频"></a>4.2.2 提取视频</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 提取视频（保持原始格式）</span>
+ffmpeg -i input.mp4 -c:v copy -an output.h264
+
+<span class="token comment" spellcheck="true"># 提取视频并转换格式</span>
+ffmpeg -i input.mp4 -c:v libx264 -an output.mp4</code></pre>
+<h4 id="4-2-3-提取原始数据"><a href="#4-2-3-提取原始数据" class="headerlink" title="4.2.3 提取原始数据"></a>4.2.3 提取原始数据</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 提取YUV数据</span>
+ffmpeg -i input.mp4 -an -c:v rawvideo -pix_fmt yuv420p output.yuv
+
+<span class="token comment" spellcheck="true"># 提取PCM音频数据</span>
+ffmpeg -i input.mp4 -vn -ar 44100 -ac 2 -f s16le output.pcm</code></pre>
+<h3 id="4-3-视频编辑"><a href="#4-3-视频编辑" class="headerlink" title="4.3 视频编辑"></a>4.3 视频编辑</h3><h4 id="4-3-1-裁剪视频"><a href="#4-3-1-裁剪视频" class="headerlink" title="4.3.1 裁剪视频"></a>4.3.1 裁剪视频</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 从指定时间开始，截取指定时长</span>
+ffmpeg -i input.mp4 -ss 00:01:30 -t 00:00:30 -c copy output.mp4
+
+<span class="token comment" spellcheck="true"># 从开始截取到指定时间</span>
+ffmpeg -i input.mp4 -t 00:02:00 -c copy output.mp4
+
+<span class="token comment" spellcheck="true"># 精确裁剪（使用 `-ss` 在 `-i` 之前）</span>
+ffmpeg -ss 00:01:30 -i input.mp4 -t 00:00:30 -c copy output.mp4
+
+<span class="token comment" spellcheck="true"># 裁剪说明：crop=目标宽:目标高:目标视频左上角在原视频中横坐标:目标视频左上角在原视频中纵坐标</span>
+ffmpeg -i inputname.mp4 -vf crop<span class="token operator">=</span>1920:1200:0:0 -threads 5 -preset ultrafast -strict -2 outputname.mp4</code></pre>
+<h4 id="4-3-2-合并视频"><a href="#4-3-2-合并视频" class="headerlink" title="4.3.2 合并视频"></a>4.3.2 合并视频</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用concat协议（适用于相同编码的视频）</span>
+ffmpeg -i <span class="token string">"concat:input1.mp4|input2.mp4|input3.mp4"</span> -c copy output.mp4
+
+<span class="token comment" spellcheck="true"># 使用concat过滤器（更通用）</span>
+ffmpeg -i input1.mp4 -i input2.mp4 -i input3.mp4 \
+  -filter_complex <span class="token string">"[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[outv][outa]"</span> \
+  -map <span class="token string">"[outv]"</span> -map <span class="token string">"[outa]"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 使用文件列表</span>
+<span class="token comment" spellcheck="true"># 创建filelist.txt文件，内容如下：</span>
+<span class="token comment" spellcheck="true"># file 'input1.mp4'</span>
+<span class="token comment" spellcheck="true"># file 'input2.mp4'</span>
+<span class="token comment" spellcheck="true"># file 'input3.mp4'</span>
+ffmpeg -f concat -safe 0 -i filelist.txt -c copy output.mp4</code></pre>
+<h4 id="4-3-3-调整视频参数"><a href="#4-3-3-调整视频参数" class="headerlink" title="4.3.3 调整视频参数"></a>4.3.3 调整视频参数</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 修改分辨率</span>
+ffmpeg -i input.mp4 -s 1280x720 output.mp4
+
+<span class="token comment" spellcheck="true"># 修改帧率</span>
+ffmpeg -i input.mp4 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 修改码率</span>
+ffmpeg -i input.mp4 -b:v 2M output.mp4
+
+<span class="token comment" spellcheck="true"># 同时修改多个参数</span>
+ffmpeg -i input.mp4 -s 1920x1080 -r 30 -b:v 4M output.mp4
+
+<span class="token comment" spellcheck="true"># 指定视频和音频位率</span>
+ffmpeg -i input.mp4 -b:v 8000k -b:a 192k output.mp4</code></pre>
+<h3 id="4-4-音频编辑"><a href="#4-4-音频编辑" class="headerlink" title="4.4 音频编辑"></a>4.4 音频编辑</h3><h4 id="4-4-1-裁剪音频"><a href="#4-4-1-裁剪音频" class="headerlink" title="4.4.1 裁剪音频"></a>4.4.1 裁剪音频</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 从指定时间开始，截取指定时长</span>
+ffmpeg -i input.mp3 -ss 00:01:00 -t 00:00:30 -c copy output.mp3
+
+<span class="token comment" spellcheck="true"># 截取音频（-ss为开始时间，-t为持续时间）</span>
+ffmpeg -i input.wav -ss 00:00:05 -t 00:00:10 output.wav</code></pre>
+<h4 id="4-4-2-调整音频音量"><a href="#4-4-2-调整音频音量" class="headerlink" title="4.4.2 调整音频音量"></a>4.4.2 调整音频音量</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 调整音频音量</span>
+ffmpeg -i input.mp3 -af <span class="token string">"volume=1.5"</span> output.mp3
+
+<span class="token comment" spellcheck="true"># 音频淡入淡出</span>
+ffmpeg -i input.mp3 -af <span class="token string">"afade=t=in:st=0:d=2,afade=t=out:st=8:d=2"</span> output.mp3</code></pre>
+<h4 id="4-4-3-改变音频速度"><a href="#4-4-3-改变音频速度" class="headerlink" title="4.4.3 改变音频速度"></a>4.4.3 改变音频速度</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 改变音频速度（加速）</span>
+ffmpeg -i input.mkv -filter:a <span class="token string">"atempo=2.0"</span> -vn output.mkv
+
+<span class="token comment" spellcheck="true"># 调整音频 pitch（音调）</span>
+ffmpeg -i input.wav -filter:a <span class="token string">"asetrate=44100*1.1"</span> output.wav</code></pre>
+<h4 id="4-4-4-音频混合"><a href="#4-4-4-音频混合" class="headerlink" title="4.4.4 音频混合"></a>4.4.4 音频混合</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 混合两个音频文件</span>
+ffmpeg -i input1.mp3 -i input2.mp3 -filter_complex <span class="token string">"amix=inputs=2:duration=first:dropout_transition=2"</span> output.mp3
+
+<span class="token comment" spellcheck="true"># 为视频添加音频</span>
+ffmpeg -i video.mp4 -i audio.mp3 -c:v copy -c:a aac -strict experimental output.mp4
+
+<span class="token comment" spellcheck="true"># 在无音频的视频中添加音频</span>
+ffmpeg -i 01.mp4 -i 01.mp3 -c:v copy -c:a copy -strict experimental 01_a.mp4</code></pre>
+<h3 id="4-5-视频滤镜"><a href="#4-5-视频滤镜" class="headerlink" title="4.5 视频滤镜"></a>4.5 视频滤镜</h3><h4 id="4-5-1-基本滤镜"><a href="#4-5-1-基本滤镜" class="headerlink" title="4.5.1 基本滤镜"></a>4.5.1 基本滤镜</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 视频裁剪</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"crop=1280:720:0:0"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 视频缩放</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"scale=1920:1080"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 视频旋转</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"transpose=1"</span> output.mp4  <span class="token comment" spellcheck="true"># 顺时针旋转90度</span>
+
+<span class="token comment" spellcheck="true"># 视频翻转</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"hflip"</span> output.mp4  <span class="token comment" spellcheck="true"># 水平翻转</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"vflip"</span> output.mp4  <span class="token comment" spellcheck="true"># 垂直翻转</span>
+
+<span class="token comment" spellcheck="true"># 改变视频对比度和亮度</span>
+ffmpeg -i record.mp4 -vf <span class="token string">"eq=contrast=0.9:brightness=-0.1"</span> output.mp4</code></pre>
+<h4 id="4-5-2-高级滤镜"><a href="#4-5-2-高级滤镜" class="headerlink" title="4.5.2 高级滤镜"></a>4.5.2 高级滤镜</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 视频淡入淡出</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"fade=t=in:st=0:d=1,fade=t=out:st=9:d=1"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 调整亮度和对比度</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"eq=brightness=0.1:contrast=1.2"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 添加水印</span>
+ffmpeg -i input.mp4 -i watermark.png -filter_complex <span class="token string">"[0:v][1:v]overlay=10:10"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 为视频添加字幕</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"subtitles=subtitle.srt"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 在视频中插入单张图片</span>
+<span class="token comment" spellcheck="true"># 其中scale是图片大小，overlay是左上角坐标</span>
+ffmpeg -i 04_演示视频.mp4 -strict -2 -vf <span class="token string">"movie=black.png,scale=85:20[mask1];[in][mask1]overlay=95:430:enable='between (t,21,28)'"</span> -b:v 300k -acodec copy out.mp4
+
+<span class="token comment" spellcheck="true"># 在视频中插入多张图片</span>
+ffmpeg -i input.mp4 -strict -2 -vf <span class="token string">"movie=1.jpg,scale=456:280[mask1];movie=2.jpg,scale=456:280[mask2];movie=3.jpg,scale=456:280[mask3];[in][mask1] overlay=400:200:enable='between (t,0,12)'[top];[top][mask2] overlay=400:200:enable='between (t,12,32)'[middle];[middle][mask3] overlay=400:200:enable='between (t,32,62)'[out]"</span> output.mp4</code></pre>
+<h3 id="4-6-字幕处理"><a href="#4-6-字幕处理" class="headerlink" title="4.6 字幕处理"></a>4.6 字幕处理</h3><h4 id="4-6-1-字幕提取"><a href="#4-6-1-字幕提取" class="headerlink" title="4.6.1 字幕提取"></a>4.6.1 字幕提取</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 从视频中提取字幕</span>
+ffmpeg -i input.mp4 -map 0:s:0 output.srt
+
+<span class="token comment" spellcheck="true"># 提取指定语言的字幕</span>
+ffmpeg -i input.mp4 -map 0:s:1 output_en.srt
+
+<span class="token comment" spellcheck="true"># 提取所有字幕轨道</span>
+<span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token variable"><span class="token variable">$(</span><span class="token function">seq</span> 0 9<span class="token variable">)</span></span><span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i input.mp4 -map 0:s:<span class="token variable">$i</span> output_<span class="token variable">$i</span>.srt 2<span class="token operator">></span>/dev/null <span class="token operator">||</span> <span class="token keyword">break</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="4-6-2-字幕转换"><a href="#4-6-2-字幕转换" class="headerlink" title="4.6.2 字幕转换"></a>4.6.2 字幕转换</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># SRT转ASS</span>
+ffmpeg -i input.srt output.ass
+
+<span class="token comment" spellcheck="true"># ASS转SRT</span>
+ffmpeg -i input.ass output.srt
+
+<span class="token comment" spellcheck="true"># 字幕时间调整（延迟2秒）</span>
+ffmpeg -i input.srt -itsoffset 2.0 output.srt
+
+<span class="token comment" spellcheck="true"># 字幕时间缩放（速度调整为1.1倍）</span>
+ffmpeg -i input.srt -filter_complex <span class="token string">"setpts=PTS/1.1"</span> output.srt</code></pre>
+<h4 id="4-6-3-字幕添加"><a href="#4-6-3-字幕添加" class="headerlink" title="4.6.3 字幕添加"></a>4.6.3 字幕添加</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 为视频添加硬字幕（直接编码到视频中）</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"subtitles=subtitle.srt"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 为视频添加软字幕（保留为单独轨道）</span>
+ffmpeg -i input.mp4 -i subtitle.srt -c copy -c:s mov_text output.mp4
+
+<span class="token comment" spellcheck="true"># 添加带样式的字幕</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"subtitles=subtitle.ass:force_style='FontName=Arial,FontSize=24,PrimaryColour=&amp;HFFFFFF'"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 字幕位置调整</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"subtitles=subtitle.srt:force_style='Alignment=2,MarginV=100'"</span> output.mp4</code></pre>
+<h4 id="4-6-4-字幕样式调整"><a href="#4-6-4-字幕样式调整" class="headerlink" title="4.6.4 字幕样式调整"></a>4.6.4 字幕样式调整</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 批量调整字幕样式</span>
+ffmpeg -i input.srt -filter_complex <span class="token string">"subtitles=input.srt:force_style='FontSize=20,PrimaryColour=&amp;HFF0000'"</span> output.srt
+
+<span class="token comment" spellcheck="true"># 字幕颜色调整</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"subtitles=subtitle.srt:force_style='PrimaryColour=&amp;HFFFF00'"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 字幕背景调整</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"subtitles=subtitle.srt:force_style='BackColour=&amp;H80000000'"</span> output.mp4</code></pre>
+<h3 id="4-7-滤镜链高级使用"><a href="#4-7-滤镜链高级使用" class="headerlink" title="4.7 滤镜链高级使用"></a>4.7 滤镜链高级使用</h3><h4 id="4-7-1-基础滤镜链"><a href="#4-7-1-基础滤镜链" class="headerlink" title="4.7.1 基础滤镜链"></a>4.7.1 基础滤镜链</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 组合多个视频滤镜</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"scale=1920:1080,crop=1920:800:0:140,eq=brightness=0.1:contrast=1.2"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 组合视频和音频滤镜</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"scale=1280:720"</span> -af <span class="token string">"volume=1.5,highpass=f=200"</span> output.mp4</code></pre>
+<h4 id="4-7-2-高级视频效果"><a href="#4-7-2-高级视频效果" class="headerlink" title="4.7.2 高级视频效果"></a>4.7.2 高级视频效果</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 老电影效果</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"sepia=0.6,vignette=0.5:0.5:0.5:0.5:black"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 电影颗粒效果</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"gblur=sigma=1,noise=c0s=2"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 梦幻效果</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"boxblur=1:1:1:1:1,eq=brightness=0.1:saturation=1.2"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 黑白电影效果</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"hue=s=0"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 锐化效果</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"unsharp=5:5:1.0:5:5:0.0"</span> output.mp4</code></pre>
+<h4 id="4-7-3-复杂滤镜链示例"><a href="#4-7-3-复杂滤镜链示例" class="headerlink" title="4.7.3 复杂滤镜链示例"></a>4.7.3 复杂滤镜链示例</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 视频转场效果</span>
+ffmpeg -i input1.mp4 -i input2.mp4 -filter_complex <span class="token string">"[0:v]fade=t=out:st=4:d=1[outv0];[1:v]fade=t=in:st=0:d=1[outv1];[outv0][outv1]concat=n=2:v=1:a=0[outv]"</span> -map <span class="token string">"[outv]"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 画中画效果</span>
+ffmpeg -i main.mp4 -i inset.mp4 -filter_complex <span class="token string">"[1:v]scale=320:180[inset];[0:v][inset]overlay=10:10"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 分屏效果</span>
+ffmpeg -i left.mp4 -i right.mp4 -filter_complex <span class="token string">"[0:v]scale=640:360[left];[1:v]scale=640:360[right];[left][right]hstack"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 上下分屏</span>
+ffmpeg -i top.mp4 -i bottom.mp4 -filter_complex <span class="token string">"[0:v]scale=1280:540[top];[1:v]scale=1280:540[bottom];[top][bottom]vstack"</span> output.mp4</code></pre>
+<h4 id="4-7-4-音频滤镜链"><a href="#4-7-4-音频滤镜链" class="headerlink" title="4.7.4 音频滤镜链"></a>4.7.4 音频滤镜链</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 音频增强</span>
+ffmpeg -i input.mp3 -af <span class="token string">"afftdn=nf=-25,equalizer=f=1000:t=h:width=200:g=10,compand"</span> output.mp3
+
+<span class="token comment" spellcheck="true"># 环绕声效果</span>
+ffmpeg -i input.mp3 -af <span class="token string">"pan=5.1|c0=c0|c1=c1|c2=c2|c3=c3|c4=0.5*c0+0.5*c1|c5=0.5*c2+0.5*c3"</span> output.mp3
+
+<span class="token comment" spellcheck="true"># 音频淡入淡出</span>
+ffmpeg -i input.mp3 -af <span class="token string">"afade=t=in:st=0:d=2,afade=t=out:st=8:d=2"</span> output.mp3
+
+<span class="token comment" spellcheck="true"># 语音增强</span>
+ffmpeg -i input.mp3 -af <span class="token string">"highpass=f=200,lowpass=f=3000,volume=2.0"</span> output.mp3</code></pre>
+<h3 id="4-8-屏幕录制"><a href="#4-8-屏幕录制" class="headerlink" title="4.8 屏幕录制"></a>4.8 屏幕录制</h3><h4 id="4-8-1-Windows平台"><a href="#4-8-1-Windows平台" class="headerlink" title="4.8.1 Windows平台"></a>4.8.1 Windows平台</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查看可用的DirectShow设备</span>
+ffmpeg -list_devices <span class="token boolean">true</span> -f dshow -i dummy
+
+<span class="token comment" spellcheck="true"># 使用DirectShow录制屏幕</span>
+ffmpeg -f dshow -i video<span class="token operator">=</span><span class="token string">"screen-capture-recorder"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 使用GDI抓取屏幕（无需额外安装）</span>
+ffmpeg -f gdigrab -framerate 30 -i desktop output.mp4
+
+<span class="token comment" spellcheck="true"># 录制特定窗口</span>
+ffmpeg -f gdigrab -framerate 30 -i title<span class="token operator">=</span><span class="token string">"窗口标题"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 录制屏幕和音频</span>
+ffmpeg -f dshow -i video<span class="token operator">=</span><span class="token string">"screen-capture-recorder"</span>:audio<span class="token operator">=</span><span class="token string">"麦克风 (Realtek Audio)"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 指定录制参数</span>
+ffmpeg -f dshow -video_size 1920x1080 -framerate 30 -pixel_format yuv420p -i video<span class="token operator">=</span><span class="token string">"screen-capture-recorder"</span> output.mp4</code></pre>
+<h4 id="4-8-2-Linux平台"><a href="#4-8-2-Linux平台" class="headerlink" title="4.8.2 Linux平台"></a>4.8.2 Linux平台</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 录制屏幕</span>
+ffmpeg -video_size 1920x1080 -framerate 25 -f x11grab -i :0.0 output.mp4
+
+<span class="token comment" spellcheck="true"># 录制屏幕和音频</span>
+ffmpeg -video_size 1920x1080 -framerate 25 -f x11grab -i :0.0 -f pulse -ac 2 -i default output.mkv
+
+<span class="token comment" spellcheck="true"># 使用X11抓取屏幕</span>
+ffmpeg -f x11grab -s 1920x1080 -framerate 30 -i :0.0 output.mp4
+
+<span class="token comment" spellcheck="true"># 使用Wayland抓取屏幕（需要pipewire）</span>
+ffmpeg -f pipewire -i <span class="token string">"$(pw-dump | jq -r '.[] | select(.info.name=="</span>Screen<span class="token string">").id')"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 查看ALSA音频设备</span>
+arecord -l
+
+<span class="token comment" spellcheck="true"># 使用ALSA录制音频</span>
+ffmpeg -f alsa -i hw:0 output.wav</code></pre>
+<h4 id="4-8-3-macOS平台"><a href="#4-8-3-macOS平台" class="headerlink" title="4.8.3 macOS平台"></a>4.8.3 macOS平台</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查看可用的AVFoundation设备</span>
+ffmpeg -f avfoundation -list_devices <span class="token boolean">true</span> -i <span class="token string">""</span>
+
+<span class="token comment" spellcheck="true"># 录制屏幕</span>
+ffmpeg -f avfoundation -i 1 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 录制屏幕和音频</span>
+ffmpeg -f avfoundation -i 1:0 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 使用QTKit抓取（旧版本macOS）</span>
+ffmpeg -f qtkit -i <span class="token string">"default"</span> output.mp4</code></pre>
+<h3 id="4-9-直播推流"><a href="#4-9-直播推流" class="headerlink" title="4.9 直播推流"></a>4.9 直播推流</h3><h4 id="4-9-1-推流到RTMP服务器"><a href="#4-9-1-推流到RTMP服务器" class="headerlink" title="4.9.1 推流到RTMP服务器"></a>4.9.1 推流到RTMP服务器</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 推流本地视频</span>
+ffmpeg -re -i input.mp4 -c copy -f flv rtmp://server/live/streamName
+
+<span class="token comment" spellcheck="true"># 推流摄像头</span>
+ffmpeg -f v4l2 -i /dev/video0 -c:v libx264 -preset veryfast -b:v 2M -maxrate 2M -bufsize 4M -c:a aac -b:a 128k -f flv rtmp://server/live/streamName
+
+<span class="token comment" spellcheck="true"># 推流屏幕</span>
+ffmpeg -f x11grab -s 1920x1080 -r 30 -i :0.0 -c:v libx264 -preset veryfast -b:v 2M -maxrate 2M -bufsize 4M -c:a aac -b:a 128k -f flv rtmp://server/live/streamName</code></pre>
+<h4 id="4-9-2-拉流保存为文件或转码"><a href="#4-9-2-拉流保存为文件或转码" class="headerlink" title="4.9.2 拉流保存为文件或转码"></a>4.9.2 拉流保存为文件或转码</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 拉流并保存为文件</span>
+ffmpeg -i rtmp://server/live/streamName -c copy output.flv
+
+<span class="token comment" spellcheck="true"># 拉流并转码</span>
+ffmpeg -i rtmp://server/live/streamName -c:v libx264 -c:a aac output.mp4</code></pre>
+<h3 id="4-10-3D和HDR视频处理"><a href="#4-10-3D和HDR视频处理" class="headerlink" title="4.10 3D和HDR视频处理"></a>4.10 3D和HDR视频处理</h3><h4 id="4-10-1-3D视频处理"><a href="#4-10-1-3D视频处理" class="headerlink" title="4.10.1 3D视频处理"></a>4.10.1 3D视频处理</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 左右格式3D转红蓝格式</span>
+ffmpeg -i input_3d.mp4 -vf <span class="token string">"stereo3d=sbsl:arcc"</span> output_anaglyph.mp4
+
+<span class="token comment" spellcheck="true"># 上下格式3D转红蓝格式</span>
+ffmpeg -i input_3d.mp4 -vf <span class="token string">"stereo3d=tabr:arcc"</span> output_anaglyph.mp4
+
+<span class="token comment" spellcheck="true"># 3D转2D</span>
+ffmpeg -i input_3d.mp4 -vf <span class="token string">"stereo3d=sbsl:mono"</span> output_2d.mp4
+
+<span class="token comment" spellcheck="true"># 2D转3D（左右格式）</span>
+ffmpeg -i input_2d.mp4 -vf <span class="token string">"stereo3d=mono:sbsl"</span> output_3d.mp4
+
+<span class="token comment" spellcheck="true"># 调整3D深度</span>
+ffmpeg -i input_3d.mp4 -vf <span class="token string">"stereo3d=sbsl:sbsl,depth=0.5"</span> output_adjusted.mp4</code></pre>
+<h4 id="4-10-2-HDR视频处理"><a href="#4-10-2-HDR视频处理" class="headerlink" title="4.10.2 HDR视频处理"></a>4.10.2 HDR视频处理</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查看HDR元数据</span>
+ffprobe -v quiet -print_format json -show_streams -show_format input_hdr.mp4
+
+<span class="token comment" spellcheck="true"># HDR转SDR</span>
+ffmpeg -i input_hdr.mp4 -vf <span class="token string">"zscale=t=linear:npl=100,format=yuv420p"</span> -c:v libx264 -crf 23 output_sdr.mp4
+
+<span class="token comment" spellcheck="true"># SDR转HDR</span>
+ffmpeg -i input_sdr.mp4 -vf <span class="token string">"zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le"</span> -c:v libx265 -crf 25 -x265-params <span class="token string">"hdr-opt=1:repeat-headers=1:colorprim=bt2020:transfer=smpte2084:colormatrix=bt2020nc:master-display=G(13250,34500)B(7500,3000)R(34000,16000)WP(15635,16450)L(10000000,1)"</span> output_hdr.mp4
+
+<span class="token comment" spellcheck="true"># 调整HDR亮度</span>
+ffmpeg -i input_hdr.mp4 -vf <span class="token string">"zscale=t=linear:npl=100,eq=brightness=0.1"</span> -c:v libx265 -crf 25 output_adjusted.mp4
+
+<span class="token comment" spellcheck="true"># HDR视频转码（保持HDR）</span>
+ffmpeg -i input_hdr.mp4 -c:v libx265 -crf 25 -preset medium -x265-params <span class="token string">"hdr-opt=1:repeat-headers=1"</span> output_hdr.mp4</code></pre>
+<h3 id="4-11-图像与视频互转"><a href="#4-11-图像与视频互转" class="headerlink" title="4.11 图像与视频互转"></a>4.11 图像与视频互转</h3><h4 id="4-11-1-视频转图像序列"><a href="#4-11-1-视频转图像序列" class="headerlink" title="4.11.1 视频转图像序列"></a>4.11.1 视频转图像序列</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 提取帧为图片</span>
+ffmpeg -i input.mp4 -r 1 -f image2 frame-%04d.jpg
+
+<span class="token comment" spellcheck="true"># 提取指定时间的帧</span>
+ffmpeg -i input.mp4 -ss 00:01:23 -vframes 1 output.jpg
+
+<span class="token comment" spellcheck="true"># 提取高质量缩略图</span>
+ffmpeg -i input.mp4 -ss 00:01:23 -vframes 1 -q:v 2 output.jpg</code></pre>
+<h4 id="4-11-2-图像序列转视频"><a href="#4-11-2-图像序列转视频" class="headerlink" title="4.11.2 图像序列转视频"></a>4.11.2 图像序列转视频</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 基本转换</span>
+ffmpeg -i frame-%04d.jpg -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 指定编码和参数</span>
+ffmpeg -i frame-%04d.jpg -c:v libx264 -preset medium -crf 23 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 图片转视频（带背景）</span>
+ffmpeg -loop 1 -i image.jpg -c:v libx264 -t 10 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 单张图片转视频</span>
+ffmpeg -ss 0 -t 57 -f lavfi -i color<span class="token operator">=</span>c<span class="token operator">=</span>0x000000:s<span class="token operator">=</span>1280x720:r<span class="token operator">=</span>5 -i 01.png -filter_complex <span class="token string">"[1:v]scale=1280:720[v1];[0:v][v1]overlay=0:0[outv]"</span> -map <span class="token punctuation">[</span>outv<span class="token punctuation">]</span> -c:v libx264 01.mp4
+
+<span class="token comment" spellcheck="true"># PNG图片转视频</span>
+ffmpeg -r 25 -minrate 25 -loop 1 -i op_084.png -pix_fmt yuv420p -vcodec libx264 -r:v 25 -minrate:v 25 -preset medium -crf 30 -s 1104x828 -vframes 250 -r 25 -minrate 25 -t 3 op_084_test.mp4</code></pre>
+<h4 id="4-11-3-视频转GIF"><a href="#4-11-3-视频转GIF" class="headerlink" title="4.11.3 视频转GIF"></a>4.11.3 视频转GIF</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 基本转换</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"scale=640:-1"</span> output.gif
+
+<span class="token comment" spellcheck="true"># 高质量GIF</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"scale=640:-1,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse"</span> -loop 0 output.gif
+
+<span class="token comment" spellcheck="true"># 截取部分转换为GIF</span>
+ffmpeg -i input.mp4 -ss 00:01:00 -t 00:00:05 -vf <span class="token string">"scale=640:-1"</span> output.gif
+
+<span class="token comment" spellcheck="true"># 高质量视频转GIF（无明显噪点）</span>
+<span class="token comment" spellcheck="true"># 注：生成gif后再压缩极为麻烦，如有压缩大小需求，最好对原视频文件做等比缩小、指定更低帧率等操作，再用以下命令转为gif</span>
+ffmpeg -i <span class="token string">"test.mp4"</span> -s 642x358 -vf <span class="token string">"[in]scale=642x358,split[split1][split2];[split1]palettegen=stats_mode=single[pal];[split2][pal]paletteuse=new=1"</span> test.gif</code></pre>
+<h3 id="4-12-音频处理"><a href="#4-12-音频处理" class="headerlink" title="4.12 音频处理"></a>4.12 音频处理</h3><h4 id="4-12-1-音频降噪"><a href="#4-12-1-音频降噪" class="headerlink" title="4.12.1 音频降噪"></a>4.12.1 音频降噪</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -af <span class="token string">"afftdn=nf=-25"</span> output.wav</code></pre>
+<h4 id="4-12-2-音频均衡"><a href="#4-12-2-音频均衡" class="headerlink" title="4.12.2 音频均衡"></a>4.12.2 音频均衡</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -af <span class="token string">"equalizer=f=1000:t=h:width=200:g=10"</span> output.wav</code></pre>
+<h4 id="4-12-3-音频速度调整"><a href="#4-12-3-音频速度调整" class="headerlink" title="4.12.3 音频速度调整"></a>4.12.3 音频速度调整</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -filter:a <span class="token string">"atempo=1.2"</span> output.wav</code></pre>
+<h4 id="4-12-4-音频-Pitch-调整"><a href="#4-12-4-音频-Pitch-调整" class="headerlink" title="4.12.4 音频 Pitch 调整"></a>4.12.4 音频 Pitch 调整</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -filter:a <span class="token string">"asetrate=44100*1.1"</span> output.wav</code></pre>
+<h4 id="4-12-5-查看音频格式"><a href="#4-12-5-查看音频格式" class="headerlink" title="4.12.5 查看音频格式"></a>4.12.5 查看音频格式</h4><pre class=" language-bash"><code class="language-bash">ffprobe input.wav</code></pre>
+<h4 id="4-12-6-修改音频采样率"><a href="#4-12-6-修改音频采样率" class="headerlink" title="4.12.6 修改音频采样率"></a>4.12.6 修改音频采样率</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -ar 16000 output.wav</code></pre>
+<h4 id="4-12-7-多通道变单通道"><a href="#4-12-7-多通道变单通道" class="headerlink" title="4.12.7 多通道变单通道"></a>4.12.7 多通道变单通道</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -ac 1 output.wav</code></pre>
+<h4 id="4-12-8-转换音频格式"><a href="#4-12-8-转换音频格式" class="headerlink" title="4.12.8 转换音频格式"></a>4.12.8 转换音频格式</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.mp3 output.wav
+ffmpeg -i input.flac output.wav</code></pre>
+<h4 id="4-12-9-提取一个通道并重采样"><a href="#4-12-9-提取一个通道并重采样" class="headerlink" title="4.12.9 提取一个通道并重采样"></a>4.12.9 提取一个通道并重采样</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -i input.wav -ac 1 -ar 16000 output.wav</code></pre>
+<h4 id="4-12-10-修改采样精度（位数）"><a href="#4-12-10-修改采样精度（位数）" class="headerlink" title="4.12.10 修改采样精度（位数）"></a>4.12.10 修改采样精度（位数）</h4><pre class=" language-bash"><code class="language-bash">ffmpeg -y -i input.wav -acodec pcm_f32le -ac 1 -ar 16000 -vn output.wav</code></pre>
+<h2 id="五、高级应用"><a href="#五、高级应用" class="headerlink" title="五、高级应用"></a>五、高级应用</h2><h3 id="5-1-批量处理"><a href="#5-1-批量处理" class="headerlink" title="5.1 批量处理"></a>5.1 批量处理</h3><h4 id="5-1-1-批量转码"><a href="#5-1-1-批量转码" class="headerlink" title="5.1.1 批量转码"></a>5.1.1 批量转码</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># Windows批处理</span>
+<span class="token keyword">for</span> %%i <span class="token keyword">in</span> <span class="token punctuation">(</span>*.mp4<span class="token punctuation">)</span> <span class="token keyword">do</span> ffmpeg -i <span class="token string">"%%i"</span> -c:v libx265 -c:a aac <span class="token string">"%%~ni_hevc.mp4"</span>
+
+<span class="token comment" spellcheck="true"># Linux/macOS shell脚本</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:v libx265 -c:a aac <span class="token string">"<span class="token variable">${file%.mp4}</span>_hevc.mp4"</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 批量转码为WebM格式（适合网页）</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:v libvpx-vp9 -c:a libopus <span class="token string">"<span class="token variable">${file%.mp4}</span>.webm"</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 批量转码为低分辨率版本（适合移动设备）</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -s 1280x720 -b:v 1M -c:a aac -b:a 128k <span class="token string">"<span class="token variable">${file%.mp4}</span>_720p.mp4"</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="5-1-2-批量截取缩略图"><a href="#5-1-2-批量截取缩略图" class="headerlink" title="5.1.2 批量截取缩略图"></a>5.1.2 批量截取缩略图</h4><pre class=" language-bash"><code class="language-bash"><span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -ss 00:00:30 -vframes 1 <span class="token string">"<span class="token variable">${file%.mp4}</span>.jpg"</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 批量截取多个缩略图</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  <span class="token keyword">for</span> i <span class="token keyword">in</span> 10 30 60<span class="token punctuation">;</span> <span class="token keyword">do</span>
+    ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -ss 00:00:<span class="token variable">$i</span> -vframes 1 <span class="token string">"<span class="token variable">${file%.mp4}</span>_<span class="token variable">${i}</span>s.jpg"</span>
+  <span class="token keyword">done</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 批量截取高质量缩略图</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -ss 00:00:30 -vframes 1 -q:v 2 <span class="token string">"<span class="token variable">${file%.mp4}</span>_high.jpg"</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="5-1-3-批量添加水印"><a href="#5-1-3-批量添加水印" class="headerlink" title="5.1.3 批量添加水印"></a>5.1.3 批量添加水印</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 批量添加文字水印</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -vf <span class="token string">"drawtext=text='Watermark':fontcolor=white:fontsize=24:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10"</span> <span class="token string">"<span class="token variable">${file%.mp4}</span>_watermarked.mp4"</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 批量添加图片水印</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -i watermark.png -filter_complex <span class="token string">"[0:v][1:v]overlay=10:10"</span> <span class="token string">"<span class="token variable">${file%.mp4}</span>_watermarked.mp4"</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="5-1-4-批量提取字幕"><a href="#5-1-4-批量提取字幕" class="headerlink" title="5.1.4 批量提取字幕"></a>5.1.4 批量提取字幕</h4><pre class=" language-bash"><code class="language-bash"><span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -map 0:s:0 <span class="token string">"<span class="token variable">${file%.mp4}</span>.srt"</span> 2<span class="token operator">></span>/dev/null <span class="token operator">||</span> <span class="token keyword">echo</span> <span class="token string">"No subtitle found in <span class="token variable">$file</span>"</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="5-1-5-批量调整音频音量"><a href="#5-1-5-批量调整音频音量" class="headerlink" title="5.1.5 批量调整音频音量"></a>5.1.5 批量调整音频音量</h4><pre class=" language-bash"><code class="language-bash"><span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp3<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -af <span class="token string">"volume=1.5"</span> <span class="token string">"<span class="token variable">${file%.mp3}</span>_louder.mp3"</span>
+<span class="token keyword">done</span></code></pre>
+<h4 id="5-1-6-批量转换音频格式"><a href="#5-1-6-批量转换音频格式" class="headerlink" title="5.1.6 批量转换音频格式"></a>5.1.6 批量转换音频格式</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 批量转换为MP3</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.wav<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:a libmp3lame -b:a 128k <span class="token string">"<span class="token variable">${file%.wav}</span>.mp3"</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 批量转换为AAC</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.wav<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:a aac -b:a 128k <span class="token string">"<span class="token variable">${file%.wav}</span>.aac"</span>
+<span class="token keyword">done</span></code></pre>
+<h3 id="5-2-视频压缩"><a href="#5-2-视频压缩" class="headerlink" title="5.2 视频压缩"></a>5.2 视频压缩</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 基本压缩</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 23 -c:a aac -b:a 128k output.mp4
+
+<span class="token comment" spellcheck="true"># 高压缩（更小文件）</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 28 -c:a aac -b:a 96k output.mp4
+
+<span class="token comment" spellcheck="true"># 使用H.265编码（更好的压缩率）</span>
+ffmpeg -i input.mp4 -c:v libx265 -crf 28 -c:a aac -b:a 128k output.mp4</code></pre>
+<h3 id="5-3-视频特效"><a href="#5-3-视频特效" class="headerlink" title="5.3 视频特效"></a>5.3 视频特效</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 慢动作</span>
+ffmpeg -i input.mp4 -filter:v <span class="token string">"setpts=2.0*PTS"</span> output_slow.mp4
+
+<span class="token comment" spellcheck="true"># 快动作</span>
+ffmpeg -i input.mp4 -filter:v <span class="token string">"setpts=0.5*PTS"</span> output_fast.mp4
+
+<span class="token comment" spellcheck="true"># 倒放</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"reverse"</span> -af <span class="token string">"areverse"</span> output_reversed.mp4
+
+<span class="token comment" spellcheck="true"># 视频 stabilization（防抖）</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"vidstabdetect=shakiness=10:accuracy=15"</span> -f null -
+ffmpeg -i input.mp4 -vf <span class="token string">"vidstabtransform=smoothing=30"</span> output_stabilized.mp4</code></pre>
+<h2 id="六、常见问题与解决方案"><a href="#六、常见问题与解决方案" class="headerlink" title="六、常见问题与解决方案"></a>六、常见问题与解决方案</h2><h3 id="6-1-编码错误"><a href="#6-1-编码错误" class="headerlink" title="6.1 编码错误"></a>6.1 编码错误</h3><p><strong>问题</strong> ：<code>Unknown encoder 'libx265'</code><br><strong>解决方案</strong> ：安装支持H.265编码的FFmpeg版本</p>
+<h3 id="6-2-推流失败"><a href="#6-2-推流失败" class="headerlink" title="6.2 推流失败"></a>6.2 推流失败</h3><p><strong>问题</strong> ：<code>Connection refused</code><br><strong>解决方案</strong> ：检查RTMP服务器地址是否正确，服务器是否运行</p>
+<h3 id="6-3-内存不足"><a href="#6-3-内存不足" class="headerlink" title="6.3 内存不足"></a>6.3 内存不足</h3><p><strong>问题</strong> ：<code>Out of memory</code><br><strong>解决方案</strong> ：减小输入文件大小，或增加系统内存</p>
+<h3 id="6-4-速度缓慢"><a href="#6-4-速度缓慢" class="headerlink" title="6.4 速度缓慢"></a>6.4 速度缓慢</h3><p><strong>问题</strong> ：编码速度太慢<br><strong>解决方案</strong> ：使用更快的预设，如 <code>-preset veryfast</code></p>
+<h3 id="6-5-音频不同步"><a href="#6-5-音频不同步" class="headerlink" title="6.5 音频不同步"></a>6.5 音频不同步</h3><p><strong>问题</strong> ：视频和音频不同步<br><strong>解决方案</strong> ：使用 <code>-async 1</code> 参数，或重新编码音视频</p>
+<h3 id="6-6-muxing-queue-溢出"><a href="#6-6-muxing-queue-溢出" class="headerlink" title="6.6 muxing queue 溢出"></a>6.6 muxing queue 溢出</h3><p><strong>问题</strong> ：<code>Too many packets buffered for output stream 0:1.</code><br><strong>解决方案</strong> ：增加muxing队列大小</p>
+<pre class=" language-bash"><code class="language-bash">ffmpeg -i in.mp4 -max_muxing_queue_size 1024 out.mp4</code></pre>
+<h2 id="七、性能优化"><a href="#七、性能优化" class="headerlink" title="七、性能优化"></a>七、性能优化</h2><h3 id="7-1-硬件加速"><a href="#7-1-硬件加速" class="headerlink" title="7.1 硬件加速"></a>7.1 硬件加速</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用NVIDIA GPU加速（Windows）</span>
+ffmpeg -i input.mp4 -c:v h264_nvenc output.mp4
+
+<span class="token comment" spellcheck="true"># 使用NVIDIA GPU加速（Linux）</span>
+ffmpeg -i input.mp4 -c:v h264_nvenc output.mp4
+
+<span class="token comment" spellcheck="true"># 使用Intel Quick Sync Video</span>
+ffmpeg -i input.mp4 -c:v h264_qsv output.mp4</code></pre>
+<h3 id="7-2-多线程处理"><a href="#7-2-多线程处理" class="headerlink" title="7.2 多线程处理"></a>7.2 多线程处理</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 指定线程数</span>
+ffmpeg -i input.mp4 -threads 4 output.mp4
+
+<span class="token comment" spellcheck="true"># 使用自动线程数</span>
+ffmpeg -i input.mp4 -threads 0 output.mp4</code></pre>
+<h3 id="7-3-编码预设"><a href="#7-3-编码预设" class="headerlink" title="7.3 编码预设"></a>7.3 编码预设</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 快速编码（质量稍低）</span>
+ffmpeg -i input.mp4 -preset ultrafast output.mp4
+
+<span class="token comment" spellcheck="true"># 平衡速度和质量</span>
+ffmpeg -i input.mp4 -preset medium output.mp4
+
+<span class="token comment" spellcheck="true"># 高质量编码（速度较慢）</span>
+ffmpeg -i input.mp4 -preset slow output.mp4</code></pre>
+<h2 id="八、编解码器选择指南"><a href="#八、编解码器选择指南" class="headerlink" title="八、编解码器选择指南"></a>八、编解码器选择指南</h2><h3 id="8-1-视频编解码器对比"><a href="#8-1-视频编解码器对比" class="headerlink" title="8.1 视频编解码器对比"></a>8.1 视频编解码器对比</h3><table>
+<thead>
+<tr>
+<th>编解码器</th>
+<th>特点</th>
+<th>适用场景</th>
+<th>命令示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H.264 (libx264)</td>
+<td>兼容性好，编码速度快</td>
+<td>广泛使用，适合大多数场景</td>
+<td><code>-c:v libx264 -crf 23</code></td>
+</tr>
+<tr>
+<td>H.265 (libx265)</td>
+<td>压缩率高，文件小</td>
+<td>存储、流媒体，适合高质量要求</td>
+<td><code>-c:v libx265 -crf 28</code></td>
+</tr>
+<tr>
+<td>VP9 (libvpx-vp9)</td>
+<td>开源，适合网页</td>
+<td>网页播放，YouTube等平台</td>
+<td><code>-c:v libvpx-vp9 -b:v 2M</code></td>
+</tr>
+<tr>
+<td>AV1 (libaom-av1)</td>
+<td>最高压缩率</td>
+<td>未来趋势，适合长期存储</td>
+<td><code>-c:v libaom-av1 -crf 30</code></td>
+</tr>
+<tr>
+<td>MPEG-4 (libxvid)</td>
+<td>旧格式，兼容性好</td>
+<td>旧设备兼容</td>
+<td><code>-c:v libxvid -b:v 1M</code></td>
+</tr>
+</tbody></table>
+<h3 id="8-2-音频编解码器对比"><a href="#8-2-音频编解码器对比" class="headerlink" title="8.2 音频编解码器对比"></a>8.2 音频编解码器对比</h3><table>
+<thead>
+<tr>
+<th>编解码器</th>
+<th>特点</th>
+<th>适用场景</th>
+<th>命令示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AAC (aac)</td>
+<td>主流音频编码</td>
+<td>大多数场景，移动设备</td>
+<td><code>-c:a aac -b:a 128k</code></td>
+</tr>
+<tr>
+<td>MP3 (libmp3lame)</td>
+<td>广泛兼容</td>
+<td>旧设备，广泛使用</td>
+<td><code>-c:a libmp3lame -b:a 128k</code></td>
+</tr>
+<tr>
+<td>Opus (libopus)</td>
+<td>低比特率下质量好</td>
+<td>网络流媒体，语音通话</td>
+<td><code>-c:a libopus -b:a 64k</code></td>
+</tr>
+<tr>
+<td>FLAC (flac)</td>
+<td>无损压缩</td>
+<td>音乐收藏，高质量音频</td>
+<td><code>-c:a flac</code></td>
+</tr>
+<tr>
+<td>PCM (pcm_s16le)</td>
+<td>无压缩</td>
+<td>专业音频处理</td>
+<td><code>-c:a pcm_s16le</code></td>
+</tr>
+</tbody></table>
+<h3 id="8-3-编解码器选择建议"><a href="#8-3-编解码器选择建议" class="headerlink" title="8.3 编解码器选择建议"></a>8.3 编解码器选择建议</h3><h4 id="8-3-1-按场景选择"><a href="#8-3-1-按场景选择" class="headerlink" title="8.3.1 按场景选择"></a>8.3.1 按场景选择</h4><ol>
+<li><p><strong>网络流媒体</strong></p>
+<ul>
+<li>视频：H.264 (libx264) 或 VP9</li>
+<li>音频：AAC 或 Opus</li>
+<li>推荐命令：<code>ffmpeg -i input.mp4 -c:v libx264 -crf 23 -c:a aac -b:a 128k output.mp4</code></li>
+</ul>
+</li>
+<li><p><strong>本地存储</strong></p>
+<ul>
+<li>视频：H.265 (libx265) 或 AV1</li>
+<li>音频：FLAC (无损) 或 AAC (有损)</li>
+<li>推荐命令：<code>ffmpeg -i input.mp4 -c:v libx265 -crf 28 -c:a flac output.mkv</code></li>
+</ul>
+</li>
+<li><p><strong>网页播放</strong></p>
+<ul>
+<li>视频：VP9 或 H.264</li>
+<li>音频：Opus 或 AAC</li>
+<li>推荐命令：<code>ffmpeg -i input.mp4 -c:v libvpx-vp9 -b:v 2M -c:a libopus -b:a 96k output.webm</code></li>
+</ul>
+</li>
+<li><p><strong>兼容性要求高</strong></p>
+<ul>
+<li>视频：H.264 (baseline profile)</li>
+<li>音频：MP3</li>
+<li>推荐命令：<code>ffmpeg -i input.mp4 -c:v libx264 -profile:v baseline -c:a libmp3lame -b:a 128k output.mp4</code></li>
+</ul>
+</li>
+</ol>
+<h4 id="8-3-2-按质量要求选择"><a href="#8-3-2-按质量要求选择" class="headerlink" title="8.3.2 按质量要求选择"></a>8.3.2 按质量要求选择</h4><ol>
+<li><p><strong>高质量</strong></p>
+<ul>
+<li>视频：H.265 -crf 20-25，H.264 -crf 18-23</li>
+<li>音频：AAC 192k+，FLAC</li>
+</ul>
+</li>
+<li><p><strong>中等质量</strong></p>
+<ul>
+<li>视频：H.265 -crf 26-30，H.264 -crf 24-28</li>
+<li>音频：AAC 128k-192k，MP3 128k-192k</li>
+</ul>
+</li>
+<li><p><strong>低质量（小文件）</strong></p>
+<ul>
+<li>视频：H.265 -crf 31-35，H.264 -crf 29-33</li>
+<li>音频：AAC 64k-128k，Opus 64k</li>
+</ul>
+</li>
+</ol>
+<h3 id="8-4-编码参数调优"><a href="#8-4-编码参数调优" class="headerlink" title="8.4 编码参数调优"></a>8.4 编码参数调优</h3><h4 id="8-4-1-H-264-调优"><a href="#8-4-1-H-264-调优" class="headerlink" title="8.4.1 H.264 调优"></a>8.4.1 H.264 调优</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 高质量编码</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 18 -preset slow -tune film output.mp4
+
+<span class="token comment" spellcheck="true"># 平衡速度和质量</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 23 -preset medium output.mp4
+
+<span class="token comment" spellcheck="true"># 快速编码</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 28 -preset veryfast output.mp4</code></pre>
+<h4 id="8-4-2-H-265-调优"><a href="#8-4-2-H-265-调优" class="headerlink" title="8.4.2 H.265 调优"></a>8.4.2 H.265 调优</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 高质量编码</span>
+ffmpeg -i input.mp4 -c:v libx265 -crf 22 -preset slow output.mp4
+
+<span class="token comment" spellcheck="true"># 平衡速度和质量</span>
+ffmpeg -i input.mp4 -c:v libx265 -crf 28 -preset medium output.mp4
+
+<span class="token comment" spellcheck="true"># 快速编码</span>
+ffmpeg -i input.mp4 -c:v libx265 -crf 32 -preset veryfast output.mp4</code></pre>
+<h4 id="8-4-3-硬件编码调优"><a href="#8-4-3-硬件编码调优" class="headerlink" title="8.4.3 硬件编码调优"></a>8.4.3 硬件编码调优</h4><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># NVIDIA GPU 编码 (H.264)</span>
+ffmpeg -i input.mp4 -c:v h264_nvenc -preset medium -b:v 2M output.mp4
+
+<span class="token comment" spellcheck="true"># NVIDIA GPU 编码 (H.265)</span>
+ffmpeg -i input.mp4 -c:v hevc_nvenc -preset medium -b:v 1.5M output.mp4
+
+<span class="token comment" spellcheck="true"># Intel QSV 编码</span>
+ffmpeg -i input.mp4 -c:v h264_qsv -preset medium -b:v 2M output.mp4
+
+<span class="token comment" spellcheck="true"># AMD VCE 编码</span>
+ffmpeg -i input.mp4 -c:v h264_amf -preset medium -b:v 2M output.mp4</code></pre>
+<h2 id="九、实用脚本"><a href="#九、实用脚本" class="headerlink" title="九、实用脚本"></a>九、实用脚本</h2><h3 id="9-1-实用脚本"><a href="#9-1-实用脚本" class="headerlink" title="9.1 实用脚本"></a>9.1 实用脚本</h3><h3 id="9-2-视频信息查看器"><a href="#9-2-视频信息查看器" class="headerlink" title="9.2 视频信息查看器"></a>9.2 视频信息查看器</h3><pre class=" language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> <span class="token string">"<span class="token variable">$@</span>"</span><span class="token punctuation">;</span> <span class="token keyword">do</span>
+  <span class="token keyword">echo</span> <span class="token string">"=== <span class="token variable">$file</span> ==="</span>
+  ffprobe -v quiet -print_format json -show_format -show_streams <span class="token string">"<span class="token variable">$file</span>"</span>
+  <span class="token keyword">echo</span>
+<span class="token keyword">done</span></code></pre>
+<h3 id="9-3-批量视频压缩"><a href="#9-3-批量视频压缩" class="headerlink" title="9.3 批量视频压缩"></a>9.3 批量视频压缩</h3><pre class=" language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+<span class="token comment" spellcheck="true"># 批量压缩视频到指定大小</span>
+
+target_size_mb<span class="token operator">=</span>50
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  duration<span class="token operator">=</span><span class="token punctuation">$(</span>ffprobe -v quiet -show_entries format<span class="token operator">=</span>duration -of csv<span class="token operator">=</span>p<span class="token operator">=</span>0 <span class="token string">"<span class="token variable">$file</span>"</span><span class="token punctuation">)</span>
+  target_bitrate<span class="token operator">=</span><span class="token variable"><span class="token variable">$((</span>target_size_mb <span class="token operator">*</span> <span class="token number">8192</span> <span class="token operator">/</span> duration<span class="token variable">))</span></span>
+
+  <span class="token keyword">echo</span> <span class="token string">"Compressing <span class="token variable">$file</span> to ~<span class="token variable">${target_size_mb}</span>MB..."</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -b:v <span class="token variable">${target_bitrate}</span>k -c:a aac -b:a 128k <span class="token string">"compressed_<span class="token variable">${file}</span>"</span>
+<span class="token keyword">done</span></code></pre>
+<h3 id="9-4-直播推流脚本"><a href="#9-4-直播推流脚本" class="headerlink" title="9.4 直播推流脚本"></a>9.4 直播推流脚本</h3><pre class=" language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+<span class="token comment" spellcheck="true"># 直播推流脚本</span>
+
+rtmp_url<span class="token operator">=</span><span class="token string">"rtmp://your-server/live/stream"</span>
+camera_device<span class="token operator">=</span><span class="token string">"/dev/video0"</span>
+
+ffmpeg -f v4l2 -i <span class="token variable">$camera_device</span> \
+  -c:v libx264 -preset veryfast -b:v 2M -maxrate 2M -bufsize 4M \
+  -c:a aac -b:a 128k \
+  -f flv <span class="token variable">$rtmp_url</span></code></pre>
+<h2 id="十、安全性考虑和最佳实践"><a href="#十、安全性考虑和最佳实践" class="headerlink" title="十、安全性考虑和最佳实践"></a>十、安全性考虑和最佳实践</h2><h3 id="10-1-文件安全性"><a href="#10-1-文件安全性" class="headerlink" title="10.1 文件安全性"></a>10.1 文件安全性</h3><p><strong>注意事项：</strong></p>
+<ul>
+<li><strong>输入文件验证</strong> ：在处理用户提供的文件时，始终验证文件格式和内容，避免处理恶意文件</li>
+<li><strong>路径安全</strong> ：避免使用用户输入构建文件路径，防止路径遍历攻击</li>
+<li><strong>输出文件保护</strong> ：使用 <code>-n</code> 参数避免覆盖现有文件，或明确使用 <code>-y</code> 确认覆盖</li>
+</ul>
+<p><strong>最佳实践：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 验证输入文件格式</span>
+ffprobe -v error -select_streams v:0 -show_entries stream<span class="token operator">=</span>codec_name -of default<span class="token operator">=</span>noprint_wrappers<span class="token operator">=</span>1:nokey<span class="token operator">=</span>1 input.mp4
+
+<span class="token comment" spellcheck="true"># 安全处理用户输入</span>
+input_file<span class="token operator">=</span><span class="token string">"$(realpath "</span><span class="token variable">$input_file</span><span class="token string">")"</span>
+output_file<span class="token operator">=</span><span class="token string">"output_<span class="token variable"><span class="token variable">$(</span><span class="token function">date</span> +%s<span class="token variable">)</span></span>.mp4"</span>
+
+<span class="token comment" spellcheck="true"># 限制文件大小</span>
+ffprobe -v error -show_entries format<span class="token operator">=</span>size -of default<span class="token operator">=</span>noprint_wrappers<span class="token operator">=</span>1:nokey<span class="token operator">=</span>1 input.mp4</code></pre>
+<h3 id="10-2-网络安全性"><a href="#10-2-网络安全性" class="headerlink" title="10.2 网络安全性"></a>10.2 网络安全性</h3><p><strong>注意事项：</strong></p>
+<ul>
+<li><strong>RTMP推流安全</strong> ：使用安全的RTMP服务器，避免明文传输敏感信息</li>
+<li><strong>网络协议安全</strong> ：优先使用HTTPS、RTMPS等加密协议</li>
+<li><strong>输入验证</strong> ：验证网络输入源，避免连接到恶意服务器</li>
+</ul>
+<p><strong>最佳实践：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用RTMPS加密推流</span>
+ffmpeg -re -i input.mp4 -c copy -f flv rtmps://secure-server/live/stream
+
+<span class="token comment" spellcheck="true"># 限制网络带宽</span>
+ffmpeg -i input.mp4 -b:v 1M -maxrate 1.2M -bufsize 2M output.mp4
+
+<span class="token comment" spellcheck="true"># 设置超时</span>
+ffmpeg -i rtmp://server/live/stream -timeout 30 -c copy output.flv</code></pre>
+<h3 id="10-3-系统安全性"><a href="#10-3-系统安全性" class="headerlink" title="10.3 系统安全性"></a>10.3 系统安全性</h3><p><strong>注意事项：</strong></p>
+<ul>
+<li><strong>权限管理</strong> ：以非root用户运行FFmpeg，避免权限提升</li>
+<li><strong>资源限制</strong> ：设置合理的资源限制，防止DoS攻击</li>
+<li><strong>临时文件</strong> ：清理临时文件，避免磁盘空间耗尽</li>
+</ul>
+<p><strong>最佳实践：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 限制CPU使用率</span>
+ffmpeg -i input.mp4 -threads 2 output.mp4
+
+<span class="token comment" spellcheck="true"># 限制内存使用</span>
+ffmpeg -i input.mp4 -max_alloc 500M output.mp4
+
+<span class="token comment" spellcheck="true"># 清理临时文件</span>
+<span class="token function">trap</span> <span class="token string">"rm -f /tmp/*.tmp"</span> EXIT
+ffmpeg -i input.mp4 -c copy /tmp/temp.mp4 <span class="token operator">&amp;&amp;</span> <span class="token function">mv</span> /tmp/temp.mp4 output.mp4</code></pre>
+<h3 id="10-4-编码安全性"><a href="#10-4-编码安全性" class="headerlink" title="10.4 编码安全性"></a>10.4 编码安全性</h3><p><strong>注意事项：</strong></p>
+<ul>
+<li><strong>编解码器安全</strong> ：使用最新版本的编解码器，避免已知漏洞</li>
+<li><strong>参数验证</strong> ：验证编码参数，避免无效参数导致的崩溃</li>
+<li><strong>输出验证</strong> ：验证输出文件的完整性和格式</li>
+</ul>
+<p><strong>最佳实践：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用安全的编解码器参数</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 23 -preset medium -tune film output.mp4
+
+<span class="token comment" spellcheck="true"># 验证输出文件</span>
+ffprobe -v error -i output.mp4
+
+<span class="token comment" spellcheck="true"># 检查编解码器版本</span>
+ffmpeg -encoders <span class="token operator">|</span> <span class="token function">grep</span> libx264</code></pre>
+<h3 id="10-5-隐私保护"><a href="#10-5-隐私保护" class="headerlink" title="10.5 隐私保护"></a>10.5 隐私保护</h3><p><strong>注意事项：</strong></p>
+<ul>
+<li><strong>元数据处理</strong> ：移除敏感元数据，如GPS信息、拍摄设备等</li>
+<li><strong>水印添加</strong> ：为视频添加水印，保护版权</li>
+<li><strong>内容审核</strong> ：在处理用户生成内容时进行审核</li>
+</ul>
+<p><strong>最佳实践：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 移除元数据</span>
+ffmpeg -i input.mp4 -map_metadata -1 -c copy output.mp4
+
+<span class="token comment" spellcheck="true"># 添加版权水印</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"drawtext=text='Copyright 2024':fontcolor=white:fontsize=24:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 模糊处理敏感信息</span>
+ffmpeg -i input.mp4 -vf <span class="token string">"boxblur=10:10:10:10:10@100:100:200:200"</span> output.mp4</code></pre>
+<h2 id="十一、版本差异说明"><a href="#十一、版本差异说明" class="headerlink" title="十一、版本差异说明"></a>十一、版本差异说明</h2><h3 id="11-1-主要版本差异"><a href="#11-1-主要版本差异" class="headerlink" title="11.1 主要版本差异"></a>11.1 主要版本差异</h3><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>主要变化</th>
+<th>命令差异</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FFmpeg 2.8</td>
+<td>引入libx265支持</td>
+<td><code>-c:v libx265</code> 可用</td>
+</tr>
+<tr>
+<td>FFmpeg 3.0</td>
+<td>改进VP9编码</td>
+<td><code>-c:v libvpx-vp9</code> 性能提升</td>
+</tr>
+<tr>
+<td>FFmpeg 4.0</td>
+<td>引入AV1支持</td>
+<td><code>-c:v libaom-av1</code> 可用</td>
+</tr>
+<tr>
+<td>FFmpeg 4.1</td>
+<td>改进HDR支持</td>
+<td>新增HDR元数据处理</td>
+</tr>
+<tr>
+<td>FFmpeg 4.2</td>
+<td>改进硬件加速</td>
+<td>新增更多GPU编码选项</td>
+</tr>
+<tr>
+<td>FFmpeg 5.0</td>
+<td>改进滤镜系统</td>
+<td>新增更多高级滤镜</td>
+</tr>
+<tr>
+<td>FFmpeg 6.0</td>
+<td>改进AV1编码</td>
+<td>性能和质量提升</td>
+</tr>
+<tr>
+<td>FFmpeg 7.0</td>
+<td>改进硬件加速</td>
+<td>支持更多现代GPU</td>
+</tr>
+</tbody></table>
+<h3 id="11-2-命令兼容性"><a href="#11-2-命令兼容性" class="headerlink" title="11.2 命令兼容性"></a>11.2 命令兼容性</h3><p><strong>FFmpeg 3.0+ 特有命令：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用libx265编码</span>
+ffmpeg -i input.mp4 -c:v libx265 -crf 28 output.mp4
+
+<span class="token comment" spellcheck="true"># 使用VP9编码</span>
+ffmpeg -i input.mp4 -c:v libvpx-vp9 -b:v 2M output.webm</code></pre>
+<p><strong>FFmpeg 4.0+ 特有命令：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用AV1编码</span>
+ffmpeg -i input.mp4 -c:v libaom-av1 -crf 30 output.mp4
+
+<span class="token comment" spellcheck="true"># HDR处理</span>
+ffmpeg -i input_hdr.mp4 -vf <span class="token string">"zscale=t=linear:npl=100"</span> output_sdr.mp4</code></pre>
+<p><strong>FFmpeg 5.0+ 特有命令：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用新滤镜语法</span>
+ffmpeg -i input.mp4 -filter_complex <span class="token string">"[0:v]scale=1920:1080;[0:a]volume=1.5"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 改进的硬件加速</span>
+ffmpeg -i input.mp4 -c:v hevc_nvenc -preset medium output.mp4</code></pre>
+<h3 id="11-3-版本检测"><a href="#11-3-版本检测" class="headerlink" title="11.3 版本检测"></a>11.3 版本检测</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 检查FFmpeg版本</span>
+ffmpeg -version
+
+<span class="token comment" spellcheck="true"># 检查特定编解码器是否可用</span>
+ffmpeg -encoders <span class="token operator">|</span> <span class="token function">grep</span> libx265
+
+<span class="token comment" spellcheck="true"># 检查滤镜是否可用</span>
+ffmpeg -filters <span class="token operator">|</span> <span class="token function">grep</span> scale</code></pre>
+<h2 id="十二、实际应用案例"><a href="#十二、实际应用案例" class="headerlink" title="十二、实际应用案例"></a>十二、实际应用案例</h2><h3 id="12-1-案例1：视频网站转码流程"><a href="#12-1-案例1：视频网站转码流程" class="headerlink" title="12.1 案例1：视频网站转码流程"></a>12.1 案例1：视频网站转码流程</h3><p><strong>需求：</strong> 将用户上传的视频转码为多种分辨率和格式，适合不同设备播放</p>
+<p><strong>解决方案：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 高分辨率版本（1080p）</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 23 -preset medium -c:a aac -b:a 192k -s 1920x1080 output_1080p.mp4
+
+<span class="token comment" spellcheck="true"># 中等分辨率版本（720p）</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k -s 1280x720 output_720p.mp4
+
+<span class="token comment" spellcheck="true"># 低分辨率版本（480p）</span>
+ffmpeg -i input.mp4 -c:v libx264 -crf 27 -preset medium -c:a aac -b:a 96k -s 854x480 output_480p.mp4
+
+<span class="token comment" spellcheck="true"># WebM版本（适合网页）</span>
+ffmpeg -i input.mp4 -c:v libvpx-vp9 -b:v 1M -c:a libopus -b:a 96k output.webm</code></pre>
+<h3 id="12-2-案例2：直播推流系统"><a href="#12-2-案例2：直播推流系统" class="headerlink" title="12.2 案例2：直播推流系统"></a>12.2 案例2：直播推流系统</h3><p><strong>需求：</strong> 从摄像头和麦克风采集音视频，推流到RTMP服务器</p>
+<p><strong>解决方案：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 基本推流</span>
+ffmpeg -f v4l2 -i /dev/video0 -f alsa -i hw:0 -c:v libx264 -preset veryfast -b:v 2M -maxrate 2M -bufsize 4M -c:a aac -b:a 128k -f flv rtmp://server/live/stream
+
+<span class="token comment" spellcheck="true"># 带水印的推流</span>
+ffmpeg -f v4l2 -i /dev/video0 -i watermark.png -filter_complex <span class="token string">"[0:v][1:v]overlay=10:10"</span> -c:v libx264 -preset veryfast -b:v 2M -c:a aac -b:a 128k -f flv rtmp://server/live/stream
+
+<span class="token comment" spellcheck="true"># 多平台推流</span>
+ffmpeg -f v4l2 -i /dev/video0 -f alsa -i hw:0 -c:v libx264 -preset veryfast -b:v 2M -c:a aac -b:a 128k -f flv rtmp://server1/live/stream -c:v libx264 -preset veryfast -b:v 1.5M -c:a aac -b:a 128k -f flv rtmp://server2/live/stream</code></pre>
+<h3 id="12-3-案例3：音频处理系统"><a href="#12-3-案例3：音频处理系统" class="headerlink" title="12.3 案例3：音频处理系统"></a>12.3 案例3：音频处理系统</h3><p><strong>需求：</strong> 处理音频文件，包括降噪、均衡、格式转换等</p>
+<p><strong>解决方案：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 音频降噪和均衡</span>
+ffmpeg -i input.wav -af <span class="token string">"afftdn=nf=-25,equalizer=f=1000:t=h:width=200:g=10"</span> output_processed.wav
+
+<span class="token comment" spellcheck="true"># 批量转换音频格式</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.wav<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:a libmp3lame -b:a 128k <span class="token string">"<span class="token variable">${file%.wav}</span>.mp3"</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -c:a aac -b:a 128k <span class="token string">"<span class="token variable">${file%.wav}</span>.aac"</span>
+<span class="token keyword">done</span>
+
+<span class="token comment" spellcheck="true"># 音频剪辑和合并</span>
+ffmpeg -i input1.mp3 -i input2.mp3 -filter_complex <span class="token string">"[0:a][1:a]concat=n=2:v=0:a=1"</span> output_combined.mp3</code></pre>
+<h3 id="12-4-案例4：视频监控系统"><a href="#12-4-案例4：视频监控系统" class="headerlink" title="12.4 案例4：视频监控系统"></a>12.4 案例4：视频监控系统</h3><p><strong>需求：</strong> 录制监控摄像头视频，定期压缩和存储</p>
+<p><strong>解决方案：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 录制摄像头视频</span>
+ffmpeg -f v4l2 -i /dev/video0 -c:v libx264 -preset medium -b:v 1M -c:a aac -b:a 64k -f segment -segment_time 3600 -segment_format mp4 -segment_atclocktime 1 -strftime 1 output_%Y%m%d_%H%M%S.mp4
+
+<span class="token comment" spellcheck="true"># 压缩旧视频</span>
+<span class="token function">find</span> <span class="token keyword">.</span> -name <span class="token string">"*.mp4"</span> -mtime +7 -exec ffmpeg -i <span class="token punctuation">{</span><span class="token punctuation">}</span> -c:v libx265 -crf 30 -c:a aac -b:a 64k compressed_<span class="token punctuation">{</span><span class="token punctuation">}</span> \<span class="token punctuation">;</span> -exec <span class="token function">rm</span> <span class="token punctuation">{</span><span class="token punctuation">}</span> \<span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true"># 提取关键帧</span>
+<span class="token keyword">for</span> <span class="token function">file</span> <span class="token keyword">in</span> *.mp4<span class="token punctuation">;</span> <span class="token keyword">do</span>
+  ffmpeg -i <span class="token string">"<span class="token variable">$file</span>"</span> -ss 00:00:00 -vframes 1 <span class="token string">"<span class="token variable">${file%.mp4}</span>.jpg"</span>
+<span class="token keyword">done</span></code></pre>
+<h2 id="十三、跨平台注意事项"><a href="#十三、跨平台注意事项" class="headerlink" title="十三、跨平台注意事项"></a>十三、跨平台注意事项</h2><h3 id="13-1-Windows-平台"><a href="#13-1-Windows-平台" class="headerlink" title="13.1 Windows 平台"></a>13.1 Windows 平台</h3><p><strong>特殊命令：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查看可用的DirectShow设备</span>
+ffmpeg -list_devices <span class="token boolean">true</span> -f dshow -i dummy
+
+<span class="token comment" spellcheck="true"># 使用DirectShow录制屏幕</span>
+ffmpeg -f dshow -i video<span class="token operator">=</span><span class="token string">"screen-capture-recorder"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 使用GDI抓取屏幕（无需额外安装）</span>
+ffmpeg -f gdigrab -framerate 30 -i desktop output.mp4
+
+<span class="token comment" spellcheck="true"># 录制特定窗口</span>
+ffmpeg -f gdigrab -framerate 30 -i title<span class="token operator">=</span><span class="token string">"窗口标题"</span> output.mp4</code></pre>
+<p><strong>注意事项：</strong></p>
+<ul>
+<li>Windows 平台需要安装 <code>screen-capture-recorder</code> 才能使用 dshow 录制屏幕</li>
+<li>GDI 抓取性能较好，但可能会有闪烁</li>
+<li>路径中包含空格时需要用引号包围</li>
+<li>某些版本的 Windows 可能需要管理员权限</li>
+</ul>
+<h3 id="13-2-Linux-平台"><a href="#13-2-Linux-平台" class="headerlink" title="13.2 Linux 平台"></a>13.2 Linux 平台</h3><p><strong>特殊命令：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 使用X11抓取屏幕</span>
+ffmpeg -f x11grab -s 1920x1080 -framerate 30 -i :0.0 output.mp4
+
+<span class="token comment" spellcheck="true"># 使用Wayland抓取屏幕（需要pipewire）</span>
+ffmpeg -f pipewire -i <span class="token string">"$(pw-dump | jq -r '.[] | select(.info.name=="</span>Screen<span class="token string">").id')"</span> output.mp4
+
+<span class="token comment" spellcheck="true"># 查看ALSA音频设备</span>
+arecord -l
+
+<span class="token comment" spellcheck="true"># 使用ALSA录制音频</span>
+ffmpeg -f alsa -i hw:0 output.wav</code></pre>
+<p><strong>注意事项：</strong></p>
+<ul>
+<li>X11抓取需要安装 <code>x11grab</code> 支持</li>
+<li>Wayland 抓取需要 pipewire 支持</li>
+<li>某些Linux发行版可能需要安装额外的编解码器</li>
+<li>权限问题可能会影响设备访问</li>
+</ul>
+<h3 id="13-3-macOS-平台"><a href="#13-3-macOS-平台" class="headerlink" title="13.3 macOS 平台"></a>13.3 macOS 平台</h3><p><strong>特殊命令：</strong></p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查看可用的AVFoundation设备</span>
+ffmpeg -f avfoundation -list_devices <span class="token boolean">true</span> -i <span class="token string">""</span>
+
+<span class="token comment" spellcheck="true"># 录制屏幕</span>
+ffmpeg -f avfoundation -i 1 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 录制屏幕和音频</span>
+ffmpeg -f avfoundation -i 1:0 -r 30 output.mp4
+
+<span class="token comment" spellcheck="true"># 使用QTKit抓取（旧版本macOS）</span>
+ffmpeg -f qtkit -i <span class="token string">"default"</span> output.mp4</code></pre>
+<p><strong>注意事项：</strong></p>
+<ul>
+<li>macOS 10.15+ 需要授予屏幕录制权限</li>
+<li>AVFoundation 是macOS的默认抓取方式</li>
+<li>某些编解码器可能需要通过Homebrew安装</li>
+<li>路径分隔符使用正斜杠 <code>/</code></li>
+</ul>
+<h2 id="十四、常见使用场景"><a href="#十四、常见使用场景" class="headerlink" title="十四、常见使用场景"></a>十四、常见使用场景</h2><p>本节汇总了FFmpeg在实际应用中的常见使用场景，为了避免重复，具体命令请参考前面的对应章节。</p>
+<h3 id="14-1-音视频提取"><a href="#14-1-音视频提取" class="headerlink" title="14.1 音视频提取"></a>14.1 音视频提取</h3><ul>
+<li><strong>提取YUV数据</strong> ：参考「常用操作命令 → 音视频提取」章节</li>
+<li><strong>提取PCM音频数据</strong> ：参考「常用操作命令 → 音视频提取」章节</li>
+<li><strong>提取原始视频/音频</strong> ：参考「常用操作命令 → 音视频提取」章节</li>
+</ul>
+<h3 id="14-2-视频编辑"><a href="#14-2-视频编辑" class="headerlink" title="14.2 视频编辑"></a>14.2 视频编辑</h3><ul>
+<li><strong>视频裁剪</strong> ：参考「常用操作命令 → 视频编辑 → 裁剪视频」章节</li>
+<li><strong>视频合并</strong> ：参考「常用操作命令 → 视频编辑 → 合并视频」章节</li>
+<li><strong>参数调整</strong> ：参考「常用操作命令 → 视频编辑 → 调整视频参数」章节</li>
+</ul>
+<h3 id="14-3-格式转换"><a href="#14-3-格式转换" class="headerlink" title="14.3 格式转换"></a>14.3 格式转换</h3><ul>
+<li><strong>封装格式转换</strong> ：参考「常用操作命令 → 格式转换」章节</li>
+<li><strong>编码格式转换</strong> ：参考「常用操作命令 → 格式转换」章节</li>
+<li><strong>参数调整</strong> ：参考「常用操作命令 → 视频编辑 → 调整视频参数」章节</li>
+</ul>
+<h3 id="14-4-图像与视频互转"><a href="#14-4-图像与视频互转" class="headerlink" title="14.4 图像与视频互转"></a>14.4 图像与视频互转</h3><ul>
+<li><strong>视频转图片</strong> ：参考「常用操作命令 → 图像与视频互转 → 视频转图像序列」章节</li>
+<li><strong>图片转视频</strong> ：参考「常用操作命令 → 图像与视频互转 → 图像序列转视频」章节</li>
+<li><strong>视频转GIF</strong> ：参考「常用操作命令 → 图像与视频互转 → 视频转GIF」章节</li>
+</ul>
+<h3 id="14-5-屏幕录制"><a href="#14-5-屏幕录制" class="headerlink" title="14.5 屏幕录制"></a>14.5 屏幕录制</h3><ul>
+<li><strong>Windows平台</strong> ：参考「常用操作命令 → 屏幕录制 → Windows平台」章节</li>
+<li><strong>Linux平台</strong> ：参考「常用操作命令 → 屏幕录制 → Linux平台」章节</li>
+<li><strong>macOS平台</strong> ：参考「常用操作命令 → 屏幕录制 → macOS平台」章节</li>
+</ul>
+<h3 id="14-6-直播推流"><a href="#14-6-直播推流" class="headerlink" title="14.6 直播推流"></a>14.6 直播推流</h3><ul>
+<li><strong>RTMP推流</strong> ：参考「常用操作命令 → 直播推流 → 推流到RTMP服务器」章节</li>
+<li><strong>拉流保存</strong> ：参考「常用操作命令 → 直播推流 → 拉流保存」章节</li>
+</ul>
+<h3 id="14-7-高级应用"><a href="#14-7-高级应用" class="headerlink" title="14.7 高级应用"></a>14.7 高级应用</h3><ul>
+<li><strong>批量处理</strong> ：参考「高级应用 → 批量处理」章节</li>
+<li><strong>视频压缩</strong> ：参考「高级应用 → 视频压缩」章节</li>
+<li><strong>音频处理</strong> ：参考「高级应用 → 音频处理」章节</li>
+<li><strong>视频特效</strong> ：参考「高级应用 → 视频特效」章节</li>
+</ul>
+<h3 id="14-8-性能优化"><a href="#14-8-性能优化" class="headerlink" title="14.8 性能优化"></a>14.8 性能优化</h3><ul>
+<li><strong>硬件加速</strong> ：参考「性能优化 → 硬件加速」章节</li>
+<li><strong>多线程处理</strong> ：参考「性能优化 → 多线程处理」章节</li>
+<li><strong>编码预设</strong> ：参考「性能优化 → 编码预设」章节</li>
+</ul>
+<h3 id="14-9-3D和HDR视频处理"><a href="#14-9-3D和HDR视频处理" class="headerlink" title="14.9 3D和HDR视频处理"></a>14.9 3D和HDR视频处理</h3><ul>
+<li><strong>3D视频转换</strong> ：参考「常用操作命令 → 3D和HDR视频处理 → 3D视频处理」章节</li>
+<li><strong>HDR转换</strong> ：参考「常用操作命令 → 3D和HDR视频处理 → HDR视频处理」章节</li>
+</ul>
+<h2 id="十五、总结"><a href="#十五、总结" class="headerlink" title="十五、总结"></a>十五、总结</h2><p>FFmpeg是一个功能强大的音视频处理工具，通过本文档中的命令，你可以：</p>
+<ol>
+<li><strong>格式转换</strong> ：在不同音视频格式之间进行转换</li>
+<li><strong>音视频提取</strong> ：从媒体文件中提取音频或视频</li>
+<li><strong>视频编辑</strong> ：裁剪、合并、调整视频参数</li>
+<li><strong>音频处理</strong> ：裁剪、混合、调整音频</li>
+<li><strong>屏幕录制</strong> ：在不同平台上录制屏幕</li>
+<li><strong>直播推流</strong> ：推流到RTMP服务器</li>
+<li><strong>图像与视频互转</strong> ：视频转图片、图片转视频、视频转GIF</li>
+<li><strong>高级应用</strong> ：批量处理、视频压缩、音频处理、视频特效</li>
+</ol>
+<p>通过组合这些命令，你可以实现几乎任何音视频处理需求。FFmpeg的功能非常丰富，本文档只是涵盖了常用的部分，更多高级功能请参考FFmpeg官方文档。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener">FFmpeg官方文档</a></li>
+<li><a href="https://trac.ffmpeg.org/wiki" target="_blank" rel="noopener">FFmpeg Wiki</a></li>
+<li><a href="https://ffmpeg.org/ffmpeg.html" target="_blank" rel="noopener">FFmpeg命令行文档</a></li>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html" target="_blank" rel="noopener">FFmpeg滤镜文档</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">弈心</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://blog.mingxuan.tech/2026/05/4867.html">https://blog.mingxuan.tech/2026/05/4867.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">弈心</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/ffmpeg/">
+                                    <span class="chip bg-color">ffmpeg</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%9F%B3%E8%A7%86%E9%A2%91%E5%A4%84%E7%90%86/">
+                                    <span class="chip bg-color">音视频处理</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7/">
+                                    <span class="chip bg-color">命令行工具</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="/libs/valine/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'Pz2erXCl206N7RaqUeABaxY5-gzGzoHsz',
+        appKey: 'jK6ogq40WtwTaW0p3l097QhN',
+        notify: 'false' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'mm',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '说点什么再走吧'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/05/26164.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/22.jpg" class="responsive-img" alt="详解Vue3中shallowRef和shallowReactive的使用">
+                        
+                        <span class="card-title">详解Vue3中shallowRef和shallowReactive的使用</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            深入解析Vue3中shallowRef和shallowReactive的使用场景、原理和性能优化
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-05-03
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/vue/" class="post-category">
+                                    vue
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                    <a href="/tags/vue/">
+                        <span class="chip bg-color">vue</span>
+                    </a>
+                    
+                    <a href="/tags/vue3/">
+                        <span class="chip bg-color">vue3</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%93%8D%E5%BA%94%E5%BC%8F/">
+                        <span class="chip bg-color">响应式</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/05/23747.html">
+                    <div class="card-image">
+                        
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/featureimages/15.jpg" class="responsive-img" alt="前端面试准备指南三之Vue篇">
+                        
+                        <span class="card-title">前端面试准备指南三之Vue篇</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            Vue框架核心知识点,包括MVVM、生命周期、组件通信、双向绑定原理等
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-05-03
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/" class="post-category">
+                                    前端
+                                </a>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    面试
+                                </a>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF/%E9%9D%A2%E8%AF%95/%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" class="post-category">
+                                    技术总结
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/Vue/">
+                        <span class="chip bg-color">Vue</span>
+                    </a>
+                    
+                    <a href="/tags/Vue3/">
+                        <span class="chip bg-color">Vue3</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BB%84%E4%BB%B6%E9%80%9A%E4%BF%A1/">
+                        <span class="chip bg-color">组件通信</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 天弈初心<br />'
+            + '文章作者: 弈心<br />'
+            + '文章链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () {bodyElement.removeChild(newdiv);}, 200);
+    });
+</script>
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+<!-- 广告容器 -->
+
+    <div class="advertisement-container">
+        <div class="_fogwnirvpfw" id="_fogwnirvpfw"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938726",
+                container: "_fogwnirvpfw",
+                async: true
+            });
+        </script>
+        <div class="_s210mav3xgf" id="_s210mav3xgf"></div>
+        <script type="text/javascript">
+            (window.slotbydup = window.slotbydup || []).push({
+                id: "u6938735",
+                container: "_s210mav3xgf",
+                async: true
+            });
+        </script>
+
+        <!-- 多条广告如下脚本只需引入一次 -->
+        <script type="text/javascript" src="//cpro.baidustatic.com/cpro/ui/cm.js" async="async" defer="defer" >
+        </script>
+    </div>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+        <link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
+<style>
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #42b983;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#42b983'
+                   loop='all'
+                   order='random'
+                   preload='auto'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+    </div>
+</div>
+
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<!-- <script src="https://fastly.jsdelivr.net/npm/meting@2/dist/Meting.min.js"></script> -->
+<script src="https://static.mingxuan.tech/assets/npm/Meting.min.js"></script>
+
+    
+    <div class="container row center-align" style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2018</span>
+            <a href="/about" target="_blank">弈心</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">576.7k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <span id="sitetime">载入运行时间...</span>
+            <script>
+                function siteTime() {
+                    var seconds = 1000;
+                    var minutes = seconds * 60;
+                    var hours = minutes * 60;
+                    var days = hours * 24;
+                    var years = days * 365;
+                    var today = new Date();
+                    var startYear = "2018";
+                    var startMonth = "1";
+                    var startDate = "1";
+                    var startHour = "0";
+                    var startMinute = "0";
+                    var startSecond = "0";
+                    var todayYear = today.getFullYear();
+                    var todayMonth = today.getMonth() + 1;
+                    var todayDate = today.getDate();
+                    var todayHour = today.getHours();
+                    var todayMinute = today.getMinutes();
+                    var todaySecond = today.getSeconds();
+                    var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                    var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                    var diff = t2 - t1;
+                    var diffYears = Math.floor(diff / years);
+                    var diffDays = Math.floor((diff / days) - diffYears * 365);
+                    var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+                    var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) /
+                        minutes);
+                    var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours -
+                        diffMinutes * minutes) / seconds);
+                    if (startYear == todayYear) {
+                        document.getElementById("year").innerHTML = todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffDays + " 天 " + diffHours +
+                            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    } else {
+                        document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffYears + " 年 " + diffDays +
+                            " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    }
+                }
+                setInterval(siteTime, 1000);
+            </script>
+            
+            <br>
+            
+            <span id="icp">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgaWQ9InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAiIGF0dHJpYnV0ZU5hbWU9InIiIGJlZ2luPSIwO3N2Z1NwaW5uZXJzM0RvdHNTY2FsZTEuZW5kLTAuMjVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9ImN1cnJlbnRDb2xvciI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNnMiIGR1cj0iMC43NXMiIHZhbHVlcz0iMzsuMjszIi8+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMiIgcj0iMyIgZmlsbD0iY3VycmVudENvbG9yIj48YW5pbWF0ZSBpZD0ic3ZnU3Bpbm5lcnMzRG90c1NjYWxlMSIgYXR0cmlidXRlTmFtZT0iciIgYmVnaW49InN2Z1NwaW5uZXJzM0RvdHNTY2FsZTAuZW5kLTAuNDVzIiBkdXI9IjAuNzVzIiB2YWx1ZXM9IjM7LjI7MyIvPjwvY2lyY2xlPjwvc3ZnPg==" data-original="/medias/icp.png" style="vertical-align: text-bottom;" />
+                <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502008744" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;margin-right: 10px;">鄂公网安备 42018502008744号</a>
+                <a href="https://beian.miit.gov.cn" target="_blank">鄂ICP备19020385号</a>
+            </span>
+            <script>
+                // 获取当前访问的域名
+                var currentDomain = window.location.hostname;
+                // 配置的域名
+                var configDomain = 'https://blog.mingxuan.tech'.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                // 只有当前域名包含配置的域名或 localhost 才显示 ICP 信息
+                if (!currentDomain.includes(configDomain) && !currentDomain.includes('localhost')) {
+                    document.getElementById('icp').style.display = 'none';
+                }
+            </script>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/tianyichuxin" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:535399046@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=535399046" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 535399046" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+    <a href="" class="tooltipped" target="_blank" data-tooltip="关注我的微信公众号: tianyichuxin2025" data-position="top" data-delay="50">
+        <i class="fab fa-weixin"></i>
+    </a>
+
+
+
+
+
+
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/search.xml", 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/waifu.css" />
+    <link rel="stylesheet" type="text/css" href="http://static.mingxuan.tech/assets/live2D/css/flat-ui.min.css" />
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        // 统一使用zz.bdstatic.com的地址，避免push.zhanzhang.baidu.com的证书问题
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            // bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+            bp.src = 'http://zz.bdstatic.com/linksubmit/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+        
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/sakura.js"><\/script>');
+            }
+        </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon-refresh.min.js" async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+	<div class="waifu">
+		<!-- 提示框 -->
+		<!-- <div class="waifu-tips"></div> -->
+
+		<!-- 看板娘画布 -->
+		<!-- <canvas id="live2d" class="live2d" width="280" height="250"></canvas> -->
+
+		<!-- 工具栏 -->
+		<!-- <div class="waifu-tool">
+			<span class="fui-home"></span>
+			<span class="fui-chat"></span>
+			<span class="fui-eye"></span>
+			<span class="fui-user"></span>
+			<span class="fui-photo"></span>
+			<span class="fui-info-circle"></span>
+			<span class="fui-cross"></span>
+		</div> -->
+	</div>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body>
+</html>
+<!-- 右下角人物和鼠标点击 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/waifu--tips.js"></script> -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/live2d.js"></script> -->
+<!-- 小姐姐 -->
+<!-- <script src="http://static.mingxuan.tech/assets/live2D/js/L2Dwidget.min.js"></script> -->
+<!-- <script src="https://eqcn.ajz.miesnfu.com/wp-content/plugins/wp-3d-pony/live2dw/lib/L2Dwidget.min.js"></script> -->
+<!-- 鼠标点击 -->
+<script src="http://static.mingxuan.tech/assets/live2D/js/mouse.js"></script>
+<script type="text/javascript">
+    // /* 可直接修改部分参数 */
+    // live2d_settings['modelId'] = 5; // 默认模型 ID
+    // live2d_settings['modelTexturesId'] = 1; // 默认材质 ID
+    // /* 在 initModel 前添加 */
+    // initModel("http://static.mingxuan.tech/assets/live2D/js/waifu-tips.json")
+</script>
